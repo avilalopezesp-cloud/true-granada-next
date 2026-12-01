@@ -52,7 +52,7 @@ export default function WhatIsTrue() {
           </div>
           <div className="reveal-group grid grid-cols-2 gap-3">
             <div className="reveal aspect-[3/4] overflow-hidden rounded-[10px]">
-              <Image src="/images/team-1.jpg" alt="Equipo TRUE Granada" width={2048} height={928} className="h-full w-full object-cover" />
+              <Image src="/images/ebike-cover.jpg" alt="Camiseta de TRUE con la cabra frente a la Alhambra" width={1600} height={1067} className="h-full w-full object-cover" />
             </div>
             <div className="reveal mt-8 aspect-[3/4] overflow-hidden rounded-[10px] max-[860px]:mt-0">
               <Image src="/images/team-2.jpg" alt="Equipo TRUE Granada" width={1050} height={1400} className="h-full w-full object-cover" />

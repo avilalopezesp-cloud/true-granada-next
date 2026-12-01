@@ -65,7 +65,7 @@ const COPY = {
       { who: 'Tu recepción', text: 'Una salida gratis en e-bike para conocer la ruta. Si no la conoces, no la puedes recomendar.', mark: 'Salida gratis' },
       { who: 'Tu huésped', text: 'Un plan distinto en grupo pequeño, en español o inglés, sin experiencia previa y con alguien de confianza al otro lado.' },
     ],
-    winsAlt: 'Dos guías de TRUE con las e-bikes en Granada',
+    winsAlt: 'Ruta en e-bike por una calle del Albaicín',
     conditions: [
       { title: 'Sin exclusividad', text: 'Puedes seguir recomendando lo que quieras.' },
       { title: 'Sin coste', text: 'No pagas nada por colaborar.' },
@@ -81,7 +81,7 @@ const COPY = {
     ],
     finalTitle: '¿Hablamos?',
     finalText: 'Escríbenos y pasamos por tu recepción a contártelo en persona.',
-    heroAlt: 'El equipo de TRUE con las e-bikes en el Albaicín',
+    heroAlt: 'Las e-bikes de TRUE en un mirador frente a la Alhambra',
   },
   en: {
     kicker: 'For hostels and accommodation in Granada',
@@ -127,7 +127,7 @@ const COPY = {
       { who: 'Your reception team', text: "A free e-bike outing to get to know the route. If you haven't done it, you can't recommend it.", mark: 'Free outing' },
       { who: 'Your guests', text: 'Something different in a small group, in English or Spanish, no experience needed, with someone reliable on the other end.' },
     ],
-    winsAlt: 'Two TRUE guides with the e-bikes in Granada',
+    winsAlt: 'E-bike tour along a street in the Albaicín',
     conditions: [
       { title: 'No exclusivity', text: 'Keep recommending whatever you like.' },
       { title: 'No cost', text: 'Nothing to pay to partner with us.' },
@@ -143,7 +143,7 @@ const COPY = {
     ],
     finalTitle: "Let's talk",
     finalText: "Message us and we'll drop by your reception to tell you about it in person.",
-    heroAlt: 'The TRUE team with the e-bikes in the Albaicín',
+    heroAlt: 'TRUE e-bikes at a viewpoint facing the Alhambra',
   },
 };
 
@@ -173,12 +173,12 @@ function Hero({ c, waHref }) {
   return (
     <section className="relative isolate flex min-h-[92vh] items-end overflow-hidden px-7 pb-16 pt-28">
       <Image
-        src="/images/team-1.jpg"
+        src="/images/ebike-real-3.jpg"
         alt={c.heroAlt}
         fill
         priority
         sizes="100vw"
-        className="-z-20 object-cover object-[60%_40%] motion-safe:animate-[partnersZoom_14s_ease-out_both]"
+        className="-z-20 object-cover object-[55%_60%] motion-safe:animate-[partnersZoom_14s_ease-out_both]"
       />
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(20,17,13,.94)_0%,rgba(20,17,13,.78)_45%,rgba(20,17,13,.15)_100%)] max-md:bg-[linear-gradient(0deg,rgba(20,17,13,.96)_10%,rgba(20,17,13,.6)_60%,rgba(20,17,13,.35)_100%)]" />
 
@@ -439,7 +439,7 @@ function Wins({ c }) {
     <section className="bg-paper py-24">
       <div className="mx-auto grid max-w-[1160px] items-center gap-12 px-7 lg:grid-cols-[1fr_1.1fr]">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[6px] max-lg:aspect-[4/3]">
-          <Image src="/images/ebike-real-1.jpg" alt={c.winsAlt} fill sizes="(max-width: 1024px) 100vw, 540px" className="object-cover" />
+          <Image src="/images/ebike-real-2.jpg" alt={c.winsAlt} fill sizes="(max-width: 1024px) 100vw, 540px" className="object-cover" />
         </div>
         <div>
           <h2 className="font-serif text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.1] text-ink">{c.winsTitle}</h2>
