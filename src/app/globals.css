@@ -182,3 +182,18 @@ video {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* ─── PARTNERS PAGE ──────────────────────────────────────── */
+/* Slow zoom-out of the hero photo, once, on load. */
+@keyframes partnersZoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+/* Torn, zig-zag bottom edge of a paper receipt. */
+.receipt-edge {
+  --tooth: 10px;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--tooth)) 100%;
+  -webkit-mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--tooth)) 100%;
+}
