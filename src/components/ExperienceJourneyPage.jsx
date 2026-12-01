@@ -5,6 +5,7 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { whatsappLink } from '@/lib/whatsapp';
 
 const UI = {
   es: {
@@ -16,6 +17,14 @@ const UI = {
     level: 'Nivel',
     theExperience: 'La experiencia',
     theJourney: 'El recorrido',
+    practical: 'Lo práctico',
+    meeting: 'Punto de encuentro',
+    bring: 'Qué llevar',
+    language: 'Idioma',
+    includes: 'Qué incluye',
+    pricePerPerson: 'Precio por persona',
+    perPerson: '/pers.',
+    smallGroup: '¿Sois menos de 3? Escríbenos y vemos opciones.',
   },
   en: {
     bookWhatsApp: 'Book on WhatsApp',
@@ -26,6 +35,14 @@ const UI = {
     level: 'Level',
     theExperience: 'The experience',
     theJourney: 'The journey',
+    practical: 'Good to know',
+    meeting: 'Meeting point',
+    bring: 'What to bring',
+    language: 'Language',
+    includes: "What's included",
+    pricePerPerson: 'Price per person',
+    perPerson: '/person',
+    smallGroup: 'Fewer than 3 of you? Message us and we will look at options.',
   },
 };
 
@@ -35,7 +52,7 @@ const UI = {
 export default function ExperienceJourneyPage({ exp, headline, stopsTitle, closingTitle, closingText }) {
   const { lang } = useLanguage();
   const ui = UI[lang];
-  const waHref = `https://wa.me/34689507099?text=${encodeURIComponent(exp.wa)}`;
+  const waHref = whatsappLink(exp.wa);
   const { journey } = exp;
 
   return (
@@ -94,6 +111,8 @@ export default function ExperienceJourneyPage({ exp, headline, stopsTitle, closi
         </div>
       </section>
 
+      <Practical exp={exp} ui={ui} />
+
       <section className="bg-cream py-24" id="recorrido">
         <div className="mx-auto max-w-[1160px] px-7">
           <div className="reveal mb-20 text-center">
@@ -134,6 +153,58 @@ export default function ExperienceJourneyPage({ exp, headline, stopsTitle, closi
 
       <Footer />
     </>
+  );
+}
+
+// Meeting point, what to bring, language, what's included and (for the
+// e-bike) the price by group size.
+function Practical({ exp, ui }) {
+  const rows = [
+    { label: ui.meeting, value: exp.meeting },
+    { label: ui.bring, value: exp.bring },
+    { label: ui.language, value: exp.languages },
+  ];
+  return (
+    <section className="bg-paper pb-20">
+      <div className="reveal mx-auto grid max-w-[1000px] gap-6 px-7 md:grid-cols-2">
+        <div className="rounded-xl border border-black/10 bg-cream p-7">
+          <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.22em] text-gold2">{ui.practical}</p>
+          <dl className="flex flex-col gap-4">
+            {rows.map((row) => (
+              <div key={row.label}>
+                <dt className="text-[12px] font-semibold uppercase tracking-[.1em] text-ink3">{row.label}</dt>
+                <dd className="mt-1 text-[15px] leading-[1.6] text-ink">{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="rounded-xl border border-black/10 bg-cream p-7">
+          <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.22em] text-gold2">{ui.includes}</p>
+          <ul className="flex flex-col gap-2.5">
+            {exp.includes.map((item) => (
+              <li key={item} className="flex items-start gap-3 text-[15px] leading-[1.5] text-ink">
+                <span className="font-extrabold text-gold2" aria-hidden="true">✓</span>
+                {item}
+              </li>
+            ))}
+          </ul>
+          {exp.priceTiers && (
+            <div className="mt-6 border-t border-black/10 pt-5">
+              <p className="mb-3 text-[12px] font-semibold uppercase tracking-[.1em] text-ink3">{ui.pricePerPerson}</p>
+              <ul className="flex flex-col gap-1.5">
+                {exp.priceTiers.map((tier) => (
+                  <li key={tier.people} className="flex justify-between text-[15px] text-ink">
+                    <span>{tier.people}</span>
+                    <span className="font-serif font-bold">{tier.price} € <span className="text-[12px] font-normal text-ink3">{ui.perPerson}</span></span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-3 text-[13px] text-ink3">{ui.smallGroup}</p>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
   );
 }
 

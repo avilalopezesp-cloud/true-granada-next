@@ -21,7 +21,7 @@ export default function PageLoader() {
     };
   }, []);
 
-  if (pathname !== '/' || !visible) return null;
+  if ((pathname !== '/' && pathname !== '/en') || !visible) return null;
 
   return (
     <div

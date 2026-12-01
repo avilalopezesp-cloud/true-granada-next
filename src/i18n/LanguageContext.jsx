@@ -1,31 +1,30 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useCallback, useContext } from 'react';
+import { usePathname } from 'next/navigation';
+import { alternates, localize } from './routes';
 
 const LanguageContext = createContext(null);
 
-export function LanguageProvider({ children }) {
-  const [lang, setLangState] = useState('es');
+// The language comes from the URL (/en/... is English, the rest Spanish), so
+// the server already renders each page in its language and Google sees both.
+// Switching language goes to the same page in the other language.
+export function LanguageProvider({ lang = 'es', children }) {
+  const pathname = usePathname();
 
-  useEffect(() => {
-    // One-time sync from localStorage on mount — the default 'es' state
-    // above matches the server-rendered HTML, so this can't cause a
-    // hydration mismatch, just a second client-only render.
-    const stored = window.localStorage.getItem('true-granada-lang');
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (stored === 'en' || stored === 'es') setLangState(stored);
-  }, []);
+  const setLang = useCallback(
+    (next) => {
+      if (next === lang) return;
+      const target = alternates(pathname)[next] ?? (next === 'en' ? '/en' : '/');
+      // Each language has its own root layout, so this is a full page load anyway.
+      window.location.href = target + window.location.hash;
+    },
+    [lang, pathname],
+  );
 
-  useEffect(() => {
-    document.documentElement.lang = lang;
-  }, [lang]);
+  const href = useCallback((esPath) => localize(esPath, lang), [lang]);
 
-  function setLang(next) {
-    setLangState(next);
-    window.localStorage.setItem('true-granada-lang', next);
-  }
-
-  return <LanguageContext.Provider value={{ lang, setLang }}>{children}</LanguageContext.Provider>;
+  return <LanguageContext.Provider value={{ lang, setLang, href }}>{children}</LanguageContext.Provider>;
 }
 
 export function useLanguage() {
