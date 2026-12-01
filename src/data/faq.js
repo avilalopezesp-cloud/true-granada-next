@@ -17,7 +17,7 @@ export const FAQS = {
     },
     {
       q: '¿Qué pasa si hace mal tiempo?',
-      a: 'Las actividades de montaña y barranco dependen de que las condiciones sean seguras. Si el tiempo no acompaña, te avisamos por WhatsApp y buscamos contigo una solución.',
+      a: 'Las actividades de montaña y barranco dependen de que las condiciones sean seguras. Escríbenos y te explicamos qué pasa en tu caso antes de reservar.',
     },
     {
       q: '¿Cómo se paga y qué pasa si tengo que cancelar?',
@@ -37,7 +37,7 @@ export const FAQS = {
     },
     {
       q: '¿Puedo ir si viajo solo?',
-      a: 'Sí. Escríbenos y te contamos las opciones. Los precios de la e-bike son para grupos de 3 a 6 personas; si sois menos, lo vemos contigo.',
+      a: 'Escríbenos y lo vemos contigo. Los precios de la e-bike son para grupos de 3 a 6 personas.',
     },
     {
       q: '¿Cómo reservo?',
@@ -59,7 +59,7 @@ export const FAQS = {
     },
     {
       q: 'What happens if the weather is bad?',
-      a: "Mountain and canyon activities depend on conditions being safe. If the weather doesn't cooperate, we let you know on WhatsApp and work out a solution with you.",
+      a: "Mountain and canyon activities depend on conditions being safe. Message us and we'll explain what happens in your case before you book.",
     },
     {
       q: 'How do I pay, and what if I need to cancel?',
@@ -79,7 +79,7 @@ export const FAQS = {
     },
     {
       q: 'Can I come if I travel solo?',
-      a: "Yes. Message us and we'll tell you the options. E-bike prices are for groups of 3 to 6 people; if there are fewer of you, we'll work it out with you.",
+      a: "Message us and we'll look at it with you. E-bike prices are for groups of 3 to 6 people.",
     },
     {
       q: 'How do I book?',

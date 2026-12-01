@@ -25,7 +25,7 @@ const COPY = {
     steps: [
       { title: 'Te damos tu QR', text: 'Un QR con el código de tu alojamiento para recepción. Así cada reserva queda a tu nombre.' },
       { title: 'Reservan por WhatsApp', text: 'El huésped escanea y nos escribe con tu código ya puesto. Nosotros le atendemos y organizamos todo.' },
-      { title: 'Cobras a final de mes', text: 'Te pagamos la comisión cada mes con un informe de quién ha venido y qué ha hecho.' },
+      { title: 'Cobras a final de mes', text: 'Te pagamos la comisión cada mes, con un informe.' },
     ],
     calcKicker: 'Calculadora',
     calcTitle: '¿Cuánto puedes ganar?',
@@ -34,12 +34,12 @@ const COPY = {
     calcNote: 'Con la comisión estándar de 5 € por persona que hace la actividad. Si tu alojamiento mueve más volumen, te hacemos una propuesta a medida.',
     winsKicker: 'Qué gana cada uno',
     wins: [
-      { who: 'Tu alojamiento', text: 'Una comisión por cada huésped que vive una aventura, una respuesta fácil a «¿qué hacemos hoy?» y huéspedes que vuelven contentos.' },
+      { who: 'Tu alojamiento', text: 'Una comisión por cada huésped que vive una aventura y una respuesta fácil a «¿qué hacemos hoy?».' },
       { who: 'Tu recepción', text: 'Una salida gratis en e-bike para conocer la ruta. Si no la conoces, no la puedes recomendar.' },
       { who: 'Tu huésped', text: 'Un plan distinto en grupo pequeño, en español o inglés, sin experiencia previa y con alguien de confianza al otro lado.' },
     ],
     actKicker: 'Qué ofrecemos',
-    actTitle: 'Tres experiencias desde el Albaicín',
+    actTitle: 'Tres experiencias en Granada',
     activities: [
       { name: 'Ruta en e-bike por el Albaicín', detail: '2,5 h · sale de Plaza Larga', prices: ['3 personas: 55 €/pers.', '4–5 personas: 50 €/pers.', '6 personas: 45 €/pers.'] },
       { name: 'Vía ferrata en Quéntar', detail: '3–4 h · a 20 min de Granada', prices: ['Desde 55 €/pers.'] },
@@ -48,7 +48,7 @@ const COPY = {
     condKicker: 'Condiciones',
     conditions: [
       { title: 'Sin exclusividad', text: 'Puedes seguir recomendando lo que quieras.' },
-      { title: 'Sin coste', text: 'No pagas nada por entrar ni por el material.' },
+      { title: 'Sin coste', text: 'No pagas nada por colaborar.' },
       { title: 'TRUE atiende al huésped', text: 'Nosotros respondemos, reservamos, cobramos y hacemos la actividad.' },
     ],
     faqKicker: 'Preguntas frecuentes',
@@ -73,7 +73,7 @@ const COPY = {
     steps: [
       { title: 'We give you your QR', text: "A QR code with your property's code for reception, so every booking is credited to you." },
       { title: 'Guests book on WhatsApp', text: 'The guest scans and messages us with your code already filled in. We look after them and organise everything.' },
-      { title: 'You get paid monthly', text: 'We pay your commission every month with a report of who came and what they did.' },
+      { title: 'You get paid monthly', text: 'We pay your commission every month, with a report.' },
     ],
     calcKicker: 'Calculator',
     calcTitle: 'How much could you earn?',
@@ -82,12 +82,12 @@ const COPY = {
     calcNote: "Based on the standard €5 commission per person who does the activity. If your property has more volume, we'll make you a tailored offer.",
     winsKicker: 'What everyone gets',
     wins: [
-      { who: 'Your property', text: 'A commission for every guest who goes on an adventure, an easy answer to "what shall we do today?" and guests who come back happy.' },
+      { who: 'Your property', text: 'A commission for every guest who goes on an adventure and an easy answer to "what shall we do today?".' },
       { who: 'Your reception team', text: "A free e-bike outing to get to know the route. If you haven't done it, you can't recommend it." },
       { who: 'Your guests', text: 'Something different in a small group, in English or Spanish, no experience needed, with someone reliable on the other end.' },
     ],
     actKicker: 'What we offer',
-    actTitle: 'Three experiences from the Albaicín',
+    actTitle: 'Three experiences in Granada',
     activities: [
       { name: 'E-bike tour of the Albaicín', detail: '2.5 h · starts from Plaza Larga', prices: ['3 people: €55/person', '4–5 people: €50/person', '6 people: €45/person'] },
       { name: 'Via ferrata in Quéntar', detail: '3–4 h · 20 min from Granada', prices: ['From €55/person'] },
@@ -96,7 +96,7 @@ const COPY = {
     condKicker: 'Conditions',
     conditions: [
       { title: 'No exclusivity', text: 'Keep recommending whatever you like.' },
-      { title: 'No cost', text: 'Nothing to pay to join or for the materials.' },
+      { title: 'No cost', text: 'Nothing to pay to partner with us.' },
       { title: 'TRUE looks after the guest', text: 'We answer, book, take payment and run the activity.' },
     ],
     faqKicker: 'FAQ',
