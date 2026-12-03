@@ -1,9 +1,7 @@
-// Salidas compartidas abiertas: la misma lista alimenta /disena y /crew.
-// Forma de la futura tabla `salidas` de Supabase (fase 4 de M-016): cuando exista,
-// esta lista se lee de ahí y el panel /admin la mantiene. Hasta entonces se rellena a mano.
-// Nada inventado: solo salen las marcadas `confirmado: true`, con apuntados y plazas reales.
+// Salidas compartidas: viven en la tabla `salidas` de D1 (migrations/0001_inicial.sql),
+// se abren en /admin y se leen con useSalidas() (/api/salidas) en /disena y /crew.
+// Aquí solo quedan los nombres de los planes, los ejemplos de ?demo=1 y los filtros.
 //   fecha 'AAAA-MM-DD' · franja 'manana' | 'tarde' · plan: id de PLANES · minimo: personas para salir
-export const SALIDAS = [];
 
 export const PLANES = {
   'golden-hour': { es: 'Golden Hour Ride', en: 'Golden Hour Ride' },

@@ -9,7 +9,8 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import { whatsappLink } from '@/lib/whatsapp';
 import { useEffect, useState } from 'react';
 import { AGENDA_CREW } from '@/data/crew';
-import { SALIDAS, PLANES, salidasEjemplo, salidasAbiertas, aFecha } from '@/data/salidas';
+import { PLANES, aFecha } from '@/data/salidas';
+import { useSalidas } from '@/lib/useSalidas';
 
 // El enlace de la Comunidad de WhatsApp aún no existe ([DATO]): mientras
 // tanto, «Entrar» abre un chat con TRUE con el mensaje escrito.
@@ -66,7 +67,7 @@ export default function CrewClient() {
   const agenda = AGENDA_CREW.filter((a) => a.confirmado);
   const [demo, setDemo] = useState(false);
   useEffect(() => { setDemo(new URLSearchParams(window.location.search).get('demo') === '1'); }, []);
-  const salidas = salidasAbiertas(demo ? salidasEjemplo() : SALIDAS);
+  const salidas = useSalidas(demo);
   const entrar = ENLACE_COMUNIDAD || whatsappLink(c.mensaje);
   const M = 'px-[clamp(20px,4.4vw,64px)]';
 

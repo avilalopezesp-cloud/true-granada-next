@@ -94,6 +94,8 @@ export default function SociosClient() {
     e.preventDefault();
     const texto = c.msg({ nombre: nombre.trim(), tipo: c.tipos[tipo], dias: dias.sort((a, b) => a - b).map((d) => c.diasL[d].toLowerCase()).join(', '), grupo: c.grupos[grupo] });
     window.open(whatsappLink(texto), '_blank', 'noopener');
+    // Además queda en la bandeja de solicitudes del panel /admin.
+    fetch('/api/solicitudes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nombre: nombre.trim(), tipo: c.tipos[tipo], dias: dias.map((d) => c.diasL[d]).join(', '), grupo: c.grupos[grupo] }) }).catch(() => {});
   };
 
   return (

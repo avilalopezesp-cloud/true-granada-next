@@ -16,6 +16,10 @@
 			"service": "true-adventure"
 		}
 	],
+	// Base de datos de TRUE (M-016 fase 4): salidas, reservas, colaboradores. Esquema en migrations/.
+	"d1_databases": [
+		{ "binding": "DB", "database_name": "true-db", "database_id": "cb1dbcee-51e7-44c4-82ea-b17d744557a1", "migrations_dir": "migrations" }
+	],
 	"images": {
 		"binding": "IMAGES"
 	},

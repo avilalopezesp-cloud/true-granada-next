@@ -5,7 +5,8 @@ import Nav from '@/components/Nav';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { whatsappLink } from '@/lib/whatsapp';
 import { PARADAS, RUTAS_LISTAS, FINALES, CON, SALIDA, precioPorPersona } from '@/data/disena';
-import { SALIDAS, PLANES, salidasEjemplo, salidasAbiertas, aFecha } from '@/data/salidas';
+import { PLANES, aFecha } from '@/data/salidas';
+import { useSalidas } from '@/lib/useSalidas';
 import './disena.css';
 
 // «Diseña tu Granada» con el diseño del prototipo v3 (agencia,
@@ -237,6 +238,8 @@ export default function DisenaClient() {
   const [historiaLista, setHistoriaLista] = useState(false);
   const [salida, setSalida] = useState(null);
   const [demo, setDemo] = useState(false);
+  const [pendiente, setPendiente] = useState(null);
+  const [semilla, setSemilla] = useState('');
   const app = useRef(null);
 
   // ?con=… viene de la portada; ?hostel=ORI, del QR de un hostel.
@@ -245,19 +248,24 @@ export default function DisenaClient() {
     const c = q.get('con');
     const ej = q.get('demo') === '1';
     setDemo(ej);
+    const A = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    setSemilla(Array.from(crypto.getRandomValues(new Uint8Array(2)), (n) => A[n % 32]).join(''));
     const sid = q.get('salida');
-    const s0 = sid && salidasAbiertas(ej ? salidasEjemplo() : SALIDAS).find((x) => x.id === sid);
-    if (s0) { setSalida(s0.id); setFecha(aFecha(s0)); setFranja(s0.franja); setModo('solo'); setPaso('cuando'); return; }
+    if (sid) { setPendiente(sid.slice(0, 60)); setModo('solo'); setPaso('cuando'); return; }
     const h = (q.get('hostel') || '').replace(/[^a-z]/gi, '').slice(0, 4).toUpperCase();
     if (h) { setCodigoHostel(h); setModo('hostel'); setPaso('como'); }
     else if (CON.includes(c)) { setModo(c); setPaso('como'); }
   }, []);
 
-  const lista = useMemo(() => salidasAbiertas(demo ? salidasEjemplo() : SALIDAS), [demo]);
+  const lista = useSalidas(demo);
   const sal = lista.find((x) => x.id === salida);
   const planDe = (x) => PLANES[x.plan]?.[lang] || x.plan;
   useEffect(() => { if (sal && (!igual(aFecha(sal), fecha) || sal.franja !== franja)) setSalida(null); }, [fecha, franja, sal]);
   const unirse = (x) => { setSalida(x.id); setFecha(aFecha(x)); setFranja(x.franja); setVerCal(false); if (modo === 'amigos') setAbierto(true); };
+  useEffect(() => {
+    const x = pendiente && lista.find((s) => s.id === pendiente);
+    if (x) { setPendiente(null); setSalida(x.id); setFecha(aFecha(x)); setFranja(x.franja); }
+  }, [lista, pendiente]);
   const flujo = flujoDe(modo);
   const ir = (p) => {
     setPaso(p); setDice('');
@@ -295,13 +303,24 @@ export default function DisenaClient() {
   const codigo = useMemo(() => {
     let k = 0;
     `${elegidas.join('')}${final}${fecha.getDate()}${franja}${modo}`.split('').forEach((ch) => { k = (k * 31 + ch.charCodeAt(0)) % 9000; });
-    return `TRUE-${codigoHostel ? `${codigoHostel}-` : ''}${1000 + k}`;
-  }, [elegidas, final, fecha, franja, modo, codigoHostel]);
+    return `TRUE-${codigoHostel ? `${codigoHostel}-` : ''}${1000 + k}${semilla}`;
+  }, [elegidas, final, fecha, franja, modo, codigoHostel, semilla]);
 
   const nombres = paradas.map((p) => p[lang].n);
   const listaFrase = nombres.length > 1 ? `${nombres.slice(0, -1).join(', ')} ${t.y} ${nombres.at(-1)}` : nombres[0] || '';
   const porque = t.why({ cita: modo === 'pareja' && plan === 'cita', lista: listaFrase, tarde: franja === 'tarde', final: finalTexto });
 
+  // Guarda el pasaporte en el panel (sin datos personales) al pulsar «Reservar por WhatsApp».
+  const guardarReserva = () => {
+    if (demo) return;
+    const iso = `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, '0')}-${String(fecha.getDate()).padStart(2, '0')}`;
+    const cuerpo = JSON.stringify({
+      codigo, salida_id: sal?.id || null, modo, personas: total, fecha: iso, franja, compartida: !!(sal || social),
+      hostel_codigo: codigoHostel || null, nombre_ruta: nombre,
+      pasaporte: { paradas: elegidas, final, quien: modo, plan: modo === 'pareja' ? plan : null, personas: total, adultos, peques, mayores, idioma: t.idiomas[idioma], rol: rol ? t.roles[rol] : null, hostel: hostel.trim() || codigoHostel || null, abierto, lang },
+    });
+    try { navigator.sendBeacon('/api/reservas', new Blob([cuerpo], { type: 'application/json' })); } catch {}
+  };
   const textoWA = () => {
     const quien = modo === 'amigos' ? t.quien.amigos(personas) : modo === 'familia' ? t.quien.familia(adultos, peques, mayores) : t.quien[modo || 'solo'];
     const extra = [
@@ -600,7 +619,7 @@ export default function DisenaClient() {
                 {finalTexto && <div className="li"><span className="n">★</span><div><strong>{finalTexto}</strong><p>{finalElegido[lang][1]}</p></div></div>}
                 <div className="ref"><span>{dia} · {social ? t.compartidaC : t.privadaC}</span><b>{codigo}</b></div>
               </div>
-              <a className="btn main" href={whatsappLink(textoWA())} target="_blank" rel="noreferrer">{t.reservar}</a>
+              <a className="btn main" href={whatsappLink(textoWA())} target="_blank" rel="noreferrer" onClick={guardarReserva}>{t.reservar}</a>
               <div className="row"><button type="button" className="btn ghost small" style={{ flex: 1 }} onClick={descargarHistoria}>{historiaLista ? t.historiaOk : t.historia}</button></div>
               <p className="note">{t.nota}</p>
               <button type="button" className="btn ghost small" onClick={reiniciar}>{t.otraRuta}</button>
