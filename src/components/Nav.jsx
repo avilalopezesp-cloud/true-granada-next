@@ -9,8 +9,9 @@ import { whatsappLink } from '@/lib/whatsapp';
 const COPY = {
   es: {
     links: [
+      { href: '/disena', label: 'Diseña tu ruta' },
       { href: '/experiencias', label: 'Experiencias' },
-      { href: '/#crew', label: 'TRUE Crew' },
+      { href: '/crew', label: 'TRUE Crew' },
       { href: '/colaboradores', label: 'Para hostels' },
       { href: '/preguntas-frecuentes', label: 'Preguntas' },
     ],
@@ -23,8 +24,9 @@ const COPY = {
   },
   en: {
     links: [
+      { href: '/disena', label: 'Design your route' },
       { href: '/experiencias', label: 'Experiences' },
-      { href: '/#crew', label: 'TRUE Crew' },
+      { href: '/crew', label: 'TRUE Crew' },
       { href: '/colaboradores', label: 'For hostels' },
       { href: '/preguntas-frecuentes', label: 'FAQ' },
     ],

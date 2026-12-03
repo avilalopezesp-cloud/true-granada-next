@@ -20,6 +20,7 @@ const COPY = {
       {
         titulo: 'Experiencias',
         links: [
+          { href: '/disena', label: 'Diseña tu ruta' },
           { href: '/experiencias/ebike', label: 'E-bike por el Albaicín' },
           { href: '/experiencias/barranquismo', label: 'Barranquismo' },
           { href: '/experiencias/ferrata', label: 'Vía ferrata' },
@@ -29,8 +30,9 @@ const COPY = {
       {
         titulo: 'TRUE',
         links: [
-          { href: '/#crew', label: 'TRUE Crew' },
+          { href: '/crew', label: 'TRUE Crew' },
           { href: '/colaboradores', label: 'Para hostels' },
+          { href: '/colaboradores/socios', label: 'Para bares y talleres' },
           { href: '/preguntas-frecuentes', label: 'Preguntas frecuentes' },
           { href: '/blog', label: 'Blog' },
           { href: '/contacto', label: 'Contacto' },
@@ -46,6 +48,7 @@ const COPY = {
       {
         titulo: 'Experiences',
         links: [
+          { href: '/disena', label: 'Design your route' },
           { href: '/experiencias/ebike', label: 'E-bike through the Albaicín' },
           { href: '/experiencias/barranquismo', label: 'Canyoning' },
           { href: '/experiencias/ferrata', label: 'Via ferrata' },
@@ -55,8 +58,9 @@ const COPY = {
       {
         titulo: 'TRUE',
         links: [
-          { href: '/#crew', label: 'TRUE Crew' },
+          { href: '/crew', label: 'TRUE Crew' },
           { href: '/colaboradores', label: 'For hostels' },
+          { href: '/colaboradores/socios', label: 'For bars and workshops' },
           { href: '/preguntas-frecuentes', label: 'FAQ' },
           { href: '/blog', label: 'Blog' },
           { href: '/contacto', label: 'Contact' },

@@ -307,3 +307,18 @@ body:has(.pagina-negra) {
   .reveal.pre-reveal { opacity: 1; transform: none; }
   .boton:hover { transform: none; }
 }
+
+/* Diseña tu Granada: la ruta se dibuja y el sello cae. */
+.ruta-dibuja { stroke-dasharray: 1; stroke-dashoffset: 1; animation: rutaDibuja 1.8s ease-out .4s forwards; }
+@keyframes rutaDibuja { to { stroke-dashoffset: 0; } }
+.sello { transform: rotate(-14deg); animation: sello .5s ease-out 1.6s both; }
+@keyframes sello { from { transform: rotate(-14deg) scale(2.4); opacity: 0; } to { transform: rotate(-14deg) scale(1); opacity: 1; } }
+.raya-punteada-v {
+  background-image: radial-gradient(circle, var(--color-humo) 1.6px, transparent 1.8px);
+  background-size: 3px 8px;
+  background-repeat: repeat-y;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ruta-dibuja { animation: none; stroke-dashoffset: 0; }
+  .sello { animation: none; }
+}

@@ -10,7 +10,7 @@ const COPY = {
     titulo: <>Granada en <span className="whitespace-nowrap">e-bike,</span> <br className="max-md:hidden" />con gente de todo el mundo.</>,
     texto: 'Salimos de Plaza Larga con un guía del Albaicín. Tú eliges las paradas; el grupo decide dónde acaba la tarde.',
     pregunta: '¿Con quién vienes?',
-    pie: 'Elige una y seguimos por WhatsApp, con el mensaje ya escrito.',
+    pie: 'Elige una y diseña tu ruta en un minuto.',
     cabra: 'La Cabra de TRUE',
     datos: [
       { b: 'Desde 45 €', s: 'por persona, e-bike y casco incluidos' },
@@ -22,7 +22,7 @@ const COPY = {
     titulo: <>Granada by <span className="whitespace-nowrap">e-bike,</span> <br className="max-md:hidden" />with people from all over the world.</>,
     texto: 'We leave from Plaza Larga with a guide from the Albaicín. You pick the stops; the group decides how the evening ends.',
     pregunta: 'Who are you coming with?',
-    pie: 'Pick one and we carry on over WhatsApp, with the message already written.',
+    pie: 'Pick one and design your route in a minute.',
     cabra: 'The TRUE goat',
     datos: [
       { b: 'From €45', s: 'per person, e-bike and helmet included' },
@@ -59,9 +59,7 @@ export default function Portada() {
             {OPCIONES_CON.map((o) => (
               <li key={o.key}>
                 <a
-                  href={disenaHref(o.key, lang)}
-                  target="_blank"
-                  rel="noreferrer"
+                  href={disenaHref(o.key)}
                   className={`boton border px-5 py-3 text-[17px] hover:border-naranja hover:bg-naranja hover:text-black max-md:px-4 max-md:py-[11px] max-md:text-[16px] ${
                     o.key === 'hostel' ? 'border-beige bg-beige text-black' : 'vidrio border-white/45 text-white'
                   }`}
