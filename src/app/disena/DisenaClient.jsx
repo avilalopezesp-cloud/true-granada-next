@@ -5,6 +5,7 @@ import Nav from '@/components/Nav';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { whatsappLink } from '@/lib/whatsapp';
 import { PARADAS, RUTAS_LISTAS, FINALES, CON, SALIDA, precioPorPersona } from '@/data/disena';
+import { SALIDAS, PLANES, salidasEjemplo, salidasAbiertas, aFecha } from '@/data/salidas';
 import './disena.css';
 
 // «Diseña tu Granada» con el diseño del prototipo v3 (agencia,
@@ -42,6 +43,10 @@ const T = {
     precio: (p, k) => `${p} € por persona · ${p * k} € en total`,
     cuandoCabra: (m) => (m === 'hostel' ? '¿Cuándo te apuntas?' : '¿Qué día os viene bien?'),
     hoy: 'Hoy', manana: 'Mañana', otraFecha: 'Otra fecha',
+    salTit: 'Salidas abiertas', salEj: 'Ejemplo: así se verán cuando haya salidas reales.', salO: 'O elige otro día y abrimos una salida:',
+    van: (n) => (n === 1 ? 'ya va 1' : `ya van ${n}`), quedan: (n) => (n === 1 ? 'queda 1 plaza' : `quedan ${n} plazas`),
+    sale: 'Sale seguro', falta: (n) => (n === 1 ? 'Falta 1 para que salga' : `Faltan ${n} para que salga`),
+    enSalida: (p, n) => `Te unes a «${p}», ${n === 1 ? 'ya va 1' : `ya van ${n}`}. Te confirmamos plaza por WhatsApp.`,
     franjas: { manana: ['Mañana', 'Granada despertando'], tarde: ['Atardecer', 'La Alhambra se pone naranja'] },
     compartida: (d) => `Salida compartida · ${d}`, compartidaTxt: 'Vas con un grupo pequeño de viajeros. Te confirmamos plaza y hora por WhatsApp.',
     privada: (d) => `Salida privada · ${d}`, privadaTxt: (m) => `Solo ${m === 'familia' ? 'vuestra familia' : m === 'amigos' ? 'vuestro grupo' : 'vosotros'} con el guía. La hora te la confirmamos por WhatsApp.`,
@@ -66,7 +71,7 @@ const T = {
     y: 'y',
     wa: (d) => `Hola TRUE 🐐 Soy «${d.nombre}». Código ${d.codigo}.\n${d.cuando} · ${d.quien} · ${d.tipo}\nRuta en e-bike: Plaza Larga → ${d.paradas}${d.final ? `\nPara acabar: ${d.final}` : ''}${d.extra ? `\n${d.extra}` : ''}\n¿Tenéis plaza?`,
     quien: { solo: '1 persona (solo/a)', hostel: '1 persona (desde un hostel)', pareja: '2 personas (pareja)', amigos: (k) => `${k} amigos`, familia: (a, p, m) => `${a} adultos, ${p} peques y ${m} mayores` },
-    extra: { hostel: (h) => `Hostel: ${h}`, idioma: (l) => `Idioma: ${l}`, rol: (r) => `Aporto: ${r}`, cita: 'Plan cita', colegas: 'Plan colegas' },
+    extra: { salida: (p, n) => `Me uno a la salida «${p}» (ya van ${n})`, hostel: (h) => `Hostel: ${h}`, idioma: (l) => `Idioma: ${l}`, rol: (r) => `Aporto: ${r}`, cita: 'Plan cita', colegas: 'Plan colegas' },
     historiaArriba: 'Mi Granada en e-bike · @betrue.esp', historiaAbajo: 'Diseña la tuya en betrue.es',
   },
   en: {
@@ -96,6 +101,10 @@ const T = {
     precio: (p, k) => `€${p} per person · €${p * k} in total`,
     cuandoCabra: (m) => (m === 'hostel' ? 'When are you joining?' : 'Which day suits you?'),
     hoy: 'Today', manana: 'Tomorrow', otraFecha: 'Another date',
+    salTit: 'Open rides', salEj: 'Example: this is how they will look once there are real rides.', salO: 'Or pick another day and we open a ride:',
+    van: (n) => (n === 1 ? '1 in' : `${n} in`), quedan: (n) => (n === 1 ? '1 spot left' : `${n} spots left`),
+    sale: 'Going ahead', falta: (n) => (n === 1 ? '1 more needed to go' : `${n} more needed to go`),
+    enSalida: (p, n) => `You join «${p}», ${n} already in. We confirm your spot on WhatsApp.`,
     franjas: { manana: ['Morning', 'Granada waking up'], tarde: ['Sunset', 'The Alhambra turns orange'] },
     compartida: (d) => `Shared ride · ${d}`, compartidaTxt: 'You ride with a small group of travellers. We confirm your place and time on WhatsApp.',
     privada: (d) => `Private ride · ${d}`, privadaTxt: () => 'Just your group and the guide. We confirm the time on WhatsApp.',
@@ -120,7 +129,7 @@ const T = {
     y: 'and',
     wa: (d) => `Hi TRUE 🐐 I'm "${d.nombre}". Code ${d.codigo}.\n${d.cuando} · ${d.quien} · ${d.tipo}\nE-bike route: Plaza Larga → ${d.paradas}${d.final ? `\nTo finish: ${d.final}` : ''}${d.extra ? `\n${d.extra}` : ''}\nDo you have space?`,
     quien: { solo: '1 person (solo)', hostel: '1 person (from a hostel)', pareja: '2 people (couple)', amigos: (k) => `${k} friends`, familia: (a, p, m) => `${a} adults, ${p} kids and ${m} seniors` },
-    extra: { hostel: (h) => `Hostel: ${h}`, idioma: (l) => `Language: ${l}`, rol: (r) => `I bring: ${r}`, cita: 'Date plan', colegas: 'Buddy plan' },
+    extra: { salida: (p, n) => `I'm joining the «${p}» ride (${n} already in)`, hostel: (h) => `Hostel: ${h}`, idioma: (l) => `Language: ${l}`, rol: (r) => `I bring: ${r}`, cita: 'Date plan', colegas: 'Buddy plan' },
     historiaArriba: 'My Granada by e-bike · @betrue.esp', historiaAbajo: 'Design yours at betrue.es',
   },
 };
@@ -155,7 +164,7 @@ function flujoDe(modo) {
 // La Cabra del prototipo.
 const CABRA = '<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="21" fill="#2a1c14" stroke="#baa373"/><path d="M14 14c-4-6 2-9 5-4M30 14c4-6-2-9-5-4" stroke="#baa373" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M15 17q7-5 14 0l-1 10q-6 9-12 0z" fill="#efe4cc"/><circle cx="19" cy="21" r="1.6" fill="#1f120c"/><circle cx="25" cy="21" r="1.6" fill="#1f120c"/><path d="M20 29q2 2 4 0" stroke="#1f120c" fill="none"/><path d="M19 30l3 6 3-6" fill="#db662c"/></svg>';
 const Cabra = ({ size }) => <span style={size ? { width: size, height: size, display: 'block' } : { display: 'contents' }} dangerouslySetInnerHTML={{ __html: size ? CABRA.replace('viewBox', `width="${size}" height="${size}" viewBox`) : CABRA }} />;
-const Dice = ({ children }) => <div className="goat"><Cabra /><div className="bubble">{children}</div></div>;
+const Dice = ({ children }) => <div className="goat"><img src="/images/true-goat-160.png" alt="" width="56" height="56" /><div className="bubble">{children}</div></div>;
 
 const ARTE = {
   nicolas: '<path d="M0 120L60 70L110 100L170 50L230 95L280 65L320 90V190H0Z" fill="#efe4cc"/><path d="M0 150H320V190H0Z" fill="#1f120c"/><g fill="#1f120c"><rect x="90" y="118" width="150" height="34"/><rect x="100" y="98" width="22" height="22"/><rect x="150" y="88" width="26" height="32"/></g>',
@@ -226,17 +235,29 @@ export default function DisenaClient() {
   const [rol, setRol] = useState(null);
   const [dice, setDice] = useState('');
   const [historiaLista, setHistoriaLista] = useState(false);
+  const [salida, setSalida] = useState(null);
+  const [demo, setDemo] = useState(false);
   const app = useRef(null);
 
   // ?con=… viene de la portada; ?hostel=ORI, del QR de un hostel.
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
     const c = q.get('con');
+    const ej = q.get('demo') === '1';
+    setDemo(ej);
+    const sid = q.get('salida');
+    const s0 = sid && salidasAbiertas(ej ? salidasEjemplo() : SALIDAS).find((x) => x.id === sid);
+    if (s0) { setSalida(s0.id); setFecha(aFecha(s0)); setFranja(s0.franja); setModo('solo'); setPaso('cuando'); return; }
     const h = (q.get('hostel') || '').replace(/[^a-z]/gi, '').slice(0, 4).toUpperCase();
     if (h) { setCodigoHostel(h); setModo('hostel'); setPaso('como'); }
     else if (CON.includes(c)) { setModo(c); setPaso('como'); }
   }, []);
 
+  const lista = useMemo(() => salidasAbiertas(demo ? salidasEjemplo() : SALIDAS), [demo]);
+  const sal = lista.find((x) => x.id === salida);
+  const planDe = (x) => PLANES[x.plan]?.[lang] || x.plan;
+  useEffect(() => { if (sal && (!igual(aFecha(sal), fecha) || sal.franja !== franja)) setSalida(null); }, [fecha, franja, sal]);
+  const unirse = (x) => { setSalida(x.id); setFecha(aFecha(x)); setFranja(x.franja); setVerCal(false); if (modo === 'amigos') setAbierto(true); };
   const flujo = flujoDe(modo);
   const ir = (p) => {
     setPaso(p); setDice('');
@@ -284,6 +305,7 @@ export default function DisenaClient() {
   const textoWA = () => {
     const quien = modo === 'amigos' ? t.quien.amigos(personas) : modo === 'familia' ? t.quien.familia(adultos, peques, mayores) : t.quien[modo || 'solo'];
     const extra = [
+      sal && t.extra.salida(planDe(sal), sal.apuntados),
       modo === 'pareja' && t.extra[plan],
       modo === 'hostel' && (hostel.trim() || codigoHostel) && t.extra.hostel(hostel.trim() || codigoHostel),
       (modo === 'solo' || modo === 'hostel') && t.extra.idioma(t.idiomas[idioma]),
@@ -437,7 +459,7 @@ export default function DisenaClient() {
             <div style={{ position: 'absolute', right: 0, top: 12, fontSize: 11, fontWeight: 700, color: 'var(--gold)', letterSpacing: '.04em' }}>{lang === 'es' ? 'PASAPORTE' : 'PASSPORT'}</div>
           </div>
 
-          <div className="screen" aria-live="polite">
+          <div className="screen" data-paso={paso} aria-live="polite">
             {paso === 'inicio' && (<>
               <Dice>{t.inicioCabra}</Dice>
               <h2>{t.inicioTitulo}</h2>
@@ -461,6 +483,25 @@ export default function DisenaClient() {
 
             {paso === 'cuando' && (<>
               <Dice>{t.cuandoCabra(modo)}</Dice>
+              {(modo === 'solo' || modo === 'hostel' || modo === 'amigos') && lista.length > 0 && (
+                <div className="sal">
+                  <h3>{t.salTit}</h3>
+                  {demo && <span className="ej">{t.salEj}</span>}
+                  {lista.map((x) => {
+                    const f = aFecha(x); const falta = Math.max(0, x.minimo - x.apuntados);
+                    return (
+                      <button key={x.id} type="button" className={`sa${salida === x.id ? ' sel' : ''}`} aria-pressed={salida === x.id} onClick={() => unirse(x)}>
+                        <b>{planDe(x)}</b>
+                        <span className="va">{t.van(x.apuntados)}<br /><small>{t.quedan(x.plazas - x.apuntados)}</small></span>
+                        <small>{etiquetaDia(f, lang, t)} · {f.getDate()}/{f.getMonth() + 1} · {t.franjas[x.franja][0].toLowerCase()}</small>
+                        <span className="bar" aria-hidden="true">{Array.from({ length: x.plazas }, (_, i) => <i key={i} className={i < x.apuntados ? 'on' : ''} />)}</span>
+                        <span className={`ok${falta ? ' falta' : ''}`}>{falta ? t.falta(falta) : t.sale}</span>
+                      </button>
+                    );
+                  })}
+                  <p className="lbl">{t.salO}</p>
+                </div>
+              )}
               <div className="scrollx">
                 {Array.from({ length: 7 }, (_, i) => sumaDias(hoy(), i)).map((d) => (
                   <button key={d.toDateString()} type="button" className={`chip${igual(d, fecha) && !verCal ? ' sel' : ''}`} aria-pressed={igual(d, fecha)} onClick={() => { setFecha(d); setVerCal(false); }}>{etiquetaDia(d, lang, t)}</button>
@@ -474,7 +515,7 @@ export default function DisenaClient() {
                 {['manana', 'tarde'].map((f) => <Opt key={f} on={franja === f} onClick={() => setFranja(f)} b={t.franjas[f][0]} s={t.franjas[f][1]} />)}
               </div>
               <div className="dep">
-                <span><b>{social ? t.compartida(dia) : t.privada(dia)}</b><br /><span className="note">{social ? t.compartidaTxt : t.privadaTxt(modo)}</span></span>
+                <span><b>{sal || social ? t.compartida(dia) : t.privada(dia)}</b><br /><span className="note">{sal ? t.enSalida(planDe(sal), sal.apuntados) : social ? t.compartidaTxt : t.privadaTxt(modo)}</span></span>
               </div>
               {pie()}
             </>)}

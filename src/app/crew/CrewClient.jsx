@@ -7,7 +7,9 @@ import Footer from '@/components/Footer';
 import CabraCamino from '@/components/CabraCamino';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { whatsappLink } from '@/lib/whatsapp';
+import { useEffect, useState } from 'react';
 import { AGENDA_CREW } from '@/data/crew';
+import { SALIDAS, PLANES, salidasEjemplo, salidasAbiertas, aFecha } from '@/data/salidas';
 
 // El enlace de la Comunidad de WhatsApp aún no existe ([DATO]): mientras
 // tanto, «Entrar» abre un chat con TRUE con el mensaje escrito.
@@ -28,6 +30,7 @@ const C = {
       ['La regla', 'La de cualquier recepción que se precie: nadie se queda solo en un rincón.'],
     ],
     agendaTitulo: 'Esta semana',
+    salidas: 'Salidas abiertas', ej: 'Ejemplo: así se verán cuando haya salidas reales.', van: (n, p) => `ya van ${n} · quedan ${p - n}`, unirme: 'Unirme', manana: 'mañana', tarde: 'atardecer',
     sinAgenda: 'La agenda de cada semana se publica en el grupo del Crew.',
     hostelTitulo: '¿Trabajas en un hostel?',
     hostelTexto: 'Tus huéspedes preguntan qué hacer y con quién. Mándalos a Plaza Larga.',
@@ -48,6 +51,7 @@ const C = {
       ['The rule', 'The rule of any decent reception desk: nobody is left alone in a corner.'],
     ],
     agendaTitulo: 'This week',
+    salidas: 'Open rides', ej: 'Example: this is how they will look once there are real rides.', van: (n, p) => `${n} in · ${p - n} spots left`, unirme: 'Join', manana: 'morning', tarde: 'sunset',
     sinAgenda: 'Each week’s plans are posted in the Crew group.',
     hostelTitulo: 'Do you work at a hostel?',
     hostelTexto: 'Your guests ask what to do and who with. Send them to Plaza Larga.',
@@ -60,6 +64,9 @@ export default function CrewClient() {
   const { lang } = useLanguage();
   const c = C[lang];
   const agenda = AGENDA_CREW.filter((a) => a.confirmado);
+  const [demo, setDemo] = useState(false);
+  useEffect(() => { setDemo(new URLSearchParams(window.location.search).get('demo') === '1'); }, []);
+  const salidas = salidasAbiertas(demo ? salidasEjemplo() : SALIDAS);
   const entrar = ENLACE_COMUNIDAD || whatsappLink(c.mensaje);
   const M = 'px-[clamp(20px,4.4vw,64px)]';
 
@@ -95,6 +102,22 @@ export default function CrewClient() {
         </section>
 
         <section className={`${M} py-[clamp(72px,10vw,140px)]`}>
+          {salidas.length > 0 && (<>
+            <h2 className="font-titulo text-[clamp(24px,2.2vw,30px)] text-beige">{c.salidas}</h2>
+            {demo && <p className="mt-1 text-[15px] text-naranja">{c.ej}</p>}
+            <ul className="mb-14 mt-4 border-t border-raya">
+              {salidas.map((x) => {
+                const f = aFecha(x);
+                return (
+                  <li key={x.id} className="grid grid-cols-[10em_1fr_auto] items-center gap-6 border-b border-raya py-5 max-md:grid-cols-1 max-md:gap-2">
+                    <span className="font-titulo text-[18px] text-white">{f.toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB', { weekday: 'long', day: 'numeric', month: 'short' })} · {c[x.franja]}</span>
+                    <span className="text-[18px] text-hueso">{PLANES[x.plan]?.[lang]} <span className="text-beige">· {c.van(x.apuntados, x.plazas)}</span></span>
+                    <Link href={`/disena?salida=${x.id}${demo ? '&demo=1' : ''}`} className="boton bg-naranja px-5 py-3 text-[16px] text-black hover:bg-white">{c.unirme}</Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </>)}
           <h2 className="reveal font-titulo text-[clamp(24px,2.2vw,30px)] text-beige">{c.agendaTitulo}</h2>
           {agenda.length > 0 ? (
             <ul className="mt-4 border-t border-raya">
