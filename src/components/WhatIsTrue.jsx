@@ -9,7 +9,7 @@ const COPY = {
     title: <>No somos una empresa<br />de tours.<br />Somos <em className="font-light italic text-gold2">locales.</em></>,
     quote: 'No vendemos paquetes de actividades.',
     points: [
-      { strong: 'Equipo del Albaicín', text: 'vivimos y trabajamos en el Albaicín y ayudamos a viajeros a vivir Granada de la forma que más les gusta.' },
+      { strong: 'Equipo del Albaicín', text: 'nacimos aquí y ayudamos a viajeros a vivir Granada de la forma que más les gusta.' },
       { strong: 'Te escuchamos primero', text: 'cada persona busca algo diferente, por eso preguntamos antes de recomendar.' },
       { strong: 'Conexión real', text: 'las actividades son solo la herramienta. Lo que ofrecemos es la Granada que la mayoría no llega a conocer.' },
     ],
@@ -19,7 +19,7 @@ const COPY = {
     title: <>We&apos;re not a tour<br />company.<br />We&apos;re <em className="font-light italic text-gold2">locals.</em></>,
     quote: "We don't sell activity packages.",
     points: [
-      { strong: 'Team from the Albaicín', text: 'we live and work in the Albaicín and help travellers experience Granada the way they actually enjoy it.' },
+      { strong: 'Team from the Albaicín', text: 'we were born here and help travelers experience Granada the way they actually enjoy it.' },
       { strong: 'We listen first', text: 'everyone is looking for something different, so we ask before we recommend.' },
       { strong: 'Real connection', text: "the activities are just the tool. What we offer is the Granada most people never get to know." },
     ],
