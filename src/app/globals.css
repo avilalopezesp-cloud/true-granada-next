@@ -183,6 +183,7 @@ video {
   html { scroll-behavior: auto; }
 }
 
+
 /* ─── PARTNERS PAGE ──────────────────────────────────────── */
 /* Slow zoom-out of the hero photo, once, on load. */
 @keyframes partnersZoom {
