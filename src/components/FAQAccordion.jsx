@@ -6,6 +6,14 @@ import { useLanguage } from '@/i18n/LanguageContext';
 const FAQS = {
   es: [
     {
+      q: '¿Dónde quedamos?',
+      a: 'En Plaza Larga, en el Albaicín. Todas las salidas en e-bike empiezan ahí. Para el barranquismo y la vía ferrata te contamos el punto de encuentro al reservar.',
+    },
+    {
+      q: '¿Cuánto cuesta la ruta en e-bike?',
+      a: 'Depende de cuántos seáis: 55 € por persona en un grupo de 3, 50 € si sois 4 o 5 y 45 € si sois 6. La e-bike y el casco están incluidos. Dura unas 2 h 30 con paradas.',
+    },
+    {
       q: '¿Qué es TRUE?',
       a: 'TRUE es una forma diferente de descubrir Granada. Conectamos personas con actividades, lugares y experiencias para que cada una pueda vivir la ciudad a su manera.',
     },
@@ -47,6 +55,14 @@ const FAQS = {
     },
   ],
   en: [
+    {
+      q: 'Where do we meet?',
+      a: 'In Plaza Larga, in the Albaicín. Every e-bike ride starts there. For canyoning and the via ferrata we tell you the meeting point when you book.',
+    },
+    {
+      q: 'How much is the e-bike route?',
+      a: 'It depends on how many of you there are: €55 per person in a group of 3, €50 for 4 or 5 and €45 for 6. E-bike and helmet are included. It takes about 2 h 30 with stops.',
+    },
     {
       q: 'What is TRUE?',
       a: "TRUE is a different way to discover Granada. We connect people with activities, places and experiences so everyone can live the city their own way.",
@@ -96,30 +112,30 @@ export default function FAQAccordion() {
   const [openIndex, setOpenIndex] = useState(0);
 
   return (
-    <div className="mx-auto max-w-[760px]">
+    <div className="max-w-[860px] border-t border-raya">
       {faqs.map((item, i) => {
         const open = openIndex === i;
+        const id = `faq-${i}`;
         return (
-          <div key={item.q} className="border-b border-black/10">
-            <button
-              type="button"
-              onClick={() => setOpenIndex(open ? null : i)}
-              aria-expanded={open}
-              className="flex w-full items-center justify-between gap-5 py-5 text-left"
-            >
-              <span className="font-serif text-[17px] font-bold text-ink sm:text-[19px]">{item.q}</span>
-              <span
-                className={`relative flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-gold/40 text-gold2 transition-transform duration-300 ${
-                  open ? 'rotate-45' : ''
-                }`}
+          <div key={item.q} className="border-b border-raya">
+            <h2>
+              <button
+                type="button"
+                onClick={() => setOpenIndex(open ? null : i)}
+                aria-expanded={open}
+                aria-controls={id}
+                className="flex w-full items-center justify-between gap-6 py-6 text-left"
               >
-                <span className="absolute h-[1.5px] w-3 bg-current" />
-                <span className="absolute h-3 w-[1.5px] bg-current" />
-              </span>
-            </button>
-            <div className="grid transition-[grid-template-rows] duration-300 ease-in-out" style={{ gridTemplateRows: open ? '1fr' : '0fr' }}>
+                <span className={`font-titulo text-[clamp(20px,1.9vw,26px)] leading-[1.15] tracking-[-.01em] ${open ? 'text-naranja' : 'text-white'}`}>{item.q}</span>
+                <span aria-hidden="true" className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/40 text-white transition-transform duration-300 ${open ? 'rotate-45' : ''}`}>
+                  <span className="absolute h-[1.5px] w-3 bg-current" />
+                  <span className="absolute h-3 w-[1.5px] bg-current" />
+                </span>
+              </button>
+            </h2>
+            <div id={id} className="grid transition-[grid-template-rows] duration-300 ease-in-out" style={{ gridTemplateRows: open ? '1fr' : '0fr' }}>
               <div className="overflow-hidden">
-                <p className="max-w-[640px] pb-5 text-[15px] leading-[1.75] text-ink2">{item.a}</p>
+                <p className="max-w-[40em] pb-7 text-[18px] leading-[1.6] text-humo">{item.a}</p>
               </div>
             </div>
           </div>

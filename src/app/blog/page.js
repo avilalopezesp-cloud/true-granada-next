@@ -15,10 +15,10 @@ export const metadata = {
 
 export default function BlogIndexPage() {
   return (
-    <>
+    <div className="pagina-negra">
       <Nav />
       <BlogListClient />
       <Footer />
-    </>
+    </div>
   );
 }

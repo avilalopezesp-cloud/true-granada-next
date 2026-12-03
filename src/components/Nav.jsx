@@ -4,133 +4,146 @@ import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { whatsappLink } from '@/lib/whatsapp';
 
 const COPY = {
   es: {
     links: [
       { href: '/experiencias', label: 'Experiencias' },
-      { href: '/#adventure', label: 'Elige tu aventura' },
-      { href: '/nosotros', label: 'Nosotros' },
-      { href: '/blog', label: 'Blog' },
+      { href: '/#crew', label: 'TRUE Crew' },
+      { href: '/colaboradores', label: 'Para hostels' },
+      { href: '/preguntas-frecuentes', label: 'Preguntas' },
     ],
-    cta: 'Hablemos →',
-    openMenu: 'Abrir menú',
+    otroIdioma: 'English',
+    whatsapp: 'WhatsApp',
+    abrir: 'Abrir menú',
+    cerrar: 'Cerrar menú',
+    inicio: 'TRUE, inicio',
+    principal: 'Principal',
   },
   en: {
     links: [
       { href: '/experiencias', label: 'Experiences' },
-      { href: '/#adventure', label: "Choose your adventure" },
-      { href: '/nosotros', label: 'About Us' },
-      { href: '/blog', label: 'Blog' },
+      { href: '/#crew', label: 'TRUE Crew' },
+      { href: '/colaboradores', label: 'For hostels' },
+      { href: '/preguntas-frecuentes', label: 'FAQ' },
     ],
-    cta: "Let's talk →",
-    openMenu: 'Open menu',
+    otroIdioma: 'Español',
+    whatsapp: 'WhatsApp',
+    abrir: 'Open menu',
+    cerrar: 'Close menu',
+    inicio: 'TRUE, home',
+    principal: 'Main',
   },
 };
 
-export default function Nav() {
+// `transparente`: la cabecera empieza sin fondo encima de una foto o vídeo
+// y se vuelve negra al bajar. Sin él, es negra desde el principio.
+export default function Nav({ transparente = false }) {
   const { lang, setLang } = useLanguage();
   const c = COPY[lang];
-  const [scrolled, setScrolled] = useState(false);
-  const [open, setOpen] = useState(false);
+  const [bajado, setBajado] = useState(false);
+  const [abierto, setAbierto] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => setBajado(window.scrollY > 40);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   useEffect(() => {
-    document.body.classList.toggle('overflow-hidden', open);
-  }, [open]);
+    document.body.classList.toggle('overflow-hidden', abierto);
+  }, [abierto]);
 
   useEffect(() => {
-    const onKey = (e) => { if (e.key === 'Escape') setOpen(false); };
+    const onKey = (e) => { if (e.key === 'Escape') setAbierto(false); };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, []);
 
+  const solido = !transparente || bajado || abierto;
+  const cambiarIdioma = () => setLang(lang === 'es' ? 'en' : 'es');
+
   return (
-    <nav
-      className={`fixed inset-x-0 top-0 z-[100] flex h-[66px] items-center justify-between border-b px-7 transition-shadow ${
-        scrolled ? 'border-white/[.08] shadow-[0_6px_24px_rgba(0,0,0,.25)]' : 'border-transparent'
+    <header
+      className={`foco fixed inset-x-0 top-0 z-[100] transition-colors duration-300 ${
+        solido ? 'bg-negro/95 backdrop-blur-md' : 'bg-gradient-to-b from-black/50 to-transparent'
       }`}
     >
-      <div className="absolute inset-0 -z-10 bg-[rgba(20,17,13,.88)] backdrop-blur-md" />
+      <div className="flex h-[72px] items-center justify-between px-[clamp(20px,4.4vw,64px)]">
+        <Link href="/" aria-label={c.inicio} onClick={() => setAbierto(false)} className="shrink-0">
+          <Image src="/images/logo-true.png" alt="T.R.U.E. Albayzín" width={917} height={500} priority sizes="96px" className="h-[52px] w-auto" />
+        </Link>
 
-      <Link
-        href="/"
-        onClick={() => { setOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-        className="flex items-center gap-2.5"
-      >
-        <Image src="/images/logo-true.png" alt="T.R.U.E. Albaycín" width={917} height={500} priority className="h-[62px] w-auto" />
-      </Link>
-
-      <div
-        id="nav-links"
-        className={`flex items-center gap-7 max-md:fixed max-md:inset-x-0 max-md:top-[66px] max-md:bottom-0 max-md:flex-col max-md:items-start max-md:gap-0 max-md:bg-[rgb(20,17,13)] max-md:px-7 max-md:pt-3 max-md:pb-10 max-md:transition-transform max-md:duration-300 ${
-          open ? 'max-md:translate-x-0' : 'max-md:translate-x-full'
-        }`}
-      >
-        {c.links.map((link) => (
+        <nav aria-label={c.principal} className="flex items-center gap-8 font-titulo text-[16px] text-white max-md:hidden">
+          {c.links.map((l) => (
+            <a key={l.href} href={l.href} className="underline-offset-[6px] hover:underline">
+              {l.label}
+            </a>
+          ))}
+          <button type="button" onClick={cambiarIdioma} lang={lang === 'es' ? 'en' : 'es'} className="underline-offset-[6px] hover:underline">
+            {c.otroIdioma}
+          </button>
           <a
-            key={link.href}
-            href={link.href}
-            onClick={() => setOpen(false)}
-            className="group relative pb-[3px] font-serif text-[19px] font-semibold text-[rgba(245,240,232,.85)] transition-colors hover:text-white max-md:w-full max-md:border-b max-md:border-white/[.08] max-md:py-4 max-md:text-base max-md:text-[rgba(245,240,232,.85)]"
+            href={whatsappLink()}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full border-[1.5px] border-white px-[18px] py-[8px] transition-colors hover:border-naranja hover:bg-naranja hover:text-black"
           >
-            {link.label}
-            <span className="absolute inset-x-0 bottom-0 h-px origin-right scale-x-0 bg-gold transition-transform duration-300 group-hover:origin-left group-hover:scale-x-100 max-md:hidden" />
+            {c.whatsapp}
           </a>
-        ))}
+        </nav>
 
-        <LangToggle lang={lang} setLang={setLang} className="max-md:mt-5" />
-
-        <a
-          href="/contacto"
-          onClick={() => setOpen(false)}
-          className="rounded-md bg-gold px-[22px] py-[11px] font-serif text-base font-bold text-ink transition-colors hover:bg-gold2 hover:text-white max-md:mt-5 max-md:inline-flex max-md:w-full max-md:justify-center max-md:px-5 max-md:py-3.5"
-        >
-          {c.cta}
-        </a>
+        <div className="flex items-center gap-3 md:hidden">
+          <a
+            href={whatsappLink()}
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full border-[1.5px] border-white px-4 py-[7px] font-titulo text-[15px] text-white"
+          >
+            {c.whatsapp}
+          </a>
+          <button
+            type="button"
+            aria-label={abierto ? c.cerrar : c.abrir}
+            aria-expanded={abierto}
+            aria-controls="menu-movil"
+            onClick={() => setAbierto((v) => !v)}
+            className="flex h-11 w-11 flex-col items-center justify-center gap-[6px]"
+          >
+            <span className={`block h-0.5 w-6 bg-white transition-transform ${abierto ? 'translate-y-[8px] rotate-45' : ''}`} />
+            <span className={`block h-0.5 w-6 bg-white transition-opacity ${abierto ? 'opacity-0' : ''}`} />
+            <span className={`block h-0.5 w-6 bg-white transition-transform ${abierto ? '-translate-y-[8px] -rotate-45' : ''}`} />
+          </button>
+        </div>
       </div>
 
-      <button
-        type="button"
-        aria-label={c.openMenu}
-        aria-expanded={open}
-        aria-controls="nav-links"
-        onClick={() => setOpen((v) => !v)}
-        className="z-[101] flex flex-col gap-[5px] p-1 md:hidden"
+      <nav
+        id="menu-movil"
+        aria-label={c.principal}
+        hidden={!abierto}
+        className="h-[calc(100svh-72px)] bg-negro px-5 pb-10 pt-4 md:hidden"
       >
-        <span className={`block h-0.5 w-[22px] rounded bg-cream transition-transform ${open ? 'translate-y-[7px] rotate-45' : ''}`} />
-        <span className={`block h-0.5 w-[22px] rounded bg-cream transition-opacity ${open ? 'opacity-0' : ''}`} />
-        <span className={`block h-0.5 w-[22px] rounded bg-cream transition-transform ${open ? '-translate-y-[7px] -rotate-45' : ''}`} />
-      </button>
-    </nav>
-  );
-}
-
-export function LangToggle({ lang, setLang, className = '' }) {
-  return (
-    <div className={`flex items-center overflow-hidden rounded-full border border-white/15 text-[11px] font-bold tracking-[.05em] ${className}`}>
-      <button
-        type="button"
-        onClick={() => setLang('es')}
-        aria-pressed={lang === 'es'}
-        className={`px-2.5 py-1 transition-colors ${lang === 'es' ? 'bg-gold text-ink' : 'text-white/60 hover:text-white'}`}
-      >
-        ES
-      </button>
-      <button
-        type="button"
-        onClick={() => setLang('en')}
-        aria-pressed={lang === 'en'}
-        className={`px-2.5 py-1 transition-colors ${lang === 'en' ? 'bg-gold text-ink' : 'text-white/60 hover:text-white'}`}
-      >
-        EN
-      </button>
-    </div>
+        {c.links.map((l) => (
+          <a
+            key={l.href}
+            href={l.href}
+            onClick={() => setAbierto(false)}
+            className="block border-b border-raya py-5 font-titulo text-[30px] leading-none tracking-[-.02em] text-white"
+          >
+            {l.label}
+          </a>
+        ))}
+        <button
+          type="button"
+          onClick={() => { cambiarIdioma(); setAbierto(false); }}
+          lang={lang === 'es' ? 'en' : 'es'}
+          className="mt-6 font-titulo text-[18px] text-beige underline underline-offset-[6px]"
+        >
+          {c.otroIdioma}
+        </button>
+      </nav>
+    </header>
   );
 }

@@ -6,16 +6,16 @@ import { useLanguage } from '@/i18n/LanguageContext';
 
 const COPY = {
   es: {
-    headline: <>Granada no se recorre. <em className="font-light italic text-gold">Se diseña.</em></>,
-    stopsTitle: '5 paradas, la ruta la haces tú',
+    headline: 'Granada no se recorre. Se diseña.',
+    stopsTitle: 'Cómo es la salida',
     closingTitle: '¿Listos para pedalear?',
-    closingText: 'E-bike y casco incluidos, guía local y grupos de máximo 6 personas. Escríbenos y en menos de 1 hora tenéis todo organizado.',
+    closingText: 'E-bike y casco incluidos, guía local y grupos de máximo 6 personas. Escríbenos con el día y cuántos sois.',
   },
   en: {
-    headline: <>Granada isn&apos;t toured. <em className="font-light italic text-gold">It&apos;s designed.</em></>,
-    stopsTitle: '5 stops, you make the route',
+    headline: "Granada isn't toured. It's designed.",
+    stopsTitle: 'How the ride goes',
     closingTitle: 'Ready to pedal?',
-    closingText: 'E-bike and helmet included, local guide and groups of up to 6 people. Message us and everything is organized in under an hour.',
+    closingText: 'E-bike and helmet included, local guide and groups of up to 6 people. Message us with the day and how many you are.',
   },
 };
 

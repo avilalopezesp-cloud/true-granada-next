@@ -1,7 +1,5 @@
 import "./globals.css";
 import ScrollRevealInit from "@/components/ScrollRevealInit";
-import WhatsAppFloat from "@/components/WhatsAppFloat";
-import PageLoader from "@/components/PageLoader";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 
 export const metadata = {
@@ -26,17 +24,18 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#1E1A14",
+  themeColor: "#000000",
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="es">
+      <head>
+        <link rel="preload" href="/fonts/Dacht.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+      </head>
       <body>
         <LanguageProvider>
-          <PageLoader />
           {children}
-          <WhatsAppFloat />
           <ScrollRevealInit />
         </LanguageProvider>
       </body>

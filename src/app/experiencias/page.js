@@ -1,26 +1,26 @@
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
-import Experiences from '@/components/Experiences';
-import ExperienciasHero from './ExperienciasHero';
+import ExperienciasLista from '@/components/inicio/ExperienciasLista';
 
 export const metadata = {
-  title: 'Experiencias en Granada — Barranquismo, Vía Ferrata y E-Bike | TRUE Granada',
-  description: 'Barranquismo en Río Verde, Vía Ferrata y rutas en e-bike diseñadas a tu gusto. Guías locales certificados, grupos reducidos, reserva directa por WhatsApp.',
+  title: 'Experiencias en Granada: e-bike, barranquismo y vía ferrata | TRUE Granada',
+  description: 'Rutas en e-bike por el Albaicín desde Plaza Larga, barranquismo en Río Verde y vía ferrata. Guías locales, grupos pequeños y reserva por WhatsApp.',
   openGraph: {
     type: 'website',
-    title: 'Experiencias en Granada — TRUE Granada',
-    description: 'Barranquismo, vía ferrata y rutas en e-bike por Granada, diseñadas por locales.',
+    title: 'Experiencias en Granada | TRUE Granada',
+    description: 'E-bike por el Albaicín, barranquismo y vía ferrata, con guías locales.',
     locale: 'es_ES',
   },
 };
 
 export default function ExperienciasPage() {
   return (
-    <>
+    <div className="pagina-negra">
       <Nav />
-      <ExperienciasHero />
-      <Experiences mobileCarousel={false} />
+      <main className="pt-[72px]">
+        <ExperienciasLista fotos comoH1 />
+      </main>
       <Footer />
-    </>
+    </div>
   );
 }

@@ -69,7 +69,7 @@
   src: url('/fonts/Dacht.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
-  font-display: swap;
+  font-display: optional;
 }
 
 /* ─── BRAND THEME TOKENS ─────────────────────────────────── */
@@ -85,9 +85,21 @@
   --color-sage: #5E7355;
   --color-wa: #25D366;
 
+  /* Sistema 2027 (M-016): negro dominante, naranja de acción, beige de marca */
+  --color-negro: #000000;
+  --color-carbon: #141210;
+  --color-naranja: #db662c;
+  --color-beige: #baa373;
+  --color-hueso: #f1ece2;
+  --color-humo: #cfc8ba;
+  --color-ceniza: #8f887b;
+  --color-raya: #2a2824;
+  --color-crema: #efe4cc;
+
   --font-serif: 'Erode', ui-serif, Georgia, serif;
   --font-display: 'Anathema', var(--font-serif);
   --font-script: 'Dacht', var(--font-serif);
+  --font-titulo: 'Dacht', ui-sans-serif, system-ui, sans-serif;
 }
 
 /* ─── BASE ───────────────────────────────────────────────── */
@@ -197,4 +209,39 @@ video {
     conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--tooth)) 100%;
   -webkit-mask:
     conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--tooth)) 100%;
+}
+
+
+/* ─── SISTEMA 2027 (M-016) ───────────────────────────────── */
+.t-titulo {
+  font-family: var(--font-titulo);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 0.98;
+}
+body:has(.pagina-negra) {
+  background: var(--color-negro);
+}
+.pagina-negra {
+  background: var(--color-negro);
+  color: var(--color-hueso);
+}
+.pagina-negra :focus-visible,
+.foco :focus-visible {
+  outline: 3px solid var(--color-naranja);
+  outline-offset: 3px;
+}
+.vidrio {
+  background: rgba(0, 0, 0, 0.42);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.raya-punteada {
+  background-image: radial-gradient(circle, var(--color-naranja) 1.6px, transparent 1.8px);
+  background-size: 12px 6px;
+  background-repeat: repeat-x;
+  background-position: left center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-portada { display: none; }
 }

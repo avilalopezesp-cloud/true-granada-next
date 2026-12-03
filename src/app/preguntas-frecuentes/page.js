@@ -4,29 +4,27 @@ import FAQAccordion from '@/components/FAQAccordion';
 import FaqHero from './FaqHero';
 
 export const metadata = {
-  title: 'Preguntas frecuentes — TRUE Granada',
-  description: 'Todo lo que necesitas saber sobre TRUE Granada: qué experiencias ofrecemos, cómo funciona una reserva y por qué no somos una empresa de tours más.',
+  title: 'Preguntas frecuentes | TRUE Granada',
+  description: 'Dónde quedamos, cuánto cuesta la ruta en e-bike, cómo se reserva y más. Todo lo que nos preguntáis antes de venir a una experiencia de TRUE en Granada.',
   openGraph: {
     type: 'website',
-    title: 'Preguntas frecuentes — TRUE Granada',
-    description: 'Todo lo que necesitas saber sobre TRUE Granada.',
+    title: 'Preguntas frecuentes | TRUE Granada',
+    description: 'Todo lo que nos preguntáis antes de venir.',
     locale: 'es_ES',
   },
 };
 
 export default function FAQPage() {
   return (
-    <>
+    <div className="pagina-negra">
       <Nav />
-      <FaqHero />
-
-      <section className="bg-paper py-20">
-        <div className="px-7">
+      <main>
+        <FaqHero />
+        <section className="px-[clamp(20px,4.4vw,64px)] pb-[clamp(80px,10vw,150px)]">
           <FAQAccordion />
-        </div>
-      </section>
-
+        </section>
+      </main>
       <Footer />
-    </>
+    </div>
   );
 }

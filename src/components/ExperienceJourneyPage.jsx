@@ -1,188 +1,181 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
-import WhatsAppIcon from '@/components/icons/WhatsAppIcon';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { precio as fmt } from '@/lib/precio';
 
 const UI = {
   es: {
-    bookWhatsApp: 'Reservar por WhatsApp',
-    seeJourney: 'Ver el recorrido ↓',
-    from: 'Desde',
-    duration: 'Duración',
-    group: 'Grupo',
-    level: 'Nivel',
-    theExperience: 'La experiencia',
-    theJourney: 'El recorrido',
+    reservar: 'Reservar por WhatsApp',
+    verRecorrido: 'Ver el recorrido',
+    desde: 'Desde',
+    porPersona: 'por persona',
+    duracion: 'Duración',
+    grupo: 'Grupo',
+    nivel: 'Nivel',
+    parada: 'Parada',
+    preciosGrupo: 'Precio por persona según el grupo',
+    incluye: 'Qué incluye',
   },
   en: {
-    bookWhatsApp: 'Book on WhatsApp',
-    seeJourney: 'See the journey ↓',
-    from: 'From',
-    duration: 'Duration',
-    group: 'Group',
-    level: 'Level',
-    theExperience: 'The experience',
-    theJourney: 'The journey',
+    reservar: 'Book on WhatsApp',
+    verRecorrido: 'See the route',
+    desde: 'From',
+    porPersona: 'per person',
+    duracion: 'Duration',
+    grupo: 'Group',
+    nivel: 'Level',
+    parada: 'Stop',
+    preciosGrupo: 'Price per person by group size',
+    incluye: "What's included",
   },
 };
 
-// Shared "recorrido" detail-page template for a single bookable experience —
-// each experience's own route file just supplies its data + bespoke hero/
-// closing copy, so the layout only lives in one place.
+// Precios de la e-bike por tamaño de grupo [H: operador 2026-11-16].
+const PRECIOS_GRUPO = {
+  ebike: [
+    { es: '3 personas', en: '3 people', precio: 55 },
+    { es: '4 o 5 personas', en: '4 or 5 people', precio: 50 },
+    { es: '6 personas', en: '6 people', precio: 45 },
+  ],
+};
+
+// Plantilla de ficha de experiencia (sistema 2027, M-016).
 export default function ExperienceJourneyPage({ exp, headline, stopsTitle, closingTitle, closingText }) {
   const { lang } = useLanguage();
   const ui = UI[lang];
   const waHref = `https://wa.me/34689507099?text=${encodeURIComponent(exp.wa)}`;
-  const { journey } = exp;
+  const precios = PRECIOS_GRUPO[exp.key];
+  const M = 'px-[clamp(20px,4.4vw,64px)]';
 
   return (
-    <>
-      <Nav />
+    <div className="pagina-negra">
+      <Nav transparente />
 
-      <section className="relative flex min-h-[92vh] items-end overflow-hidden px-7 pb-16 pt-24">
-        <div className="absolute inset-0 z-0 overflow-hidden bg-ink">
-          <Image src={exp.cover} alt={exp.name} fill priority className="object-cover" />
-          <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(30,26,20,.22)_0%,rgba(30,26,20,.72)_70%,rgba(30,26,20,.92)_100%)]" />
-        </div>
-
-        <div className="relative z-[2] mx-auto w-full max-w-[1160px]">
-          <p className="fade-up mb-[18px] flex items-center gap-3.5 text-[13px] font-bold uppercase tracking-[.2em] text-gold before:h-0.5 before:w-[34px] before:bg-gold before:content-['']">
-            {exp.cat}
-          </p>
-          <h1 className="fade-up mb-5 max-w-[720px] font-serif text-[clamp(2.4rem,6vw,4.4rem)] font-bold leading-[1.05] tracking-[-.02em] text-white [animation-delay:.15s]">
-            {headline}
-          </h1>
-          <p className="fade-up mb-8 max-w-[520px] text-[17px] font-normal leading-[1.7] text-white/80 [animation-delay:.3s]">
-            {exp.tagline}
-          </p>
-
-          <div className="fade-up mb-9 flex flex-wrap gap-x-8 gap-y-3 border-y border-white/15 py-4 [animation-delay:.4s]">
-            <Fact label={ui.from} value={`${exp.price}€`} />
-            <Fact label={ui.duration} value={exp.dur} />
-            <Fact label={ui.group} value={exp.group} />
-            <Fact label={ui.level} value={exp.level} />
+      <main>
+        <section className="relative flex min-h-[92svh] flex-col justify-end overflow-hidden pt-28">
+          <Image src={exp.cover} alt={exp.name} fill priority sizes="100vw" className="object-cover" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.5)_0,rgba(0,0,0,0)_25%,rgba(0,0,0,.2)_45%,rgba(0,0,0,.88)_88%,#000_100%)]" />
+          <div className={`relative pb-8 ${M}`}>
+            <p className="font-titulo text-[18px] text-beige">{exp.name}</p>
+            <h1 className="t-titulo mt-2 max-w-[14em] text-[clamp(44px,6vw,100px)] text-white">{headline}</h1>
+            <p className="mt-5 max-w-[30em] text-[clamp(18px,1.5vw,22px)] leading-[1.5] text-hueso">{exp.tagline}</p>
+            <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
+              <a href={waHref} target="_blank" rel="noreferrer" className="inline-block rounded-full bg-naranja px-7 py-4 font-titulo text-[18px] text-black transition-colors hover:bg-white">
+                {ui.reservar}
+              </a>
+              <a href="#recorrido" className="font-titulo text-[17px] text-white underline underline-offset-[6px]">{ui.verRecorrido}</a>
+            </div>
           </div>
+          <dl className={`relative mx-[clamp(20px,4.4vw,64px)] grid grid-cols-4 gap-4 border-t border-white/30 pb-6 pt-4 max-md:grid-cols-2`}>
+            <Dato t={ui.desde} v={fmt(exp.price, lang)} s={ui.porPersona} />
+            <Dato t={ui.duracion} v={exp.dur} />
+            <Dato t={ui.grupo} v={exp.group} />
+            <Dato t={ui.nivel} v={exp.level} />
+          </dl>
+        </section>
 
-          <div className="fade-up flex flex-wrap gap-3.5 [animation-delay:.55s]">
-            <a
-              href={waHref}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2.5 rounded bg-wa px-7 py-[15px] text-sm font-semibold tracking-[.02em] text-white transition-all hover:-translate-y-0.5 hover:brightness-110"
-            >
-              <WhatsAppIcon size={16} />
-              {ui.bookWhatsApp}
-            </a>
-            <a
-              href="#recorrido"
-              className="inline-flex items-center gap-2 rounded border-[1.5px] border-white/40 px-[26px] py-3.5 text-sm font-medium text-white transition-all hover:-translate-y-0.5 hover:border-gold2 hover:text-gold2"
-            >
-              {ui.seeJourney}
-            </a>
+        <section className={`${M} grid gap-[clamp(30px,6vw,110px)] py-[clamp(72px,10vw,150px)] md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]`}>
+          <div>
+            <p className="text-[clamp(22px,2.1vw,30px)] leading-[1.45] text-white">{exp.desc}</p>
+            <p className="mt-6 max-w-[34em] text-[19px] italic leading-[1.55] text-beige">{exp.why}</p>
           </div>
-        </div>
-      </section>
-
-      <section className="bg-paper py-20">
-        <div className="reveal mx-auto max-w-[760px] px-7 text-center">
-          <p className="mb-4 text-[11px] font-semibold uppercase tracking-[.22em] text-gold2">{ui.theExperience}</p>
-          <p className="mb-5 text-lg font-normal leading-[1.75] text-ink">{exp.desc}</p>
-          <p className="font-serif text-[19px] font-normal italic leading-[1.6] text-ink2">&quot;{exp.why}&quot;</p>
-        </div>
-      </section>
-
-      <section className="bg-cream py-24" id="recorrido">
-        <div className="mx-auto max-w-[1160px] px-7">
-          <div className="reveal mb-20 text-center">
-            <p className="mb-3 text-[11px] font-semibold uppercase tracking-[.22em] text-gold2">{ui.theJourney}</p>
-            <h2 className="mx-auto max-w-[560px] font-serif text-[clamp(1.8rem,3.5vw,2.6rem)] font-bold leading-[1.15]">
-              {stopsTitle}
-            </h2>
+          <div>
+            {precios && (
+              <div className="mb-10">
+                <h2 className="font-titulo text-[18px] text-beige">{ui.preciosGrupo}</h2>
+                <dl className="mt-3 border-t border-raya">
+                  {precios.map((p) => (
+                    <div key={p.es} className="flex items-baseline justify-between border-b border-raya py-3.5">
+                      <dt className="text-[18px] text-hueso">{p[lang]}</dt>
+                      <dd className="font-titulo text-[22px] text-white">{fmt(p.precio, lang)}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
+            <h2 className="font-titulo text-[18px] text-beige">{ui.incluye}</h2>
+            <ul className="mt-3 border-t border-raya">
+              {exp.includes.map((i) => (
+                <li key={i} className="border-b border-raya py-3 text-[17px] leading-[1.45] text-hueso">{i}</li>
+              ))}
+            </ul>
           </div>
+        </section>
 
-          <div className="flex flex-col gap-20 max-[860px]:gap-14">
-            {journey.stops.map((stop, i) => (
-              <Stop key={stop.n} stop={stop} name={exp.name} reverse={i % 2 === 1} />
+        <section id="recorrido" className={`${M} pb-[clamp(72px,10vw,150px)]`}>
+          <h2 className="t-titulo text-[clamp(36px,5vw,78px)] text-white">{stopsTitle}</h2>
+          <ol className="mt-[clamp(36px,5vw,72px)] flex flex-col gap-[clamp(56px,8vw,120px)]">
+            {exp.journey.stops.map((stop, i) => (
+              <li key={stop.n} className="grid items-center gap-[clamp(20px,4vw,72px)] md:grid-cols-2">
+                <div className={i % 2 === 1 ? 'md:order-2' : ''}>
+                  <Media stop={stop} name={exp.name} />
+                </div>
+                <div>
+                  <p className="font-titulo text-[16px] text-naranja">{ui.parada} {stop.n}</p>
+                  <h3 className="mt-1 font-titulo text-[clamp(26px,2.6vw,38px)] leading-[1.08] tracking-[-.02em] text-white">{stop.title}</h3>
+                  <p className="mt-3 max-w-[30em] text-[18px] leading-[1.6] text-humo">{stop.text}</p>
+                </div>
+              </li>
             ))}
-          </div>
-        </div>
-      </section>
+          </ol>
+        </section>
 
-      <section className="relative overflow-hidden bg-ink py-20">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_60%_50%,rgba(201,165,90,.08),transparent_65%)]" />
-        <div className="reveal relative mx-auto max-w-[640px] px-7 text-center">
-          <h2 className="mb-4 font-serif text-[clamp(1.8rem,3.5vw,2.6rem)] font-bold leading-[1.15] text-white">
-            {closingTitle}
-          </h2>
-          <p className="mx-auto mb-8 max-w-[420px] text-[15px] leading-[1.7] text-white/60">
-            {closingText}
-          </p>
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-2.5 rounded bg-wa px-8 py-4 text-sm font-semibold tracking-[.02em] text-white transition-all hover:-translate-y-0.5 hover:brightness-110"
-          >
-            <WhatsAppIcon size={16} />
-            {ui.bookWhatsApp}
+        <section className={`${M} border-t border-raya py-[clamp(72px,10vw,140px)]`}>
+          <h2 className="t-titulo max-w-[12em] text-[clamp(40px,5.4vw,84px)] text-white">{closingTitle}</h2>
+          <p className="mt-5 max-w-[30em] text-[19px] leading-[1.55] text-hueso">{closingText}</p>
+          <a href={waHref} target="_blank" rel="noreferrer" className="mt-7 inline-block rounded-full bg-naranja px-7 py-4 font-titulo text-[18px] text-black transition-colors hover:bg-white">
+            {ui.reservar}
           </a>
-        </div>
-      </section>
+        </section>
+      </main>
 
       <Footer />
-    </>
+    </div>
   );
 }
 
-function Fact({ label, value }) {
+function Dato({ t, v, s }) {
   return (
     <div>
-      <span className="block text-[10.5px] uppercase tracking-[.1em] text-white/50">{label}</span>
-      <span className="block font-serif text-lg font-bold text-white">{value}</span>
+      <dt className="text-[15px] text-humo">{t}</dt>
+      <dd className="font-titulo text-[21px] leading-[1.15] text-white max-md:text-[18px]">
+        {v}
+        {s && <span className="ml-1.5 font-serif text-[15px] text-humo">{s}</span>}
+      </dd>
     </div>
   );
 }
 
-function Stop({ stop, name, reverse }) {
-  return (
-    <div className="reveal grid grid-cols-2 items-center gap-14 max-[860px]:grid-cols-1 max-[860px]:gap-6">
-      <div className={`${reverse ? 'order-2' : 'order-1'} max-[860px]:order-1`}>
-        <StopMedia stop={stop} name={name} />
-      </div>
-      <div className={`${reverse ? 'order-1' : 'order-2'} max-[860px]:order-2`}>
-        <span className="mb-3 block font-serif text-5xl font-bold text-gold/25">{String(stop.n).padStart(2, '0')}</span>
-        <h3 className="mb-3 font-serif text-2xl font-bold text-ink">{stop.title}</h3>
-        <p className="text-[15px] leading-[1.8] text-ink2">{stop.text}</p>
-      </div>
-    </div>
-  );
-}
-
-function StopMedia({ stop, name }) {
+function Media({ stop, name }) {
   if (stop.media.type === 'video') {
-    return (
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        poster={stop.media.poster}
-        className="aspect-[4/5] w-full rounded-[10px] object-cover"
-      >
-        <source src={stop.media.src} type="video/mp4" />
-      </video>
-    );
+    return <VideoAlVerlo src={stop.media.src} poster={stop.media.poster} />;
   }
   return (
-    <Image
-      src={stop.media.src}
-      alt={`${name} — ${stop.title}`}
-      width={800}
-      height={1000}
-      className="aspect-[4/5] w-full rounded-[10px] object-cover"
-    />
+    <div className="relative aspect-[4/5] overflow-hidden rounded-md">
+      <Image src={stop.media.src} alt={`${name}: ${stop.title}`} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover" />
+    </div>
   );
+}
+
+// El vídeo solo se descarga cuando está a punto de entrar en pantalla.
+function VideoAlVerlo({ src, poster }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        v.src = src;
+        v.play().catch(() => {});
+        io.disconnect();
+      }
+    }, { rootMargin: '300px' });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [src]);
+  return <video ref={ref} muted loop playsInline preload="none" poster={poster} className="aspect-[4/5] w-full rounded-md object-cover" />;
 }

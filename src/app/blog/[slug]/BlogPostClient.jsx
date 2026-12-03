@@ -6,9 +6,11 @@ import { getBlogPost } from '@/data/blog';
 import { useLanguage } from '@/i18n/LanguageContext';
 
 const COPY = {
-  es: { minRead: 'min de lectura', backToGuides: '← Ver todas las guías' },
-  en: { minRead: 'min read', backToGuides: '← See all guides' },
+  es: { min: 'min de lectura', volver: 'Ver todas las guías', consejo: 'Consejo' },
+  en: { min: 'min read', volver: 'See all guides', consejo: 'Tip' },
 };
+
+const M = 'px-[clamp(20px,4.4vw,64px)]';
 
 export default function BlogPostClient({ slug }) {
   const { lang } = useLanguage();
@@ -18,113 +20,82 @@ export default function BlogPostClient({ slug }) {
 
   return (
     <article>
-      <header className="relative flex min-h-[60vh] items-end overflow-hidden px-7 pb-14 pt-32">
-        <Image src={post.cover} alt={post.title} fill priority className="absolute inset-0 z-0 object-cover" />
-        <div className="absolute inset-0 z-0 bg-[linear-gradient(to_bottom,rgba(30,26,20,.35)_0%,rgba(30,26,20,.85)_100%)]" />
-        <div className="relative z-10 mx-auto w-full max-w-[760px]">
-          <p className="mb-4 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[.22em] text-gold">
-            {post.category} <span className="text-white/40">∙</span> {post.readTime} {c.minRead}
-          </p>
-          <h1 className="font-serif text-[clamp(1.9rem,4.5vw,3rem)] font-bold leading-[1.15] text-white">
-            {post.title}
-          </h1>
+      <header className="relative flex min-h-[72svh] flex-col justify-end overflow-hidden pt-28">
+        <Image src={post.cover} alt="" fill priority sizes="100vw" className="object-cover" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.5)_0,rgba(0,0,0,.1)_30%,rgba(0,0,0,.88)_88%,#000_100%)]" />
+        <div className={`relative pb-10 ${M}`}>
+          <p className="font-titulo text-[17px] text-beige">{post.readTime} {c.min}</p>
+          <h1 className="t-titulo mt-2 max-w-[18em] text-[clamp(38px,5vw,80px)] text-white">{post.title}</h1>
         </div>
       </header>
 
-      <div className="bg-paper py-16">
-        <div className="mx-auto max-w-[720px] px-7">
-          <div className="mb-12 text-[17px] leading-[1.8] text-ink2">
-            {post.intro.map((p, i) => (
-              <p key={i} className="mb-4">{p}</p>
-            ))}
+      <div className={`${M} pb-[clamp(72px,10vw,140px)] pt-12`}>
+        <div className="mx-auto max-w-[40em]">
+          <div className="text-[clamp(19px,1.6vw,22px)] leading-[1.65] text-white">
+            {post.intro.map((p, i) => <p key={i} className="mb-5">{p}</p>)}
           </div>
 
-          <div className="flex flex-col gap-14">
-            {post.items.map((item) => (
-              <BlogItem key={item.title} item={item} postTitle={post.title} />
-            ))}
+          <div className="mt-14 flex flex-col gap-16">
+            {post.items.map((item) => <Bloque key={item.title} item={item} titulo={post.title} c={c} />)}
           </div>
 
           {post.conclusion && (
-            <div className="mt-16 border-t border-black/10 pt-12">
-              <h2 className="mb-4 font-serif text-2xl font-bold text-ink">{post.conclusion.title}</h2>
-              {post.conclusion.paragraphs.map((p, i) => (
-                <p key={i} className="mb-4 text-[16px] leading-[1.8] text-ink2">{p}</p>
-              ))}
+            <div className="mt-16 border-t border-raya pt-12">
+              <h2 className="font-titulo text-[clamp(26px,2.4vw,34px)] leading-[1.1] tracking-[-.02em] text-white">{post.conclusion.title}</h2>
+              {post.conclusion.paragraphs.map((p, i) => <p key={i} className="mt-4 text-[18px] leading-[1.7] text-hueso">{p}</p>)}
             </div>
           )}
 
-          <div className="mt-10 rounded-[14px] bg-ink px-8 py-10 text-center">
-            <p className="mb-3 text-2xl">{post.finalCta.icon}</p>
-            <h3 className="mb-2 font-serif text-xl font-bold text-white">{post.finalCta.title}</h3>
-            <p className="mb-6 text-[14.5px] text-white/60">{post.finalCta.subtitle}</p>
-            <a
-              href={post.finalCta.href}
-              className="inline-flex items-center gap-2.5 rounded bg-gold px-7 py-[15px] text-sm font-bold text-ink transition-all hover:-translate-y-0.5 hover:bg-gold2 hover:text-white"
-            >
+          <div className="mt-14 border-y border-raya py-10">
+            <h2 className="font-titulo text-[clamp(26px,2.4vw,34px)] leading-[1.1] text-white">{post.finalCta.title}</h2>
+            <p className="mt-3 text-[18px] text-humo">{post.finalCta.subtitle}</p>
+            <a href={post.finalCta.href} className="mt-6 inline-block rounded-full bg-naranja px-7 py-4 font-titulo text-[18px] text-black transition-colors hover:bg-white">
               {post.finalCta.linkText}
             </a>
           </div>
 
-          <div className="mt-10 text-center">
-            <Link href="/blog" className="text-sm font-semibold text-ink3 underline hover:text-gold2">
-              {c.backToGuides}
-            </Link>
-          </div>
+          <Link href="/blog" className="mt-10 inline-block font-titulo text-[17px] text-white underline underline-offset-[6px] hover:text-naranja">
+            {c.volver}
+          </Link>
         </div>
       </div>
     </article>
   );
 }
 
-function BlogItem({ item, postTitle }) {
+function Bloque({ item, titulo, c }) {
   return (
-    <div>
-      {item.number && (
-        <span className="mb-2 block font-serif text-4xl font-bold text-gold/30">{String(item.number).padStart(2, '0')}</span>
-      )}
-      <h2 className="mb-4 font-serif text-2xl font-bold leading-[1.25] text-ink">{item.title}</h2>
+    <section>
+      {item.number && <p className="font-titulo text-[17px] text-naranja">{item.number}</p>}
+      <h2 className="mt-1 font-titulo text-[clamp(26px,2.4vw,34px)] leading-[1.1] tracking-[-.02em] text-white">{item.title}</h2>
       {item.image && (
-        <Image
-          src={item.image}
-          alt={`${postTitle} — ${item.title}`}
-          width={800}
-          height={500}
-          className="mb-5 aspect-video w-full rounded-[10px] object-cover"
-        />
+        <div className="relative mt-5 aspect-video overflow-hidden rounded-md">
+          <Image src={item.image} alt={`${titulo}: ${item.title}`} fill sizes="(max-width: 768px) 100vw, 720px" className="object-cover" />
+        </div>
       )}
-      {item.paragraphs && item.paragraphs.map((p, i) => (
-        <p key={i} className="mb-4 text-[16px] leading-[1.8] text-ink2">{p}</p>
-      ))}
+      {item.paragraphs?.map((p, i) => <p key={i} className="mt-4 text-[18px] leading-[1.7] text-hueso">{p}</p>)}
       {item.list && (
-        <ul className="mb-4 flex flex-col gap-3">
+        <ul className="mt-4 border-t border-raya">
           {item.list.map((li) => (
-            <li key={li.label} className="flex gap-3">
-              <span className="flex-shrink-0 text-xl">{li.icon}</span>
-              <p className="text-[15.5px] leading-[1.7] text-ink2">
-                <strong className="font-bold text-ink">{li.label}</strong>: {li.text}
-              </p>
+            <li key={li.label} className="border-b border-raya py-3 text-[17px] leading-[1.6] text-hueso">
+              <strong className="font-semibold text-white">{li.label}</strong>: {li.text}
             </li>
           ))}
         </ul>
       )}
       {item.tip && (
-        <div className="mt-5 rounded-[10px] border border-gold/30 bg-cream2 p-5">
-          <p className="mb-1 text-[11px] font-semibold uppercase tracking-[.1em] text-gold2">
-            {item.tip.icon} {item.tip.label}
-          </p>
-          <p className="text-[14.5px] leading-[1.7] text-ink2">{item.tip.text}</p>
-        </div>
+        <aside className="mt-6 border-l-2 border-beige pl-5">
+          <p className="font-titulo text-[16px] text-beige">{item.tip.label || c.consejo}</p>
+          <p className="mt-1 text-[17px] leading-[1.6] text-hueso">{item.tip.text}</p>
+        </aside>
       )}
       {item.cta && (
-        <p className="mt-5 rounded-[10px] border border-gold/30 bg-cream2 p-5 text-[15px] leading-[1.7] text-ink2">
-          {item.cta.icon} {item.cta.text}{' '}
-          <Link href={item.cta.href} className="font-semibold text-gold2 underline hover:text-gold">
-            {item.cta.linkText}
-          </Link>
+        <p className="mt-6 text-[17px] leading-[1.6] text-hueso">
+          {item.cta.text}{' '}
+          <Link href={item.cta.href} className="text-white underline underline-offset-4 hover:text-naranja">{item.cta.linkText}</Link>
           {item.cta.suffix && ` ${item.cta.suffix}`}
         </p>
       )}
-    </div>
+    </section>
   );
 }

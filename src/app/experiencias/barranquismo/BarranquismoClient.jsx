@@ -6,16 +6,16 @@ import { useLanguage } from '@/i18n/LanguageContext';
 
 const COPY = {
   es: {
-    headline: <>Río Verde no se cuenta. <em className="font-light italic text-gold">Se salta.</em></>,
-    stopsTitle: '5 paradas, una sola aventura',
+    headline: 'Río Verde no se cuenta. Se salta.',
+    stopsTitle: 'Cómo es el día',
     closingTitle: '¿Listos para saltar?',
-    closingText: 'Guía certificado, equipo incluido y grupos de máximo 8 personas. Escríbenos y en menos de 1 hora tenéis todo organizado.',
+    closingText: 'Guía certificado, equipo incluido y grupos de máximo 8 personas. Escríbenos con la fecha y cuántos sois.',
   },
   en: {
-    headline: <>Río Verde isn&apos;t told. <em className="font-light italic text-gold">It&apos;s jumped.</em></>,
-    stopsTitle: '5 stops, one single adventure',
+    headline: "Río Verde isn't told. It's jumped.",
+    stopsTitle: 'How the day goes',
     closingTitle: 'Ready to jump?',
-    closingText: 'Certified guide, gear included and groups of up to 8 people. Message us and everything is organized in under an hour.',
+    closingText: 'Certified guide, gear included and groups of up to 8 people. Message us with the date and how many you are.',
   },
 };
 

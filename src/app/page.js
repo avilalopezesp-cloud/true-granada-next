@@ -1,41 +1,32 @@
-import Nav from "@/components/Nav";
-import Hero from "@/components/Hero";
-import WhatIsTrue from "@/components/WhatIsTrue";
-import AdventurePlanner from "@/components/AdventurePlannerBoundary";
-import PlazaLargaMap from "@/components/PlazaLargaMap";
-import Experiences from "@/components/Experiences";
-import WhyTrue from "@/components/WhyTrue";
-import Community from "@/components/Community";
-import Blog from "@/components/Blog";
-import CTAFinal from "@/components/CTAFinal";
-import InstagramStrip from "@/components/InstagramStrip";
-import Footer from "@/components/Footer";
-import HomeAdventureHeading from "./HomeAdventureHeading";
+import Nav from '@/components/Nav';
+import Footer from '@/components/Footer';
+import Portada from '@/components/inicio/Portada';
+import ExperienciasLista from '@/components/inicio/ExperienciasLista';
+import PlazaLargaMap from '@/components/PlazaLargaMap';
+import { AsiEsUnaSalida, EntradaDisena, TrueCrew, PruebaSocial, WinterEscape, QuienesSomos } from '@/components/inicio/Secciones';
 
-export default function Home() {
+export const metadata = {
+  title: 'TRUE Granada: rutas en e-bike por el Albaicín con gente de todo el mundo',
+  description:
+    'Granada en e-bike desde Plaza Larga, con guía local y grupos pequeños. Tú eliges las paradas. Desde 45 € por persona, e-bike y casco incluidos. También barranquismo y vía ferrata.',
+};
+
+export default function Inicio() {
   return (
-    <>
-      <Nav />
-      <Hero />
-
-      <WhatIsTrue />
-
-      <section className="relative overflow-hidden bg-ink py-[100px]" id="adventure">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_60%_50%,rgba(201,165,90,.08),transparent_65%)]" />
-        <div className="relative mx-auto max-w-[1160px] px-7">
-          <HomeAdventureHeading />
-          <AdventurePlanner />
-        </div>
-      </section>
-
-      <PlazaLargaMap />
-      <Experiences />
-      <WhyTrue />
-      <Community />
-      <Blog />
-      <CTAFinal />
-      <InstagramStrip />
+    <div className="pagina-negra">
+      <Nav transparente />
+      <main>
+        <Portada />
+        <AsiEsUnaSalida />
+        <EntradaDisena />
+        <ExperienciasLista />
+        <PruebaSocial />
+        <TrueCrew />
+        <WinterEscape />
+        <PlazaLargaMap />
+        <QuienesSomos />
+      </main>
       <Footer />
-    </>
+    </div>
   );
 }

@@ -51,8 +51,8 @@ const COPY = {
   es: {
     kicker: 'De aquí, de verdad',
     title: 'Todo empieza en Plaza Larga.',
-    text: 'Nuestra base está en el corazón del Albaicín. Desde aquí salen todas las experiencias, y así de cerca están:',
-    see: 'Ver experiencia →',
+    text: 'Nuestra base está en el corazón del Albaicín. De aquí sale la ruta en e-bike; el barranquismo y la vía ferrata están a un rato en coche:',
+    see: 'Ver experiencia',
     granada: 'Granada',
     sierra: 'Sierra Nevada',
     sea: 'Mar Mediterráneo',
@@ -61,8 +61,8 @@ const COPY = {
   en: {
     kicker: 'Born here, for real',
     title: 'It all starts in Plaza Larga.',
-    text: "Our base is in the heart of the Albaicín. Every experience starts here, and this is how close they are:",
-    see: 'View experience →',
+    text: 'Our base is in the heart of the Albaicín. The e-bike route leaves from here; canyoning and the via ferrata are a short drive away:',
+    see: 'View experience',
     granada: 'Granada',
     sierra: 'Sierra Nevada',
     sea: 'Mediterranean Sea',
@@ -88,36 +88,27 @@ export default function PlazaLargaMap() {
   const [active, setActive] = useState(null);
 
   return (
-    // A warmer, lighter brown than the planner's ink above it, plus a gold
-    // divider with the goat on the seam, so the two dark sections read apart.
-    <section className="relative bg-[#2A231A] pb-[100px] pt-[120px]" id="mapa">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_35%_40%,rgba(201,165,90,.09),transparent_60%)]" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex -translate-y-1/2 items-center justify-center gap-4 px-7" aria-hidden="true">
-        <span className="h-px max-w-[420px] flex-1 bg-gradient-to-r from-transparent to-gold/60" />
-        <span className="flex h-14 w-14 items-center justify-center rounded-full border border-gold/60 bg-[#2A231A] shadow-[0_0_24px_rgba(201,165,90,.25)]">
-          <Image src="/images/true-goat.png" alt="" width={40} height={40} className="h-10 w-10" />
-        </span>
-        <span className="h-px max-w-[420px] flex-1 bg-gradient-to-l from-transparent to-gold/60" />
-      </div>
-      <div className="relative mx-auto grid max-w-[1160px] gap-x-12 gap-y-8 px-7 [grid-template-areas:'head'_'map'_'list'] lg:grid-cols-[1.15fr_1fr] lg:grid-rows-[auto_1fr] lg:[grid-template-areas:'map_head'_'map_list']">
+    // Fondo negro del sistema 2027 (M-016).
+    <section className="relative bg-negro pb-[clamp(72px,10vw,150px)] pt-[clamp(72px,10vw,150px)] border-t border-raya" id="mapa">
+      <div className="relative grid gap-x-12 gap-y-8 px-[clamp(20px,4.4vw,64px)] [grid-template-areas:'head'_'map'_'list'] lg:grid-cols-[1.15fr_1fr] lg:grid-rows-[auto_1fr] lg:[grid-template-areas:'map_head'_'map_list']">
         <motion.svg
           viewBox="0 0 600 520"
           role="img"
           aria-label={c.mapLabel}
-          className="reveal w-full self-center [grid-area:map]"
+          className="w-full self-center [grid-area:map]"
           initial="hidden"
           whileInView="show"
           viewport={{ once: true, amount: 0.35 }}
         >
           {/* Sierra Nevada */}
-          <g fill="none" stroke="rgba(201,165,90,.45)" strokeWidth="1.5" strokeLinejoin="round">
+          <g fill="none" stroke="rgba(186,163,115,.55)" strokeWidth="1.5" strokeLinejoin="round">
             <polyline points="420,268 444,236 462,254 486,216 510,250 532,224 556,256 578,238 598,266" />
             <polyline points="452,292 474,268 490,282 512,256 534,284 552,268 576,292" opacity=".6" />
           </g>
-          <text x="510" y="318" textAnchor="middle" className="fill-gold/70 font-serif text-[15px] italic">{c.sierra}</text>
+          <text x="510" y="318" textAnchor="middle" className="fill-beige/80 font-serif text-[15px] italic">{c.sierra}</text>
 
           {/* Sea */}
-          <g fill="none" stroke="rgba(201,165,90,.22)" strokeWidth="1.2">
+          <g fill="none" stroke="rgba(186,163,115,.25)" strokeWidth="1.2">
             <path d="M40 492 q 15 -7 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0" />
             <path d="M70 506 q 15 -7 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0 t 30 0" />
           </g>
@@ -127,18 +118,18 @@ export default function PlazaLargaMap() {
           <g className="fill-white/[.13]">
             {CITY_DOTS.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="1.6" />)}
           </g>
-          <text x="262" y="262" textAnchor="middle" className="fill-white/40 text-[12px] font-semibold uppercase tracking-[.2em]">{c.granada}</text>
+          <text x="262" y="262" textAnchor="middle" className="fill-white/45 font-serif text-[14px] italic">{c.granada}</text>
 
           {/* North */}
-          <g className="fill-gold/60" transform="translate(560 54)">
+          <g className="fill-beige/70" transform="translate(560 54)">
             <path d="M0 -16 L6 6 L0 2 L-6 6 Z" />
-            <text y="24" textAnchor="middle" className="fill-gold/60 text-[12px] font-semibold">N</text>
+            <text y="24" textAnchor="middle" className="fill-beige/70 text-[12px] font-semibold">N</text>
           </g>
 
           {/* Alhambra */}
           <g className="max-sm:hidden">
             <path d="M343 176 h14 v-6 h-3 v-4 h-2 v4 h-4 v-4 h-2 v4 h-3 z" className="fill-white/35" />
-            <text x="364" y="176" className="fill-white/45 text-[11px] font-semibold uppercase tracking-[.14em]">Alhambra</text>
+            <text x="364" y="176" className="fill-white/50 font-serif text-[13px] italic">Alhambra</text>
           </g>
 
           {/* Routes */}
@@ -148,7 +139,7 @@ export default function PlazaLargaMap() {
                 id={`route-${stop.key}`}
                 d={stop.route}
                 fill="none"
-                stroke="#C9A55A"
+                stroke="#db662c"
                 strokeWidth={active === stop.key ? 3 : 1.8}
                 strokeLinecap="round"
                 className="transition-[stroke-width] duration-300"
@@ -157,8 +148,8 @@ export default function PlazaLargaMap() {
               />
               {/* Shown once its route has been drawn (the SVG clock starts at page load, not on scroll). */}
               <motion.g className="motion-reduce:hidden" variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { delay: 1.5 + i * 0.35, duration: 0.4 } } }}>
-                <circle r="13" className="fill-ink" stroke="#C9A55A" strokeWidth="1.5" />
-                <image href="/images/true-goat.png" x="-11" y="-11" width="22" height="22" />
+                <circle r="13" className="fill-black" stroke="#db662c" strokeWidth="1.5" />
+                <image href="/images/true-goat-160.png" x="-11" y="-11" width="22" height="22" />
                 <animateMotion dur={`${7 + i * 2}s`} begin={`${1.8 + i * 0.35}s`} repeatCount="indefinite" fill="freeze">
                   <mpath href={`#route-${stop.key}`} />
                 </animateMotion>
@@ -172,7 +163,7 @@ export default function PlazaLargaMap() {
               key={stop.key}
               x={stop.mapTime.x}
               y={stop.mapTime.y}
-              className="fill-gold text-[13px] font-semibold"
+              className="fill-beige text-[13px] font-semibold"
               variants={{ hidden: { opacity: 0 }, show: { opacity: 1, transition: { delay: 1.6 + i * 0.35 } } }}
             >
               {stop.mapTime.label}
@@ -186,8 +177,8 @@ export default function PlazaLargaMap() {
               variants={{ hidden: { opacity: 0, scale: 0.4 }, show: { opacity: 1, scale: 1, transition: { delay: 1.2 + i * 0.35, type: 'spring', stiffness: 260, damping: 16 } } }}
               style={{ originX: `${stop.marker.x}px`, originY: `${stop.marker.y}px` }}
             >
-              <circle cx={stop.marker.x} cy={stop.marker.y} r={active === stop.key ? 17 : 14} className="fill-ink stroke-gold transition-all duration-300" strokeWidth="2" />
-              <text x={stop.marker.x} y={stop.marker.y + 5} textAnchor="middle" className="fill-gold font-serif text-[15px] font-bold">{stop.n}</text>
+              <circle cx={stop.marker.x} cy={stop.marker.y} r={active === stop.key ? 17 : 14} className="fill-black stroke-naranja transition-all duration-300" strokeWidth="2" />
+              <text x={stop.marker.x} y={stop.marker.y + 5} textAnchor="middle" className="fill-naranja font-serif text-[15px] font-bold">{stop.n}</text>
               <text x={stop.marker.x + (stop.key === 'ebike' ? -24 : 24)} y={stop.marker.y + 5} textAnchor={stop.key === 'ebike' ? 'end' : 'start'} className="fill-white font-serif text-[15px] font-bold max-sm:hidden">
                 {pick(lang, stop.mapName)}
               </text>
@@ -195,39 +186,38 @@ export default function PlazaLargaMap() {
           ))}
 
           {/* Plaza Larga */}
-          <circle cx="300" cy="150" r="10" className="fill-gold/30 motion-safe:[animation:goldPing_2.2s_ease-out_infinite] [transform-box:fill-box] [transform-origin:center]" />
-          <circle cx="300" cy="150" r="8" className="fill-gold" />
-          <circle cx="300" cy="150" r="3" className="fill-ink" />
+          <circle cx="300" cy="150" r="10" className="fill-naranja/30 motion-safe:[animation:goldPing_2.2s_ease-out_infinite] [transform-box:fill-box] [transform-origin:center]" />
+          <circle cx="300" cy="150" r="8" className="fill-naranja" />
+          <circle cx="300" cy="150" r="3" className="fill-black" />
           <text x="300" y="122" textAnchor="middle" className="fill-white font-serif text-[20px] font-bold">Plaza Larga</text>
-          <text x="300" y="102" textAnchor="middle" className="fill-gold text-[11px] font-semibold uppercase tracking-[.22em]">Albaicín</text>
+          <text x="300" y="102" textAnchor="middle" className="fill-beige font-serif text-[15px] italic">Albaicín</text>
         </motion.svg>
 
         <div className="self-end [grid-area:head]">
-          <p className="reveal text-[11px] font-semibold uppercase tracking-[.22em] text-gold">{c.kicker}</p>
-          <h2 className="reveal mt-3 font-serif text-[clamp(2rem,4vw,3rem)] font-bold leading-[1.1] text-white">{c.title}</h2>
-          <p className="reveal mt-4 max-w-[440px] text-[15px] leading-[1.65] text-white/70">{c.text}</p>
+                    <h2 className="t-titulo text-[clamp(38px,4.6vw,72px)] text-white">{c.title}</h2>
+          <p className="mt-4 max-w-[28em] text-[18px] leading-[1.55] text-humo">{c.text}</p>
         </div>
 
-        <ol className="reveal-group flex flex-col gap-3 self-start [grid-area:list]">
+        <ol className="flex flex-col border-t border-raya self-start [grid-area:list]">
           {STOPS.map((stop) => (
-            <li key={stop.key} className="reveal">
+            <li key={stop.key}>
               <Link
                 href={stop.href}
                 onMouseEnter={() => setActive(stop.key)}
                 onMouseLeave={() => setActive(null)}
                 onFocus={() => setActive(stop.key)}
                 onBlur={() => setActive(null)}
-                className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[.03] px-4 py-3.5 transition-colors hover:border-gold/50 hover:bg-white/[.06]"
+                className="group flex items-center gap-4 border-b border-raya py-4 transition-colors hover:text-naranja"
               >
-                <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border-2 border-gold font-serif text-[15px] font-bold text-gold">
+                <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border-2 border-naranja font-titulo text-[16px] text-naranja">
                   {stop.n}
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block font-serif text-[17px] font-bold text-white">{pick(lang, stop.name)}</span>
-                  <span className="block text-[13px] text-white/55">{pick(lang, stop.place)}</span>
+                  <span className="block font-titulo text-[20px] text-white">{pick(lang, stop.name)}</span>
+                  <span className="block text-[16px] text-humo">{pick(lang, stop.place)}</span>
                 </span>
                 <span className="flex-shrink-0 text-right">
-                  <span className="block text-[13px] font-semibold text-gold">{pick(lang, stop.time)}</span>
+                  <span className="block font-titulo text-[16px] text-beige">{pick(lang, stop.time)}</span>
                   <span className="block text-[11.5px] text-white/45 transition-colors group-hover:text-white/75 max-sm:hidden">{c.see}</span>
                 </span>
               </Link>
