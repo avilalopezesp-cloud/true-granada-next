@@ -7,7 +7,6 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { getExperiences, getQuizQuestions } from '@/data/experiences';
 import WhatsAppIcon from './icons/WhatsAppIcon';
 import { useLanguage } from '@/i18n/LanguageContext';
-import { whatsappLink } from '@/lib/whatsapp';
 
 const UI = {
   es: {
@@ -25,7 +24,7 @@ const UI = {
     trustItems: [
       { l: 'Guías expertos locales', s: 'Pasión por Granada' },
       { l: 'Grupos pequeños', s: 'Experiencias más auténticas' },
-      { l: 'Español e inglés', s: 'Te atendemos en tu idioma' },
+      { l: 'Cancelación flexible', s: 'Reserva con tranquilidad' },
     ],
     yourMatch: 'Tu experiencia',
     priceLine: (price) => `Desde ${price} € por persona`,
@@ -73,7 +72,7 @@ const UI = {
     trustItems: [
       { l: 'Expert local guides', s: 'Passionate about Granada' },
       { l: 'Small groups', s: 'More authentic experiences' },
-      { l: 'English and Spanish', s: 'We speak your language' },
+      { l: 'Flexible cancellation', s: 'Book with peace of mind' },
     ],
     yourMatch: 'Your experience',
     priceLine: (price) => `From €${price} per person`,
@@ -601,7 +600,6 @@ function pickReasons(hist, top) {
 }
 
 function ResultCard({ scores, hist, experiences, ui }) {
-  const { href } = useLanguage();
   const top = topExperienceKey(scores);
   const exp = experiences[top];
   const others = Object.keys(experiences).filter((k) => k !== top).map((k) => experiences[k]);
@@ -609,7 +607,7 @@ function ResultCard({ scores, hist, experiences, ui }) {
   const reasons = pickReasons(hist, top);
   const why = reasons.length ? ui.joinReasons(reasons) : exp.why.split(/\s*[—.]\s*/)[0];
   const whyText = `${why.charAt(0).toUpperCase()}${why.slice(1)}.`;
-  const waHref = whatsappLink(ui.waMessage(exp.profile.name, exp.name));
+  const waHref = `https://wa.me/34689507099?text=${encodeURIComponent(ui.waMessage(exp.profile.name, exp.name))}`;
 
   return (
     <div className="mx-auto max-w-[480px]">
@@ -664,7 +662,7 @@ function ResultCard({ scores, hist, experiences, ui }) {
       <p className="mb-3 mt-8 text-center text-[10.5px] font-semibold uppercase tracking-[.16em] text-white/55">{ui.notConvinced}</p>
       <div className="grid grid-cols-2 gap-3">
         {others.map((other) => (
-          <Link key={other.key} href={href(other.detailPage)} className="group overflow-hidden rounded-[12px] border border-white/10 bg-black/30 transition-colors hover:border-gold/50">
+          <Link key={other.key} href={other.detailPage} className="group overflow-hidden rounded-[12px] border border-white/10 bg-black/30 transition-colors hover:border-gold/50">
             <div className="overflow-hidden">
               <Image src={other.cover} alt={other.name} width={400} height={300} className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-[1.05]" />
             </div>

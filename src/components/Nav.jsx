@@ -29,7 +29,7 @@ const COPY = {
 };
 
 export default function Nav() {
-  const { lang, setLang, href } = useLanguage();
+  const { lang, setLang } = useLanguage();
   const c = COPY[lang];
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -60,7 +60,7 @@ export default function Nav() {
       <div className="absolute inset-0 -z-10 bg-[rgba(20,17,13,.88)] backdrop-blur-md" />
 
       <Link
-        href={href('/')}
+        href="/"
         onClick={() => { setOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
         className="flex items-center gap-2.5"
       >
@@ -76,7 +76,7 @@ export default function Nav() {
         {c.links.map((link) => (
           <a
             key={link.href}
-            href={href(link.href)}
+            href={link.href}
             onClick={() => setOpen(false)}
             className="group relative pb-[3px] font-serif text-[19px] font-semibold text-[rgba(245,240,232,.85)] transition-colors hover:text-white max-md:w-full max-md:border-b max-md:border-white/[.08] max-md:py-4 max-md:text-base max-md:text-[rgba(245,240,232,.85)]"
           >
@@ -88,7 +88,7 @@ export default function Nav() {
         <LangToggle lang={lang} setLang={setLang} className="max-md:mt-5" />
 
         <a
-          href={href('/contacto')}
+          href="/contacto"
           onClick={() => setOpen(false)}
           className="rounded-md bg-gold px-[22px] py-[11px] font-serif text-base font-bold text-ink transition-colors hover:bg-gold2 hover:text-white max-md:mt-5 max-md:inline-flex max-md:w-full max-md:justify-center max-md:px-5 max-md:py-3.5"
         >

@@ -5,7 +5,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { useLanguage, pick } from '@/i18n/LanguageContext';
-import { getExperiences } from '@/data/experiences';
 
 // Illustrated (not to scale) map of where each experience happens, all
 // starting from our base in Plaza Larga. Travel times live here so they're
@@ -50,22 +49,20 @@ const STOPS = [
 
 const COPY = {
   es: {
-    kicker: 'Desde el Albaicín',
+    kicker: 'De aquí, de verdad',
     title: 'Todo empieza en Plaza Larga.',
-    text: 'Nuestra base está en el corazón del Albaicín. Así de cerca están las tres experiencias:',
+    text: 'Nuestra base está en el corazón del Albaicín. Desde aquí salen todas las experiencias, y así de cerca están:',
     see: 'Ver experiencia →',
-    from: 'Desde',
     granada: 'Granada',
     sierra: 'Sierra Nevada',
     sea: 'Mar Mediterráneo',
     mapLabel: 'Mapa ilustrado: desde Plaza Larga, la ruta en e-bike recorre la ciudad, la vía ferrata está en Quéntar y el barranquismo en Río Verde.',
   },
   en: {
-    kicker: 'From the Albaicín',
+    kicker: 'Born here, for real',
     title: 'It all starts in Plaza Larga.',
-    text: 'Our base is in the heart of the Albaicín. This is how close the three experiences are:',
+    text: "Our base is in the heart of the Albaicín. Every experience starts here, and this is how close they are:",
     see: 'View experience →',
-    from: 'From',
     granada: 'Granada',
     sierra: 'Sierra Nevada',
     sea: 'Mediterranean Sea',
@@ -86,9 +83,8 @@ for (let x = 190; x <= 380; x += 12) {
 const DRAW = { hidden: { pathLength: 0, opacity: 0 }, show: (i) => ({ pathLength: 1, opacity: 1, transition: { duration: 1.4, delay: 0.3 + i * 0.35, ease: 'easeInOut' } }) };
 
 export default function PlazaLargaMap() {
-  const { lang, href } = useLanguage();
+  const { lang } = useLanguage();
   const c = COPY[lang];
-  const experiences = getExperiences(lang);
   const [active, setActive] = useState(null);
 
   return (
@@ -216,7 +212,7 @@ export default function PlazaLargaMap() {
           {STOPS.map((stop) => (
             <li key={stop.key} className="reveal">
               <Link
-                href={href(stop.href)}
+                href={stop.href}
                 onMouseEnter={() => setActive(stop.key)}
                 onMouseLeave={() => setActive(null)}
                 onFocus={() => setActive(stop.key)}
@@ -229,11 +225,6 @@ export default function PlazaLargaMap() {
                 <span className="min-w-0 flex-1">
                   <span className="block font-serif text-[17px] font-bold text-white">{pick(lang, stop.name)}</span>
                   <span className="block text-[13px] text-white/55">{pick(lang, stop.place)}</span>
-                  <span className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-white/80">
-                    <span className="font-semibold text-gold">{c.from} {experiences[stop.key].price} €</span>
-                    <span>{experiences[stop.key].dur}</span>
-                    <span>{experiences[stop.key].level}</span>
-                  </span>
                 </span>
                 <span className="flex-shrink-0 text-right">
                   <span className="block text-[13px] font-semibold text-gold">{pick(lang, stop.time)}</span>
