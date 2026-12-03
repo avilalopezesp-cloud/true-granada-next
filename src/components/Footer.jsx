@@ -26,7 +26,6 @@ const COPY = {
     eligeAventura: 'Elige tu aventura',
     blog: 'Blog',
     faq: 'Preguntas frecuentes',
-    trueSocial: 'TRUE Social',
     winter: 'Winter Escape',
     contacto: 'Contacto',
     legal: 'Legal',
@@ -49,7 +48,6 @@ const COPY = {
     eligeAventura: 'Choose Your Adventure',
     blog: 'Blog',
     faq: 'FAQ',
-    trueSocial: 'TRUE Social',
     winter: 'Winter Escape',
     contacto: 'Contact',
     legal: 'Legal',
@@ -94,7 +92,6 @@ export default function Footer() {
           <Link href={href('/blog')} className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.blog}</Link>
           <Link href={href('/preguntas-frecuentes')} className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.faq}</Link>
           <Link href={href('/contacto')} className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.contacto}</Link>
-          <span className="mb-2 block text-[13.5px] text-white/25">{c.trueSocial} <em className="not-italic text-white/15">{c.proximamente}</em></span>
         </div>
 
         <div>

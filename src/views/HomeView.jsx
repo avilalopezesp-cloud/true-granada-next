@@ -10,7 +10,7 @@ import HomeAdventureHeading from './HomeAdventureHeading';
 
 // Home in five blocks: hero + 30-second test, Plaza Larga map with prices,
 // "adventure without fear", reviews (hidden until there are real ones) and
-// the Winter Escape waiting list. TRUE Social and the blog live in the footer.
+// the Winter Escape waiting list. The blog lives in the footer.
 export default function HomeView() {
   return (
     <>
