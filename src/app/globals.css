@@ -322,3 +322,21 @@ body:has(.pagina-negra) {
   .ruta-dibuja { animation: none; stroke-dashoffset: 0; }
   .sello { animation: none; }
 }
+
+/* ---- /disena como app ---- */
+.pantalla-entra { animation: pantallaEntra .38s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes pantallaEntra { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: none; } }
+.cabra-salta { animation: cabraSalta .5s ease-out; }
+@keyframes cabraSalta { 0%,100% { transform: translateY(0); } 40% { transform: translateY(-9px) rotate(-6deg); } }
+.cabra-baila { animation: cabraBaila 1.6s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes cabraBaila { 0%,100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-4px); } }
+.tarjeta { transition: transform .15s ease, border-color .2s, background-color .2s, opacity .2s; -webkit-tap-highlight-color: transparent; }
+.tarjeta:active { transform: scale(.97); }
+.bocadillo { animation: bocadillo .4s cubic-bezier(.3,1.4,.5,1) .08s both; transform-origin: 0 100%; }
+@keyframes bocadillo { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: none; } }
+.pasaporte-entra { animation: pasaporteEntra .6s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes pasaporteEntra { from { opacity: 0; transform: translateY(30px) rotate(-2deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .pantalla-entra, .cabra-salta, .cabra-baila, .bocadillo, .pasaporte-entra { animation: none; }
+  .tarjeta:active { transform: none; }
+}
