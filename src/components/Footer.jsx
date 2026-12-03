@@ -26,6 +26,7 @@ const COPY = {
     eligeAventura: 'Elige tu aventura',
     blog: 'Blog',
     faq: 'Preguntas frecuentes',
+    winter: 'Winter Escape',
     contacto: 'Contacto',
     legal: 'Legal',
     terminos: 'Términos',
@@ -47,6 +48,7 @@ const COPY = {
     eligeAventura: 'Choose Your Adventure',
     blog: 'Blog',
     faq: 'FAQ',
+    winter: 'Winter Escape',
     contacto: 'Contact',
     legal: 'Legal',
     terminos: 'Terms',
@@ -59,7 +61,7 @@ const COPY = {
 };
 
 export default function Footer() {
-  const { lang } = useLanguage();
+  const { lang, href } = useLanguage();
   const c = COPY[lang];
 
   return (
@@ -77,18 +79,19 @@ export default function Footer() {
 
         <div>
           <div className="mb-3.5 text-[10px] font-semibold uppercase tracking-[.16em] text-gold">{c.experiencias}</div>
-          <Link href="/experiencias/barranquismo" className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.barranquismo}</Link>
-          <Link href="/experiencias/ferrata" className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.ferrata}</Link>
-          <Link href="/experiencias/ebike" className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.ebike}</Link>
+          <Link href={href('/experiencias/barranquismo')} className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.barranquismo}</Link>
+          <Link href={href('/experiencias/ferrata')} className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.ferrata}</Link>
+          <Link href={href('/experiencias/ebike')} className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.ebike}</Link>
+          <Link href={href('/winter-escape')} className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.winter}</Link>
         </div>
 
         <div>
           <div className="mb-3.5 text-[10px] font-semibold uppercase tracking-[.16em] text-gold">{c.trueCol}</div>
-          <Link href="/nosotros" className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.quienesSomos}</Link>
-          <Link href="/#adventure" className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.eligeAventura}</Link>
-          <Link href="/blog" className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.blog}</Link>
-          <Link href="/preguntas-frecuentes" className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.faq}</Link>
-          <Link href="/contacto" className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.contacto}</Link>
+          <Link href={href('/nosotros')} className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.quienesSomos}</Link>
+          <Link href={href('/#adventure')} className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.eligeAventura}</Link>
+          <Link href={href('/blog')} className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.blog}</Link>
+          <Link href={href('/preguntas-frecuentes')} className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.faq}</Link>
+          <Link href={href('/contacto')} className="mb-2 block text-[13.5px] text-white/55 transition-colors hover:text-white">{c.contacto}</Link>
         </div>
 
         <div>
@@ -100,8 +103,8 @@ export default function Footer() {
 
         <div>
           <div className="mb-3.5 text-[10px] font-semibold uppercase tracking-[.16em] text-gold">{c.siguenos}</div>
-          {SOCIAL_LINKS.map(({ Icon, label, href }) => (
-            <a key={label} href={href} target="_blank" rel="noreferrer" className="mb-2 flex items-center gap-2 text-[13.5px] text-white/55 transition-colors hover:text-white">
+          {SOCIAL_LINKS.map(({ Icon, label, href: url }) => (
+            <a key={label} href={url} target="_blank" rel="noreferrer" className="mb-2 flex items-center gap-2 text-[13.5px] text-white/55 transition-colors hover:text-white">
               <Icon className="h-4 w-4 flex-shrink-0" />
               {label}
             </a>
