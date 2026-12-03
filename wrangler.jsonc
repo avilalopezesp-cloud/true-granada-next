@@ -1,0 +1,28 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	// Web nueva de TRUE (M-016) en Cloudflare, cuenta de TRUE Lab.
+	"name": "true-adventure",
+	"account_id": "d81b6069e4a1e9ba87ad39e4a6186563",
+	"main": ".open-next/worker.js",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+	"assets": {
+		"directory": ".open-next/assets",
+		"binding": "ASSETS"
+	},
+	"services": [
+		{
+			"binding": "WORKER_SELF_REFERENCE",
+			"service": "true-adventure"
+		}
+	],
+	"images": {
+		"binding": "IMAGES"
+	},
+	"routes": [
+		{ "pattern": "adventure.truelabstudio.es", "custom_domain": true }
+	],
+	"vars": {
+		"NEXT_PUBLIC_SITE_URL": "https://adventure.truelabstudio.es"
+	}
+}

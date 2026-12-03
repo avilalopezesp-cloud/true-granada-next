@@ -21,6 +21,8 @@ export const metadata = {
   twitter: {
     card: "summary_large_image",
   },
+  // La copia de prueba (adventure.truelabstudio.es) no debe salir en Google.
+  ...(process.env.NEXT_PUBLIC_NOINDEX === "1" && { robots: { index: false, follow: false } }),
 };
 
 export const viewport = {

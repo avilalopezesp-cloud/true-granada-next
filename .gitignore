@@ -46,3 +46,8 @@ skills-lock.json
 *.tsbuildinfo
 next-env.d.ts
 .claude/
+
+# Cloudflare (OpenNext)
+.open-next
+.wrangler
+.dev.vars
