@@ -33,7 +33,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="es">
       <head>
-        <link rel="preload" href="/fonts/Dacht.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/Erode-Bold.otf" as="font" type="font/otf" crossOrigin="anonymous" />
       </head>
       <body>
         <LanguageProvider>

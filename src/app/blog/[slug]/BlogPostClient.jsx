@@ -49,7 +49,7 @@ export default function BlogPostClient({ slug }) {
           <div className="mt-14 border-y border-raya py-10">
             <h2 className="font-titulo text-[clamp(26px,2.4vw,34px)] leading-[1.1] text-white">{post.finalCta.title}</h2>
             <p className="mt-3 text-[18px] text-humo">{post.finalCta.subtitle}</p>
-            <a href={post.finalCta.href} className="mt-6 inline-block rounded-full bg-naranja px-7 py-4 font-titulo text-[18px] text-black transition-colors hover:bg-white">
+            <a href={post.finalCta.href} className="mt-6 boton bg-naranja px-7 py-4 text-[18px] text-black hover:bg-white">
               {post.finalCta.linkText}
             </a>
           </div>

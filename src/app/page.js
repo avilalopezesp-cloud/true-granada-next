@@ -19,7 +19,9 @@ export default function Inicio() {
         <Portada />
         <AsiEsUnaSalida />
         <EntradaDisena />
-        <ExperienciasLista />
+        <div className="claro claro-papel">
+          <ExperienciasLista />
+        </div>
         <PruebaSocial />
         <TrueCrew />
         <WinterEscape />

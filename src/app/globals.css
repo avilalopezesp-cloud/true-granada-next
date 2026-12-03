@@ -99,7 +99,7 @@
   --font-serif: 'Erode', ui-serif, Georgia, serif;
   --font-display: 'Anathema', var(--font-serif);
   --font-script: 'Dacht', var(--font-serif);
-  --font-titulo: 'Dacht', ui-sans-serif, system-ui, sans-serif;
+  --font-titulo: 'Erode', ui-serif, Georgia, serif;
 }
 
 /* ─── BASE ───────────────────────────────────────────────── */
@@ -215,9 +215,9 @@ video {
 /* ─── SISTEMA 2027 (M-016) ───────────────────────────────── */
 .t-titulo {
   font-family: var(--font-titulo);
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 0.98;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
 }
 body:has(.pagina-negra) {
   background: var(--color-negro);
@@ -244,4 +244,66 @@ body:has(.pagina-negra) {
 }
 @media (prefers-reduced-motion: reduce) {
   .video-portada { display: none; }
+}
+
+/* Letra de betrue.es: Erode en negrita para títulos y seminegrita para rótulos. */
+.font-titulo { font-weight: 600; }
+
+/* Secciones claras (crema, como betrue.es) dentro de la página negra:
+   se cambian los colores del sistema solo dentro de la sección. */
+.claro {
+  --color-white: #1e1a14;
+  --color-hueso: #3a3128;
+  --color-humo: #4a4035;
+  --color-ceniza: #7d7262;
+  --color-raya: #dcd0b8;
+  --color-beige: #9a7a36;
+  background: var(--color-cream);
+  color: #3a3128;
+}
+.claro-papel { background: var(--color-paper); }
+
+/* Botones: rectángulo con esquinas suaves (no píldora). */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  border-radius: 6px;
+  font-family: var(--font-titulo);
+  font-weight: 600;
+  transition: background-color .2s, color .2s, border-color .2s, transform .2s;
+}
+.boton:hover { transform: translateY(-2px); }
+
+/* Entrada de la portada: una sola secuencia al cargar. */
+.entra { animation: fadeUp .8s cubic-bezier(.22,.61,.36,1) both; }
+.entra-1 { animation-delay: .15s; }
+.entra-2 { animation-delay: .3s; }
+.entra-3 { animation-delay: .45s; }
+.entra-4 { animation-delay: .6s; }
+
+/* La Cabra andando: balanceo mientras hay scroll y mira hacia donde va. */
+.cabra-cuerpo {
+  --dir: 1;
+  transform: scaleX(calc(var(--dir) * -1));
+  transition: transform .25s;
+}
+.andando .cabra-cuerpo img { animation: cabraPaso .32s ease-in-out infinite alternate; }
+@keyframes cabraPaso {
+  from { transform: translateY(0) rotate(-5deg); }
+  to { transform: translateY(-5px) rotate(5deg); }
+}
+/* La cabra que se asoma en la pregunta de la portada. */
+@keyframes cabraAsoma {
+  0%, 82%, 100% { transform: rotate(0); }
+  86% { transform: rotate(-10deg); }
+  90% { transform: rotate(8deg); }
+  94% { transform: rotate(-4deg); }
+}
+.cabra-asoma { animation: cabraAsoma 6s ease-in-out 1.5s infinite; transform-origin: 50% 90%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .entra, .cabra-asoma, .andando .cabra-cuerpo img { animation: none; }
+  .reveal.pre-reveal { opacity: 1; transform: none; }
+  .boton:hover { transform: none; }
 }

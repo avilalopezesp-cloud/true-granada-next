@@ -51,7 +51,7 @@ export default async function BlogPostPage({ params }) {
     <div className="pagina-negra">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <Nav transparente />
-      <main>
+      <main className="claro">
         <BlogPostClient slug={slug} />
       </main>
       <Footer />

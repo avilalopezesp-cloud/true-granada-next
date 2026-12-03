@@ -46,11 +46,11 @@ export default function Portada() {
 
       <div className="relative px-[clamp(20px,4.4vw,64px)] pb-8">
         <h1 className="t-titulo text-[clamp(44px,5.6vw,92px)] text-white">{c.titulo}</h1>
-        <p className="mt-5 max-w-[33em] text-[clamp(18px,1.55vw,23px)] leading-[1.5] text-hueso">{c.texto}</p>
+        <p className="entra entra-1 mt-5 max-w-[33em] text-[clamp(18px,1.55vw,23px)] leading-[1.5] text-hueso">{c.texto}</p>
 
-        <div className="mt-7 max-md:mt-5">
+        <div className="entra entra-2 mt-7 max-md:mt-5">
           <p id="con-quien" className="flex items-center gap-3 text-[clamp(21px,1.8vw,26px)] italic text-white">
-            <span className="h-[52px] w-[52px] shrink-0 overflow-hidden rounded-full border-2 border-beige bg-negro max-md:h-11 max-md:w-11">
+            <span className="cabra-asoma h-[52px] w-[52px] shrink-0 overflow-hidden rounded-full border-2 border-beige bg-negro max-md:h-11 max-md:w-11">
               <Image src="/images/true-goat-160.png" alt={c.cabra} width={104} height={104} sizes="52px" className="h-full w-full object-cover" />
             </span>
             {c.pregunta}
@@ -62,8 +62,8 @@ export default function Portada() {
                   href={disenaHref(o.key, lang)}
                   target="_blank"
                   rel="noreferrer"
-                  className={`vidrio inline-block rounded-full border-[1.5px] px-5 py-3 font-titulo text-[17px] text-white transition-colors hover:border-naranja hover:bg-naranja hover:text-black max-md:px-4 max-md:py-[11px] max-md:text-[16px] ${
-                    o.key === 'hostel' ? 'border-beige' : 'border-white/70'
+                  className={`boton border px-5 py-3 text-[17px] hover:border-naranja hover:bg-naranja hover:text-black max-md:px-4 max-md:py-[11px] max-md:text-[16px] ${
+                    o.key === 'hostel' ? 'border-beige bg-beige text-black' : 'vidrio border-white/45 text-white'
                   }`}
                 >
                   {o[lang]}
@@ -75,7 +75,7 @@ export default function Portada() {
         </div>
       </div>
 
-      <dl className="relative mx-[clamp(20px,4.4vw,64px)] grid grid-cols-3 border-t border-white/30 pb-6 pt-4 max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-3">
+      <dl className="entra entra-3 relative mx-[clamp(20px,4.4vw,64px)] grid grid-cols-3 border-t border-white/30 pb-6 pt-4 max-md:grid-cols-2 max-md:gap-x-4 max-md:gap-y-3">
         {c.datos.map((d, i) => (
           <div key={d.b} className={i === 2 ? 'max-md:col-span-2' : ''}>
             <dt className="font-titulo text-[22px] tracking-[-.01em] text-white max-md:text-[19px]">{d.b}</dt>

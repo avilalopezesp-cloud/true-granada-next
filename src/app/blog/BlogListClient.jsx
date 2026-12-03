@@ -16,7 +16,7 @@ export default function BlogListClient() {
   const posts = getBlogPosts(lang);
 
   return (
-    <main className="px-[clamp(20px,4.4vw,64px)] pb-[clamp(80px,10vw,150px)] pt-[clamp(130px,14vw,200px)]">
+    <main className="claro px-[clamp(20px,4.4vw,64px)] pb-[clamp(80px,10vw,150px)] pt-[clamp(130px,14vw,200px)]">
       <h1 className="t-titulo text-[clamp(44px,6vw,96px)] text-white">{c.titulo}</h1>
       <p className="mt-5 max-w-[30em] text-[19px] leading-[1.55] text-hueso">{c.texto}</p>
 

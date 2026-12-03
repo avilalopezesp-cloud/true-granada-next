@@ -36,17 +36,17 @@ export default function ExperienciasLista({ fotos = false, titulo = true, comoH1
   return (
     <section id="experiencias" className="px-[clamp(20px,4.4vw,64px)] py-[clamp(72px,10vw,150px)]">
       {titulo && (
-        <Titulo className={comoH1 ? 't-titulo text-[clamp(44px,6vw,96px)] text-white' : 'font-titulo text-[clamp(22px,2vw,28px)] tracking-[-.01em] text-beige'}>
+        <Titulo className={'reveal ' + (comoH1 ? 't-titulo text-[clamp(44px,6vw,96px)] text-white' : 'font-titulo text-[clamp(22px,2vw,28px)] tracking-[-.01em] text-beige')}>
           {comoH1 ? (lang === 'es' ? 'Tres maneras de vivir Granada' : 'Three ways to live Granada') : c.titulo}
         </Titulo>
       )}
 
       {fotos ? (
-        <ul className="mt-[clamp(30px,4vw,56px)] grid gap-x-[clamp(14px,2vw,28px)] gap-y-14 md:grid-cols-[7fr_4fr_4fr] md:items-end">
+        <ul className="reveal-group mt-[clamp(30px,4vw,56px)] grid gap-x-[clamp(14px,2vw,28px)] gap-y-14 md:grid-cols-[7fr_4fr_4fr] md:items-end">
           {ORDEN.map((k, i) => {
             const e = exps[k];
             return (
-              <li key={k}>
+              <li key={k} className="reveal">
                 <Link href={e.detailPage} className="group block">
                   <div className={`relative overflow-hidden rounded-md ${i === 0 ? 'aspect-[16/10]' : 'aspect-[4/5]'}`}>
                     <Image src={e.cover} alt="" fill sizes="(max-width: 768px) 100vw, 45vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
@@ -62,11 +62,11 @@ export default function ExperienciasLista({ fotos = false, titulo = true, comoH1
           })}
         </ul>
       ) : (
-        <ul className="mt-6 border-t border-raya">
+        <ul className="reveal-group mt-6 border-t border-raya">
           {ORDEN.map((k) => {
             const e = exps[k];
             return (
-              <li key={k}>
+              <li key={k} className="reveal">
                 <Link href={e.detailPage} className="group grid grid-cols-[1fr_auto] items-baseline gap-x-10 gap-y-2 border-b border-raya py-7 md:grid-cols-[1fr_auto_auto]">
                   <span className="font-titulo text-[clamp(32px,5vw,74px)] leading-none tracking-[-.03em] text-white transition-colors group-hover:text-naranja">{NOMBRE[k][lang]}</span>
                   <span className="text-[17px] text-humo max-md:col-span-2 max-md:row-start-2">{DETALLE[k][lang]}</span>

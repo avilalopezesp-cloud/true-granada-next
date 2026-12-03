@@ -6,6 +6,7 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { precio as fmt } from '@/lib/precio';
+import CabraCamino from '@/components/CabraCamino';
 
 const UI = {
   es: {
@@ -64,7 +65,7 @@ export default function ExperienceJourneyPage({ exp, headline, stopsTitle, closi
             <h1 className="t-titulo mt-2 max-w-[14em] text-[clamp(44px,6vw,100px)] text-white">{headline}</h1>
             <p className="mt-5 max-w-[30em] text-[clamp(18px,1.5vw,22px)] leading-[1.5] text-hueso">{exp.tagline}</p>
             <div className="mt-7 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <a href={waHref} target="_blank" rel="noreferrer" className="inline-block rounded-full bg-naranja px-7 py-4 font-titulo text-[18px] text-black transition-colors hover:bg-white">
+              <a href={waHref} target="_blank" rel="noreferrer" className="boton bg-naranja px-7 py-4 text-[18px] text-black hover:bg-white">
                 {ui.reservar}
               </a>
               <a href="#recorrido" className="font-titulo text-[17px] text-white underline underline-offset-[6px]">{ui.verRecorrido}</a>
@@ -78,6 +79,7 @@ export default function ExperienceJourneyPage({ exp, headline, stopsTitle, closi
           </dl>
         </section>
 
+        <div className="claro">
         <section className={`${M} grid gap-[clamp(30px,6vw,110px)] py-[clamp(72px,10vw,150px)] md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]`}>
           <div>
             <p className="text-[clamp(22px,2.1vw,30px)] leading-[1.45] text-white">{exp.desc}</p>
@@ -107,10 +109,11 @@ export default function ExperienceJourneyPage({ exp, headline, stopsTitle, closi
         </section>
 
         <section id="recorrido" className={`${M} pb-[clamp(72px,10vw,150px)]`}>
-          <h2 className="t-titulo text-[clamp(36px,5vw,78px)] text-white">{stopsTitle}</h2>
+          <h2 className="reveal t-titulo text-[clamp(36px,5vw,78px)] text-white">{stopsTitle}</h2>
+          <CabraCamino className="mt-6" />
           <ol className="mt-[clamp(36px,5vw,72px)] flex flex-col gap-[clamp(56px,8vw,120px)]">
             {exp.journey.stops.map((stop, i) => (
-              <li key={stop.n} className="grid items-center gap-[clamp(20px,4vw,72px)] md:grid-cols-2">
+              <li key={stop.n} className="reveal grid items-center gap-[clamp(20px,4vw,72px)] md:grid-cols-2">
                 <div className={i % 2 === 1 ? 'md:order-2' : ''}>
                   <Media stop={stop} name={exp.name} />
                 </div>
@@ -123,11 +126,12 @@ export default function ExperienceJourneyPage({ exp, headline, stopsTitle, closi
             ))}
           </ol>
         </section>
+        </div>
 
-        <section className={`${M} border-t border-raya py-[clamp(72px,10vw,140px)]`}>
-          <h2 className="t-titulo max-w-[12em] text-[clamp(40px,5.4vw,84px)] text-white">{closingTitle}</h2>
+        <section className={`${M} py-[clamp(72px,10vw,140px)]`}>
+          <h2 className="reveal t-titulo max-w-[12em] text-[clamp(40px,5.4vw,84px)] text-white">{closingTitle}</h2>
           <p className="mt-5 max-w-[30em] text-[19px] leading-[1.55] text-hueso">{closingText}</p>
-          <a href={waHref} target="_blank" rel="noreferrer" className="mt-7 inline-block rounded-full bg-naranja px-7 py-4 font-titulo text-[18px] text-black transition-colors hover:bg-white">
+          <a href={waHref} target="_blank" rel="noreferrer" className="mt-7 boton bg-naranja px-7 py-4 text-[18px] text-black hover:bg-white">
             {ui.reservar}
           </a>
         </section>

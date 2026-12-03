@@ -6,6 +6,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import { disenaHref } from '@/lib/disena';
 import { whatsappLink } from '@/lib/whatsapp';
 import { AGENDA_CREW, RESENAS } from '@/data/crew';
+import CabraCamino from '@/components/CabraCamino';
 
 const M = 'px-[clamp(20px,4.4vw,64px)]';
 
@@ -37,12 +38,12 @@ export function AsiEsUnaSalida() {
   const desplaza = ['', 'md:mt-[clamp(40px,9vw,140px)] max-md:ml-auto max-md:w-[78%]', 'md:mt-[clamp(16px,3vw,48px)]'];
 
   return (
-    <section className={`${M} pt-[clamp(72px,11vw,170px)]`}>
-      <h2 className="t-titulo max-w-[13em] text-[clamp(36px,5.2vw,78px)] text-white">{c.titulo}</h2>
-      <ol className="mt-[clamp(36px,5vw,72px)] grid items-start gap-[clamp(14px,2vw,30px)] max-md:gap-11 md:grid-cols-[5fr_4fr_6fr]">
+    <section className={`claro ${M} pt-[clamp(72px,11vw,170px)] pb-[clamp(40px,6vw,90px)]`}>
+      <h2 className="reveal t-titulo max-w-[13em] text-[clamp(36px,5.2vw,78px)] text-white">{c.titulo}</h2>
+      <ol className="reveal-group mt-[clamp(36px,5vw,72px)] grid items-start gap-[clamp(14px,2vw,30px)] max-md:gap-11 md:grid-cols-[5fr_4fr_6fr]">
         {c.pasos.map((p, i) => (
-          <li key={p.h} className={desplaza[i]}>
-            <div className={`relative overflow-hidden ${formas[i]}`}>
+          <li key={p.h} className={`reveal ${desplaza[i]}`}>
+            <div className={`relative overflow-hidden rounded-md ${formas[i]}`}>
               <Image src={p.img} alt={p.alt} fill sizes="(max-width: 768px) 100vw, 40vw" className="object-cover" />
             </div>
             <p className="mt-4 font-titulo text-[15px] text-beige">{p.cuando}</p>
@@ -51,6 +52,7 @@ export function AsiEsUnaSalida() {
           </li>
         ))}
       </ol>
+      <CabraCamino className="mt-[clamp(40px,6vw,90px)]" />
     </section>
   );
 }
@@ -76,13 +78,13 @@ export function EntradaDisena() {
   const { lang } = useLanguage();
   const c = DISENA[lang];
   return (
-    <section id="disena" className="relative mt-[clamp(72px,11vw,170px)] flex min-h-[min(92vh,820px)] items-center overflow-hidden max-md:items-end">
+    <section id="disena" className="relative flex min-h-[min(92vh,820px)] items-center overflow-hidden max-md:items-end">
       <Image src="/images/ebike-cover.jpg" alt={c.alt} fill sizes="100vw" className="object-cover" />
       <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,.82),rgba(0,0,0,.5)_42%,rgba(0,0,0,0)_70%)] max-md:bg-[linear-gradient(180deg,rgba(0,0,0,.1),rgba(0,0,0,.85)_62%)]" />
       <div className={`relative w-full max-w-[700px] py-16 ${M}`}>
-        <h2 className="t-titulo text-[clamp(40px,5.4vw,84px)] text-white">{c.titulo}</h2>
-        <p className="mb-7 mt-5 max-w-[24em] text-[19px] leading-[1.5] text-hueso">{c.texto}</p>
-        <a href={disenaHref('general', lang)} target="_blank" rel="noreferrer" className="inline-block rounded-full bg-naranja px-7 py-4 font-titulo text-[18px] text-black transition-colors hover:bg-white">
+        <h2 className="reveal t-titulo text-[clamp(40px,5.4vw,84px)] text-white">{c.titulo}</h2>
+        <p className="reveal mb-7 mt-5 max-w-[24em] text-[19px] leading-[1.5] text-hueso">{c.texto}</p>
+        <a href={disenaHref('general', lang)} target="_blank" rel="noreferrer" className="boton bg-naranja px-7 py-4 text-[18px] text-black hover:bg-white">
           {c.boton}
         </a>
       </div>
@@ -119,18 +121,18 @@ export function TrueCrew() {
   return (
     <section id="crew" className={`${M} py-[clamp(80px,11vw,170px)]`}>
       <div className="grid gap-[clamp(30px,6vw,110px)] md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:items-end">
-        <div>
+        <div className="reveal">
           <p className="font-titulo text-[18px] text-naranja">TRUE Crew</p>
           <h2 className="t-titulo mt-2 text-[clamp(44px,6.4vw,104px)] text-white">{c.titulo}</h2>
         </div>
-        <div>
+        <div className="reveal">
           <p className="text-[19px] leading-[1.55] text-hueso">{c.texto}</p>
           <p className="mt-4 text-[19px] italic leading-[1.5] text-beige">{c.regla}</p>
           <a
             href={whatsappLink(c.mensaje)}
             target="_blank"
             rel="noreferrer"
-            className="mt-7 inline-block rounded-full border-[1.5px] border-white px-7 py-[14px] font-titulo text-[18px] text-white transition-colors hover:border-naranja hover:bg-naranja hover:text-black"
+            className="mt-7 boton border-[1.5px] border-white px-7 py-[14px] font-titulo text-[18px] text-white transition-colors hover:border-naranja hover:bg-naranja hover:text-black"
           >
             {c.boton}
           </a>
@@ -210,7 +212,7 @@ export function WinterEscape() {
         <div>
           <p className="max-w-[30em] text-[19px] leading-[1.55] text-hueso">{c.texto}</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <a href={whatsappLink(c.mensaje)} target="_blank" rel="noreferrer" className="inline-block rounded-full bg-naranja px-7 py-4 font-titulo text-[18px] text-black transition-colors hover:bg-white">
+            <a href={whatsappLink(c.mensaje)} target="_blank" rel="noreferrer" className="boton bg-naranja px-7 py-4 text-[18px] text-black hover:bg-white">
               {c.boton}
             </a>
             <Link href="/winter-escape" className="font-titulo text-[17px] text-white underline underline-offset-[6px]">
@@ -244,17 +246,20 @@ export function QuienesSomos() {
   const { lang } = useLanguage();
   const c = QUIENES[lang];
   return (
-    <section className={`${M} grid gap-[clamp(30px,6vw,110px)] py-[clamp(80px,11vw,170px)] md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:items-center`}>
-      <div className="relative aspect-[2048/928] overflow-hidden rounded-md max-md:aspect-[4/3]">
+    <section className={`claro ${M} py-[clamp(80px,11vw,170px)]`}>
+     <div className="grid gap-[clamp(30px,6vw,110px)] md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)] md:items-center">
+      <div className="reveal relative aspect-[2048/928] overflow-hidden rounded-md max-md:aspect-[4/3]">
         <Image src="/images/team-1.jpg" alt={c.alt} fill sizes="(max-width: 768px) 100vw, 55vw" className="object-cover" />
       </div>
-      <div>
+      <div className="reveal">
         <h2 className="t-titulo text-[clamp(36px,4.4vw,68px)] text-white">{c.titulo}</h2>
         <p className="mt-5 max-w-[28em] text-[19px] leading-[1.55] text-hueso">{c.texto}</p>
         <a href={whatsappLink()} target="_blank" rel="noreferrer" className="mt-7 inline-block font-titulo text-[18px] text-white underline underline-offset-[6px] hover:text-naranja">
           {c.boton}
         </a>
       </div>
+     </div>
+      <CabraCamino className="mt-[clamp(48px,7vw,100px)]" inicio={0} fin={0.8} />
     </section>
   );
 }

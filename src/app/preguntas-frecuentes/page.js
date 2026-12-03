@@ -18,7 +18,7 @@ export default function FAQPage() {
   return (
     <div className="pagina-negra">
       <Nav />
-      <main>
+      <main className="claro">
         <FaqHero />
         <section className="px-[clamp(20px,4.4vw,64px)] pb-[clamp(80px,10vw,150px)]">
           <FAQAccordion />

@@ -89,7 +89,7 @@ export default function Nav({ transparente = false }) {
             href={whatsappLink()}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full border-[1.5px] border-white px-[18px] py-[8px] transition-colors hover:border-naranja hover:bg-naranja hover:text-black"
+            className="boton border-[1.5px] border-white px-[18px] py-[8px] transition-colors hover:border-naranja hover:bg-naranja hover:text-black"
           >
             {c.whatsapp}
           </a>
@@ -100,7 +100,7 @@ export default function Nav({ transparente = false }) {
             href={whatsappLink()}
             target="_blank"
             rel="noreferrer"
-            className="rounded-full border-[1.5px] border-white px-4 py-[7px] font-titulo text-[15px] text-white"
+            className="boton border-[1.5px] border-white px-4 py-[7px] font-titulo text-[15px] text-white"
           >
             {c.whatsapp}
           </a>
