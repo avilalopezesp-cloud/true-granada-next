@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { PLANES } from '@/data/salidas';
 import { PARADAS, FINALES } from '@/data/disena';
+import QRCode from 'qrcode';
 
 // Panel de TRUE (M-016 fase 4): solo Sebastián y Fernando. Datos en D1 vía /api/admin/*.
 const api = async (ruta, cuerpo) => {
@@ -18,6 +19,31 @@ const MODO = { solo: 'Solo/a', pareja: 'Pareja', amigos: 'Amigos', familia: 'Fam
 const ESTADO_R = { nueva: 'Por confirmar', confirmada: 'Confirmada', cancelada: 'Cancelada' };
 const SENAL = { no: 'Sin señal', pendiente: 'Señal pendiente', cobrada: 'Señal cobrada' };
 const nombreParada = (id) => PARADAS.find((p) => p.id === id)?.es.n || id;
+const nombreFinal = (id) => FINALES.find((x) => x.id === id)?.es[0] || id;
+const leer = (txt) => { try { return JSON.parse(txt) || {}; } catch { return {}; } };
+const manana = () => { const d = new Date(); d.setDate(d.getDate() + 1); return d.toLocaleDateString('sv-SE'); };
+
+// Votos del grupo: cada reserva no cancelada de la salida vota sus paradas y su final (por persona).
+function votosDe(s, reservas) {
+  const rs = reservas.filter((r) => r.salida_id === s.id && r.estado !== 'cancelada');
+  const paradas = {}; const finales = {}; const idiomas = new Set();
+  rs.forEach((r) => {
+    const p = leer(r.pasaporte); const n = r.personas || 1;
+    (p.paradas || []).forEach((id) => { paradas[id] = (paradas[id] || 0) + n; });
+    if (p.final && p.final !== 'nada') finales[p.final] = (finales[p.final] || 0) + n;
+    if (p.idioma) idiomas.add(p.idioma);
+  });
+  const orden = (o) => Object.entries(o).sort((a, b) => b[1] - a[1]);
+  return { n: rs.length, paradas: orden(paradas), finales: orden(finales), idiomas: [...idiomas] };
+}
+
+// Aviso al socio: WhatsApp con el mensaje escrito; lo envía el operador.
+function avisoSocio(s, socio, v) {
+  const tel = String(socio.contacto || '').replace(/\D/g, '');
+  const num = tel.length === 9 ? `34${tel}` : tel;
+  const txt = `Hola ${socio.nombre}, ${s.fecha === manana() ? 'mañana' : `el ${fechaLarga(s.fecha)}`} ${s.franja === 'tarde' ? 'al atardecer' : 'por la mañana'}${s.hora ? ` (${s.hora})` : ''} os llevamos un grupo de TRUE: ${s.apuntados} persona${s.apuntados === 1 ? '' : 's'}${v.idiomas.length ? `, idioma ${v.idiomas.join(' / ')}` : ''}. ¿Os viene bien? Gracias 🐐`;
+  return num.length >= 10 ? `https://wa.me/${num}?text=${encodeURIComponent(txt)}` : null;
+}
 
 const C = 'rounded-lg border border-[#d9d0c0] bg-white px-3 py-2 text-[15px] text-[#1f1a14]';
 const B = 'rounded-lg bg-[#db662c] px-4 py-2 font-semibold text-black hover:bg-[#c4551f] disabled:opacity-50';
@@ -57,7 +83,7 @@ function Barra({ va, plazas, minimo }) {
 
 const nuevaSalida = () => ({ fecha: '', franja: 'tarde', hora: '', plan: 'golden-hour', plazas: 8, minimo: 2, apuntados_fuera: 0, nota: '' });
 
-function Salidas({ datos, socios, recargar, aviso }) {
+function Salidas({ datos, socios, reservas, recargar, aviso }) {
   const [f, setF] = useState(nuevaSalida());
   const [edit, setEdit] = useState(null);
   const guardar = async (fila) => { try { await api('salidas', { accion: 'guardar', fila }); aviso('Salida guardada'); setEdit(null); setF(nuevaSalida()); recargar(); } catch (e) { aviso(e.message, true); } };
@@ -80,10 +106,27 @@ function Salidas({ datos, socios, recargar, aviso }) {
     <div className="flex flex-col gap-6">
       <section className="rounded-2xl bg-white p-5"><h2 className="mb-3 font-titulo text-[20px]">Abrir una salida</h2>{form(f, setF, guardar, 'Abrir salida')}
         <p className="mt-2 text-[13px] text-[#6b5c48]">Sale en la web (cuestionario y Crew) al momento, con los apuntados reales: los de fuera + las reservas confirmadas.</p></section>
+      {(() => {
+        const avisar = datos.filter((s) => s.estado === 'abierta' && s.socio_id && s.fecha === manana());
+        if (!avisar.length) return null;
+        return (
+          <section className="rounded-2xl border-2 border-[#db662c] bg-[#fff7f0] p-5">
+            <h2 className="font-titulo text-[20px]">Mañana: avisa a los socios</h2>
+            <ul className="mt-2 flex flex-col gap-2">
+              {avisar.map((s) => {
+                const socio = socios.find((c) => c.id === s.socio_id); const url = socio && avisoSocio(s, socio, votosDe(s, reservas));
+                return <li key={s.id} className="flex flex-wrap items-center gap-3 text-[15px]"><b>{socio?.nombre}</b> · {PLANES[s.plan]?.es} · {s.apuntados} personas
+                  {url ? <a className={`${B} ml-auto`} href={url} target="_blank" rel="noreferrer">Avisar por WhatsApp</a> : <span className="ml-auto text-[#a33]">Falta su teléfono en Colaboradores</span>}</li>;
+              })}
+            </ul>
+          </section>
+        );
+      })()}
       {datos.length === 0 && <p className="text-[#6b5c48]">No hay salidas. Abre la primera arriba.</p>}
       <ul className="flex flex-col gap-3">
         {datos.map((s) => {
           const falta = Math.max(0, s.minimo - s.apuntados);
+          const v = votosDe(s, reservas); const socio = socios.find((c) => c.id === s.socio_id);
           return (
             <li key={s.id} className={`rounded-2xl bg-white p-5 ${s.estado !== 'abierta' ? 'opacity-60' : ''}`}>
               {edit?.id === s.id ? form(edit, setEdit, guardar, 'Guardar') : (<>
@@ -96,6 +139,17 @@ function Salidas({ datos, socios, recargar, aviso }) {
                   {s.por_confirmar > 0 && <span className="rounded-full bg-[#fde6d6] px-2 py-0.5 text-[#a3471c]">{s.por_confirmar} reserva(s) por confirmar</span>}
                   {s.apuntados_fuera > 0 && <span>{s.apuntados_fuera} apuntados fuera de la web</span>}
                   {s.nota && <span>· {s.nota}</span>}
+                  {socio && <span>· final en <b>{socio.nombre}</b></span>}
+                </div>
+                {v.n > 0 && (
+                  <div className="mt-3 rounded-xl bg-[#f6efe2] p-3 text-[14px]">
+                    <b>Votos del grupo</b> <span className="text-[#6b5c48]">({v.n} reserva{v.n === 1 ? '' : 's'}{v.idiomas.length ? ` · ${v.idiomas.join(' / ')}` : ''})</span>
+                    <p className="mt-1">Paradas: {v.paradas.map(([id, n]) => `${nombreParada(id)} ${n}`).join(' · ') || '—'}</p>
+                    {v.finales.length > 0 && <p>Para acabar: {v.finales.map(([id, n]) => `${nombreFinal(id)} ${n}`).join(' · ')}</p>}
+                  </div>
+                )}
+                <div className="mt-3 flex flex-wrap items-center gap-2 text-[14px] text-[#6b5c48]">
+                  {socio && (() => { const url = avisoSocio(s, socio, v); return url ? <a className={B2} href={url} target="_blank" rel="noreferrer">Avisar al socio</a> : null; })()}
                   <span className="ml-auto flex gap-2">
                     <button className={B2} onClick={() => setEdit({ ...s })}>Editar</button>
                     {s.estado === 'abierta' ? <button className={B2} onClick={() => guardar({ id: s.id, estado: 'cerrada' })}>Cerrar</button> : <button className={B2} onClick={() => guardar({ id: s.id, estado: 'abierta' })}>Reabrir</button>}
@@ -118,7 +172,7 @@ function Pasaporte({ r }) {
     <div className="rounded-xl bg-[#f6efe2] p-4 text-[14px]">
       <b className="font-titulo text-[17px]">{r.nombre_ruta || 'Ruta'}</b>
       <p className="mt-1">Paradas: {(p.paradas || []).map(nombreParada).join(' → ') || '—'}</p>
-      {p.final && <p>Final: {FINALES.find((x) => x.id === p.final)?.es[0] || p.final}</p>}
+      {p.final && <p>Final: {nombreFinal(p.final)}</p>}
       <p>{[p.quien, p.plan && `plan ${p.plan}`, p.idioma && `idioma ${p.idioma}`, p.rol && `aporta: ${p.rol}`, p.hostel && `hostel ${p.hostel}`].filter(Boolean).join(' · ')}</p>
     </div>
   );
@@ -173,6 +227,18 @@ function FichaReserva({ r, salidas, guardar }) {
   );
 }
 
+// QR del hostel: vista pequeña y descarga en PNG grande para imprimir.
+function QR({ enlace, codigo }) {
+  const [src, setSrc] = useState('');
+  useEffect(() => { QRCode.toDataURL(enlace, { width: 1200, margin: 2, color: { dark: '#1f1a14', light: '#ffffff' } }).then(setSrc).catch(() => {}); }, [enlace]);
+  if (!src) return null;
+  return (
+    <a href={src} download={`qr-true-${codigo}.png`} className={`${B2} flex items-center gap-2`} title="Descargar QR para imprimir">
+      <img src={src} alt={`QR de ${codigo}`} width="40" height="40" /> Descargar QR
+    </a>
+  );
+}
+
 function Colaboradores({ datos, acuerdos, recargar, aviso }) {
   const vacio = { tipo: 'hostel', nombre: '', codigo: '', contacto: '', comision: 10 };
   const [f, setF] = useState(vacio);
@@ -203,7 +269,8 @@ function Colaboradores({ datos, acuerdos, recargar, aviso }) {
                 <div><b className="font-titulo text-[18px]">{c.nombre}</b> <span className="text-[#6b5c48]">· {c.codigo} · {c.contacto || 'sin contacto'}</span>
                   <p className="text-[14px] text-[#6b5c48]">{c.reservas_total} reservas en total · este mes {c.confirmadas_mes} confirmadas, {Math.round(c.importe_mes)} € · <b className="text-[#1f1a14]">comisión del mes {Math.round((c.importe_mes * c.comision) / 100)} €</b> ({c.comision} %)</p></div>
                 <div className="flex gap-2">
-                  <button className={B2} onClick={() => { navigator.clipboard.writeText(enlace); aviso('Enlace copiado'); }}>Copiar enlace del QR</button>
+                  <QR enlace={enlace} codigo={c.codigo} />
+                  <button className={B2} onClick={() => { navigator.clipboard.writeText(enlace); aviso('Enlace copiado'); }}>Copiar enlace</button>
                   <button className={B2} onClick={() => guardar('colaboradores', { id: c.id, activo: c.activo ? 0 : 1 })}>{c.activo ? 'Pausar' : 'Activar'}</button>
                 </div>
               </li>
@@ -298,7 +365,7 @@ export default function AdminClient() {
         </div>
       </header>
       <div className="mx-auto max-w-5xl px-4 py-6">
-        {tab === 'salidas' && <Salidas datos={d.salidas} socios={d.colaboradores.filter((c) => c.tipo === 'socio')} recargar={recargar} aviso={aviso} />}
+        {tab === 'salidas' && <Salidas datos={d.salidas} socios={d.colaboradores.filter((c) => c.tipo === 'socio')} reservas={d.reservas} recargar={recargar} aviso={aviso} />}
         {tab === 'reservas' && <Reservas datos={d.reservas} salidas={abiertas} recargar={recargar} aviso={aviso} />}
         {tab === 'colaboradores' && <Colaboradores datos={d.colaboradores} acuerdos={d.acuerdos} recargar={recargar} aviso={aviso} />}
         {tab === 'solicitudes' && <Solicitudes datos={d.solicitudes} recargar={recargar} />}
