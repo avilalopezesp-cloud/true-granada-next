@@ -83,7 +83,7 @@ export default function ExperienceJourneyPage({ exp, headline, stopsTitle, closi
         <section className={`${M} grid gap-[clamp(30px,6vw,110px)] py-[clamp(72px,10vw,150px)] md:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]`}>
           <div>
             <p className="text-[clamp(22px,2.1vw,30px)] leading-[1.45] text-white">{exp.desc}</p>
-            <p className="mt-6 max-w-[34em] text-[19px] italic leading-[1.55] text-beige">{exp.why}</p>
+            <p className="mt-6 max-w-[34em] text-[19px] italic leading-[1.55] text-hueso">{exp.why}</p>
           </div>
           <div>
             {precios && (

@@ -1,8 +1,10 @@
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import ExperienciasLista from '@/components/inicio/ExperienciasLista';
+import { alt } from '@/i18n/rutas';
 
 export const metadata = {
+  alternates: alt('/experiencias'),
   title: 'Experiencias en Granada: e-bike, barranquismo y vía ferrata | TRUE Granada',
   description: 'Rutas en e-bike por el Albaicín desde Plaza Larga, barranquismo en Río Verde y vía ferrata. Guías locales, grupos pequeños y reserva por WhatsApp.',
   openGraph: {

@@ -3,6 +3,7 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { BLOG_LIST } from '@/data/blog';
 import BlogPostClient from './BlogPostClient';
+import { alt } from '@/i18n/rutas';
 
 export function generateStaticParams() {
   return BLOG_LIST.map((post) => ({ slug: post.slug }));
@@ -13,6 +14,7 @@ export async function generateMetadata({ params }) {
   const post = BLOG_LIST.find((p) => p.slug === slug);
   if (!post) return {};
   return {
+    alternates: alt(`/blog/${slug}`),
     title: `${post.title} — TRUE Granada`,
     description: post.metaDescription,
     keywords: post.keywords,

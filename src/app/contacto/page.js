@@ -2,8 +2,10 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import ContactForm from '@/components/ContactForm';
 import ContactoHero from './ContactoHero';
+import { alt } from '@/i18n/rutas';
 
 export const metadata = {
+  alternates: alt('/contacto'),
   title: 'Contacto — TRUE Granada',
   description: 'Escríbenos por WhatsApp o email. Sin formularios, sin esperas — te respondemos en menos de una hora.',
   openGraph: {

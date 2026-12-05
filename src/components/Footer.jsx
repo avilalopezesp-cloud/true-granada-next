@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/i18n/Link';
 import IconInstagram from './icons/IconInstagram';
 import IconTikTok from './icons/IconTikTok';
 import IconFacebook from './icons/IconFacebook';

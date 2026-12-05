@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/i18n/Link';
 import { getExperienceList } from '@/data/experiences';
 import WhatsAppIcon from './icons/WhatsAppIcon';
 import { useLanguage } from '@/i18n/LanguageContext';

@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/i18n/Link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { getExperiences, getQuizQuestions } from '@/data/experiences';
 import WhatsAppIcon from './icons/WhatsAppIcon';

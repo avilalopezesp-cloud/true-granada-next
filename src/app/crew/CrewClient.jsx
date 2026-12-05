@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/i18n/Link';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import CabraCamino from '@/components/CabraCamino';

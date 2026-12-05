@@ -33,7 +33,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="es">
       <head>
-        <link rel="preload" href="/fonts/Erode-Bold.otf" as="font" type="font/otf" crossOrigin="anonymous" />
+        {/* Las tres caras que se ven al abrir (títulos, subtítulos y cursiva): sin salto al cargar la letra. */}
+        {["Bold", "Semibold", "Italic"].map((c) => <link key={c} rel="preload" href={`/fonts/Erode-${c}.woff2`} as="font" type="font/woff2" crossOrigin="anonymous" />)}
       </head>
       <body>
         <LanguageProvider>

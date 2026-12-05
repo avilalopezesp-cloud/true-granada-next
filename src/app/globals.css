@@ -1,58 +1,67 @@
 @import "tailwindcss";
 
 /* ─── BRAND FONTS (local) ────────────────────────────────── */
+/* Georgia ajustada a las medidas de Erode: mientras carga la letra, el texto ocupa lo mismo y no salta. */
+@font-face {
+  font-family: 'Erode Fallback';
+  src: local('Georgia');
+  size-adjust: 114.8%;
+  ascent-override: 81%;
+  descent-override: 19.2%;
+  line-gap-override: 7.8%;
+}
 @font-face {
   font-family: 'Erode';
-  src: url('/fonts/Erode-Light.otf') format('opentype');
+  src: url('/fonts/Erode-Light.woff2') format('woff2'), url('/fonts/Erode-Light.otf') format('opentype');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Erode';
-  src: url('/fonts/Erode-LightItalic.otf') format('opentype');
+  src: url('/fonts/Erode-LightItalic.woff2') format('woff2'), url('/fonts/Erode-LightItalic.otf') format('opentype');
   font-weight: 300;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: 'Erode';
-  src: url('/fonts/Erode-Regular.otf') format('opentype');
+  src: url('/fonts/Erode-Regular.woff2') format('woff2'), url('/fonts/Erode-Regular.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Erode';
-  src: url('/fonts/Erode-Italic.otf') format('opentype');
+  src: url('/fonts/Erode-Italic.woff2') format('woff2'), url('/fonts/Erode-Italic.otf') format('opentype');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: 'Erode';
-  src: url('/fonts/Erode-Semibold.otf') format('opentype');
+  src: url('/fonts/Erode-Semibold.woff2') format('woff2'), url('/fonts/Erode-Semibold.otf') format('opentype');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Erode';
-  src: url('/fonts/Erode-SemiboldItalic.otf') format('opentype');
+  src: url('/fonts/Erode-SemiboldItalic.woff2') format('woff2'), url('/fonts/Erode-SemiboldItalic.otf') format('opentype');
   font-weight: 600;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: 'Erode';
-  src: url('/fonts/Erode-Bold.otf') format('opentype');
+  src: url('/fonts/Erode-Bold.woff2') format('woff2'), url('/fonts/Erode-Bold.otf') format('opentype');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
   font-family: 'Erode';
-  src: url('/fonts/Erode-BoldItalic.otf') format('opentype');
+  src: url('/fonts/Erode-BoldItalic.woff2') format('woff2'), url('/fonts/Erode-BoldItalic.otf') format('opentype');
   font-weight: 700;
   font-style: italic;
   font-display: swap;
@@ -96,10 +105,10 @@
   --color-raya: #2a2824;
   --color-crema: #efe4cc;
 
-  --font-serif: 'Erode', ui-serif, Georgia, serif;
+  --font-serif: 'Erode', 'Erode Fallback', Georgia, serif;
   --font-display: 'Anathema', var(--font-serif);
   --font-script: 'Dacht', var(--font-serif);
-  --font-titulo: 'Erode', ui-serif, Georgia, serif;
+  --font-titulo: 'Erode', 'Erode Fallback', Georgia, serif;
 }
 
 /* ─── BASE ───────────────────────────────────────────────── */
@@ -257,7 +266,7 @@ body:has(.pagina-negra) {
   --color-humo: #4a4035;
   --color-ceniza: #7d7262;
   --color-raya: #dcd0b8;
-  --color-beige: #9a7a36;
+  --color-beige: #7a5f28;
   background: var(--color-cream);
   color: #3a3128;
 }

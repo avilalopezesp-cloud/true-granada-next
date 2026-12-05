@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/i18n/Link';
 import { getExperiences } from '@/data/experiences';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { precio } from '@/lib/precio';

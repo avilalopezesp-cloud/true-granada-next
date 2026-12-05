@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/i18n/Link';
 import { motion } from 'framer-motion';
 import { useLanguage, pick } from '@/i18n/LanguageContext';
 

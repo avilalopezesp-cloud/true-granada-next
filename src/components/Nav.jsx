@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/i18n/Link';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { ruta } from '@/i18n/rutas';
 import { whatsappLink } from '@/lib/whatsapp';
 
 const COPY = {
@@ -80,7 +81,7 @@ export default function Nav({ transparente = false }) {
 
         <nav aria-label={c.principal} className="flex items-center gap-8 font-titulo text-[16px] text-white max-md:hidden">
           {c.links.map((l) => (
-            <a key={l.href} href={l.href} className="underline-offset-[6px] hover:underline">
+            <a key={l.href} href={ruta(lang, l.href)} className="underline-offset-[6px] hover:underline">
               {l.label}
             </a>
           ))}
@@ -130,7 +131,7 @@ export default function Nav({ transparente = false }) {
         {c.links.map((l) => (
           <a
             key={l.href}
-            href={l.href}
+            href={ruta(lang, l.href)}
             onClick={() => setAbierto(false)}
             className="block border-b border-raya py-5 font-titulo text-[30px] leading-none tracking-[-.02em] text-white"
           >

@@ -1,28 +1,23 @@
 'use client';
 
-import { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect } from 'react';
+import { ruta, sinEn } from './rutas';
 
 const LanguageContext = createContext(null);
 
-export function LanguageProvider({ children }) {
-  const [lang, setLangState] = useState('es');
-
+// El idioma lo decide la URL: español sin prefijo, inglés en /en/... (cada una con su HTML).
+// El layout pone 'es'; las páginas de src/app/en envuelven con <LanguageProvider lang="en">.
+export function LanguageProvider({ children, lang = 'es' }) {
   useEffect(() => {
-    // One-time sync from localStorage on mount — the default 'es' state
-    // above matches the server-rendered HTML, so this can't cause a
-    // hydration mismatch, just a second client-only render.
-    const stored = window.localStorage.getItem('true-granada-lang');
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (stored === 'en' || stored === 'es') setLangState(stored);
-  }, []);
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
+    if (lang === 'en') document.documentElement.lang = 'en';
   }, [lang]);
 
+  // Cambiar de idioma = ir a la misma página en el otro idioma.
   function setLang(next) {
-    setLangState(next);
-    window.localStorage.setItem('true-granada-lang', next);
+    if (next === lang) return;
+    const { pathname, search, hash } = window.location;
+    const base = sinEn(pathname);
+    window.location.href = `${next === 'en' ? ruta('en', base) : base}${search}${hash}`;
   }
 
   return <LanguageContext.Provider value={{ lang, setLang }}>{children}</LanguageContext.Provider>;

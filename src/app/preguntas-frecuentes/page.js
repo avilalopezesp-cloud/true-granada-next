@@ -2,8 +2,10 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import FAQAccordion from '@/components/FAQAccordion';
 import FaqHero from './FaqHero';
+import { alt } from '@/i18n/rutas';
 
 export const metadata = {
+  alternates: alt('/preguntas-frecuentes'),
   title: 'Preguntas frecuentes | TRUE Granada',
   description: 'Dónde quedamos, cuánto cuesta la ruta en e-bike, cómo se reserva y más. Todo lo que nos preguntáis antes de venir a una experiencia de TRUE en Granada.',
   openGraph: {

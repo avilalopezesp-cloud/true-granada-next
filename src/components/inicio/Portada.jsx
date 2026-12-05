@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { ruta } from '@/i18n/rutas';
 import { OPCIONES_CON, disenaHref } from '@/lib/disena';
 
 const COPY = {
@@ -59,7 +60,7 @@ export default function Portada() {
             {OPCIONES_CON.map((o) => (
               <li key={o.key}>
                 <a
-                  href={disenaHref(o.key)}
+                  href={ruta(lang, disenaHref(o.key))}
                   className={`boton border px-5 py-3 text-[17px] hover:border-naranja hover:bg-naranja hover:text-black max-md:px-4 max-md:py-[11px] max-md:text-[16px] ${
                     o.key === 'hostel' ? 'border-beige bg-beige text-black' : 'vidrio border-white/45 text-white'
                   }`}

@@ -1,8 +1,9 @@
 'use client';
 
 import Image from 'next/image';
-import Link from 'next/link';
+import Link from '@/i18n/Link';
 import { useLanguage } from '@/i18n/LanguageContext';
+import { ruta } from '@/i18n/rutas';
 import { disenaHref } from '@/lib/disena';
 import { whatsappLink } from '@/lib/whatsapp';
 import { AGENDA_CREW, RESENAS } from '@/data/crew';
@@ -84,7 +85,7 @@ export function EntradaDisena() {
       <div className={`relative w-full max-w-[700px] py-16 ${M}`}>
         <h2 className="reveal t-titulo text-[clamp(40px,5.4vw,84px)] text-white">{c.titulo}</h2>
         <p className="reveal mb-7 mt-5 max-w-[24em] text-[19px] leading-[1.5] text-hueso">{c.texto}</p>
-        <a href={disenaHref()} className="boton bg-naranja px-7 py-4 text-[18px] text-black hover:bg-white">
+        <a href={ruta(lang, disenaHref())} className="boton bg-naranja px-7 py-4 text-[18px] text-black hover:bg-white">
           {c.boton}
         </a>
       </div>
