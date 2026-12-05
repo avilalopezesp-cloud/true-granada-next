@@ -5,25 +5,25 @@ import { useLanguage } from '@/i18n/LanguageContext';
 const COPY = {
   es: {
     kicker: 'Por qué TRUE',
-    title: <>Honestos. Locales.<br />Obsesionados con Granada.</>,
+    title: <>Salimos de Plaza Larga.<br />Tú eliges las paradas.</>,
     cards: [
-      { title: 'Somos locales de verdad', text: 'No somos una plataforma. Somos gente del Albaicín. Conocemos cada mirador, cada calle, cada historia.' },
-      { title: 'Primero te escuchamos', text: 'No te vendemos un paquete fijo. Preguntamos qué quieres y diseñamos la experiencia para ti.' },
+      { title: 'Desde el Albaicín', text: 'Quedamos en Plaza Larga, te damos bici y casco y sales con un guía del barrio.' },
+      { title: 'Tu ruta, no la de todos', text: 'En «Diseña tu Granada» eliges con quién vienes, las paradas y cómo acabar la tarde.' },
       { title: 'Grupos pequeños', text: 'Pocas personas por salida. Sin autobuses ni masificación.' },
       { title: 'WhatsApp directo', text: 'Sin formularios. Nos escribes por WhatsApp y lo organizamos contigo.' },
-      { title: 'Solo recomendamos lo que haríamos', text: 'Si no nos lo pondríamos a nosotros, no te lo recomendamos a ti. Así de simple.' },
+      { title: 'Venimos de recepción', text: 'Hemos trabajado en recepción de hostels: sabemos qué pregunta quien llega a Granada sin conocer a nadie.' },
       { title: 'Empezando, y orgullosos', text: 'Somos nuevos. Eso significa que cada cliente recibe atención de los fundadores directamente.' },
     ],
   },
   en: {
     kicker: 'Why TRUE',
-    title: <>Honest. Local.<br />Obsessed with Granada.</>,
+    title: <>We start at Plaza Larga.<br />You choose the stops.</>,
     cards: [
-      { title: 'We are true locals', text: "We're not a platform. We're people from the Albaicín. We know every viewpoint, every street, every story." },
-      { title: 'We listen first', text: "We don't sell you a fixed package. We ask what you want and design the experience around you." },
+      { title: 'From the Albaicín', text: 'We meet at Plaza Larga, hand you a bike and a helmet, and you ride out with a guide from the neighbourhood.' },
+      { title: 'Your route, not everyone’s', text: 'In «Design your Granada» you choose who you come with, the stops and how to end the evening.' },
       { title: 'Small groups', text: 'Few people per ride. No buses, no crowds.' },
       { title: 'Straight to WhatsApp', text: 'No forms. Message us on WhatsApp and we sort it out with you.' },
-      { title: "We only recommend what we'd do ourselves", text: "If we wouldn't do it, we won't recommend it to you. That simple." },
+      { title: 'We come from reception desks', text: 'We have worked at hostel reception desks: we know what people ask when they arrive in Granada without knowing anyone.' },
       { title: 'Just starting, and proud of it', text: "We're new. That means every client gets direct attention from the founders." },
     ],
   },

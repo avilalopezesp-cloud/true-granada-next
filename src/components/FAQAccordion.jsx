@@ -15,11 +15,11 @@ const FAQS = {
     },
     {
       q: '¿Qué es TRUE?',
-      a: 'TRUE es una forma diferente de descubrir Granada. Conectamos personas con actividades, lugares y experiencias para que cada una pueda vivir la ciudad a su manera.',
+      a: 'Rutas en e-bike por Granada que salen de Plaza Larga, en el Albaicín, con un guía local y grupos pequeños. También barranquismo y vía ferrata.',
     },
     {
       q: '¿Qué tipo de experiencias puedo hacer?',
-      a: 'Desde e-bikes y rutas por Granada hasta barranquismo, vías ferratas, naturaleza, gastronomía, cultura y otras experiencias. Estamos creando una red de actividades para que puedas elegir según lo que te apetezca vivir.',
+      a: 'Tres: la ruta en e-bike por el Albaicín y el Sacromonte, barranquismo en Río Verde y vía ferrata. Las tienes con precio y duración en Experiencias.',
     },
     {
       q: '¿Tengo que saber qué quiero hacer?',
@@ -65,11 +65,11 @@ const FAQS = {
     },
     {
       q: 'What is TRUE?',
-      a: "TRUE is a different way to discover Granada. We connect people with activities, places and experiences so everyone can live the city their own way.",
+      a: "E-bike rides through Granada starting at Plaza Larga, in the Albaicín, with a local guide and small groups. Canyoning and via ferrata too.",
     },
     {
       q: 'What kind of experiences can I do?',
-      a: "From e-bikes and routes around Granada to canyoning, via ferratas, nature, food, culture and more. We're building a network of activities so you can choose based on what you feel like living.",
+      a: "Three: the e-bike ride through the Albaicín and Sacromonte, canyoning in Río Verde and the via ferrata. You'll find them with price and duration under Experiences.",
     },
     {
       q: 'Do I need to know what I want to do?',

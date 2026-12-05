@@ -367,13 +367,13 @@ export const BLOG_POSTS = [
     readTime: '7',
     intro: {
       es: [
-        'Dicen que el que no ha visto Granada, no ha visto nada. Pero nosotros vamos un paso más allá: el que solo ve Granada desde la ventanilla de un autobús turístico, se está perdiendo la verdadera magia de esta ciudad.',
-        'Granada es una ciudad esculpida entre colinas, lo que la convierte en un laberinto perfecto lleno de balcones naturales. Buscar las mejores vistas de Granada no es solo una actividad fotográfica; es un ritual. Es el momento del día en el que el tiempo se detiene, la luz cambia de color y conectas de verdad con el lugar.',
+        'Dicen que el que no ha visto Granada, no ha visto nada. Y desde la ventanilla de un autobús turístico se ve poco: los miradores están arriba, en cuestas por las que no pasa.',
+        'Granada es una ciudad esculpida entre colinas, lo que la convierte en un laberinto perfecto lleno de balcones naturales. Por eso buscar las mejores vistas es casi obligatorio: cada colina mira a la Alhambra desde un ángulo distinto, y al atardecer la luz cambia mucho en pocos minutos.',
         'Si quieres huir del turismo impersonal y descubrir los miradores de Granada donde realmente se esconde la esencia local, guarda esta lista.',
       ],
       en: [
-        "They say whoever hasn't seen Granada hasn't seen anything. But we'll go one step further: whoever only sees Granada through a tour bus window is missing the true magic of this city.",
-        "Granada is a city carved between hills, which turns it into a perfect maze full of natural balconies. Chasing the best views of Granada isn't just a photo op; it's a ritual. It's the moment of the day when time stops, the light changes color, and you truly connect with the place.",
+        "They say whoever hasn't seen Granada hasn't seen anything. And from a tour bus window you see little: the viewpoints are up steep lanes buses don't take.",
+        "Granada is a city carved between hills, which turns it into a perfect maze full of natural balconies. That's why chasing the best views is almost a must: each hill looks at the Alhambra from a different angle, and at sunset the light changes a lot in a few minutes.",
         "If you want to escape impersonal tourism and discover the viewpoints where the local essence really hides, save this list.",
       ],
     },
@@ -385,11 +385,11 @@ export const BLOG_POSTS = [
         paragraphs: {
           es: [
             'No podemos hablar de los miradores de Granada sin empezar por el más famoso del mundo. El Mirador de San Nicolás, en pleno corazón del Albaicín, ofrece una postal perfecta de la Alhambra con los picos de Sierra Nevada al fondo.',
-            'La realidad TRUE: al ser el punto más famoso, suele estar abarrotado de gente haciendo la misma foto para redes sociales. Si quieres vivirlo de verdad, nuestro consejo es que madrugues. Ver amanecer desde San Nicolás, en silencio absoluto, escuchando solo los primeros pájaros y viendo cómo la luz de la mañana despierta los muros de la Alhambra, es una experiencia que te transforma.',
+            'La realidad TRUE: al ser el punto más famoso, suele estar abarrotado de gente haciendo la misma foto para redes sociales. Si quieres vivirlo de verdad, nuestro consejo es que madrugues. Al amanecer, San Nicolás es otro sitio: casi sin gente y con la primera luz sobre los muros de la Alhambra.',
           ],
           en: [
             "We can't talk about Granada's viewpoints without starting with the most famous one in the world. The San Nicolás viewpoint, right in the heart of the Albaicín, offers a picture-perfect view of the Alhambra with the Sierra Nevada peaks behind it.",
-            "The TRUE reality: being the most famous spot, it's usually packed with people taking the same photo for social media. If you want to really live it, our advice is to get up early. Watching sunrise from San Nicolás, in absolute silence, hearing only the first birds and watching the morning light wake the Alhambra's walls, is a genuinely transforming experience.",
+            "The TRUE reality: being the most famous spot, it's usually packed with people taking the same photo for social media. If you want to really live it, our advice is to get up early. At sunrise San Nicolás is a different place: hardly anyone around and the first light on the Alhambra's walls.",
           ],
         },
         tip: {
@@ -446,11 +446,11 @@ export const BLOG_POSTS = [
         paragraphs: {
           es: [
             'Mientras todo el mundo cruza el río Darro y sube al Albaicín para fotografiar la Alhambra, muy pocos saben que justo a los pies del propio monumento existe un rincón mágico: el Mirador de la Churra.',
-            'Ubicado en el humilde y pintoresco barrio de la Churra, este mirador ofrece la vista inversa. Estás tan cerca de las paredes de la fortaleza que te sientes diminuto, mientras observas las casas blancas del Albaicín escalando la colina de enfrente. Es un lugar silencioso, solitario y con un magnetismo brutal, ideal para quienes buscan salirse de los caminos marcados.',
+            'Ubicado en el humilde y pintoresco barrio de la Churra, este mirador ofrece la vista inversa. Estás tan cerca de las paredes de la fortaleza que te sientes diminuto, mientras observas las casas blancas del Albaicín escalando la colina de enfrente. Es tranquilo y suele haber poca gente, buena opción si quieres evitar los miradores más concurridos.',
           ],
           en: [
             "While everyone crosses the Darro river and climbs up to the Albaicín to photograph the Alhambra, very few know that right at the foot of the monument itself there's a magical spot: the La Churra viewpoint.",
-            "Located in the humble, picturesque La Churra neighborhood, this viewpoint offers the reverse view. You're so close to the fortress walls you feel tiny, while watching the Albaicín's white houses climb the hill opposite. It's a quiet, solitary place with serious magnetism, ideal for those looking to step off the beaten path.",
+            "Located in the humble, picturesque La Churra neighborhood, this viewpoint offers the reverse view. You're so close to the fortress walls you feel tiny, while watching the Albaicín's white houses climb the hill opposite. It's quiet and usually not crowded, a good choice if you want to avoid the busiest viewpoints.",
           ],
         },
       },
