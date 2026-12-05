@@ -5,7 +5,7 @@ export const metadata = {
   alternates: alt('/winter-escape'),
   title: 'TRUE Winter Escape — Granada, enero 2027',
   description:
-    'Una semana de aventura, cultura y naturaleza en Granada: vía ferrata, barranquismo, raquetas en Sierra Nevada, e-bike hasta Guadix, la Alhambra y flamenco. 7 días, 6 noches, máximo 14 viajeros.',
+    'Una semana de aventura, cultura y naturaleza en Granada: vía ferrata, barranquismo, raquetas en Sierra Nevada, e-bike hasta Guadix y flamenco. 7 días, 6 noches, máximo 14 viajeros.',
   openGraph: {
     type: 'website',
     title: 'TRUE Winter Escape — Granada, enero 2027',

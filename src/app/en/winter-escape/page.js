@@ -6,8 +6,8 @@ import Page from '@/app/(es)/winter-escape/page';
 export const metadata = {
   alternates: alt('/winter-escape', 'en'),
   title: 'TRUE Winter Escape — Granada, January 2027',
-  description: 'A week of adventure, culture and nature in Granada: via ferrata, canyoning, snowshoes in Sierra Nevada, e-bike to Guadix, the Alhambra and flamenco.',
-  openGraph: { type: 'website', title: 'TRUE Winter Escape — Granada, January 2027', description: 'A week of adventure, culture and nature in Granada: via ferrata, canyoning, snowshoes in Sierra Nevada, e-bike to Guadix, the Alhambra and flamenco.', locale: 'en_GB' },
+  description: 'A week of adventure, culture and nature in Granada: via ferrata, canyoning, snowshoes in Sierra Nevada, e-bike to Guadix and flamenco.',
+  openGraph: { type: 'website', title: 'TRUE Winter Escape — Granada, January 2027', description: 'A week of adventure, culture and nature in Granada: via ferrata, canyoning, snowshoes in Sierra Nevada, e-bike to Guadix and flamenco.', locale: 'en_GB' },
 };
 
 export default function PageEn(props) {

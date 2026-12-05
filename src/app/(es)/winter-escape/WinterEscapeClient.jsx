@@ -34,12 +34,12 @@ const ITINERARY = [
   {
     day: { es: 'VIE', en: 'FRI' },
     title: { es: 'Guadix: e-bike y caballos', en: 'Guadix: e-bike & horses' },
-    text: { es: 'Traslado desde un punto de recogida cerca de Oripando hasta Quéntar. Ruta en e-bike hacia Guadix, comida en el rancho y paseo a caballo.', en: 'Transfer from a meeting point near Oripando to Quéntar. E-bike journey towards Guadix, lunch at the ranch and horseback riding.' },
+    text: { es: 'Traslado desde un punto de recogida cerca de Oripando hasta Quéntar. Ruta en e-bike hacia Guadix y paseo a caballo.', en: 'Transfer from a meeting point near Oripando to Quéntar. E-bike journey towards Guadix and horseback riding.' },
   },
   {
     day: { es: 'SÁB', en: 'SAT' },
-    title: { es: 'Alhambra, barrios y flamenco', en: 'Alhambra, neighbourhoods & flamenco' },
-    text: { es: 'Visita a la Alhambra por la mañana; por la tarde, e-bike por el Realejo, el Albaicín y el Sacromonte, atardecer en San Miguel Alto y flamenco en Jardines de Zoraya. Cena en Aixa opcional y no incluida.', en: 'Morning Alhambra visit; afternoon e-bike tour through Realejo, Albaicín and Sacromonte, sunset at San Miguel Alto and flamenco at Jardines de Zoraya. Optional dinner at Aixa, not included.' },
+    title: { es: 'Barrios y flamenco', en: 'Neighbourhoods & flamenco' },
+    text: { es: 'E-bike por el Realejo, el Albaicín y el Sacromonte, atardecer en San Miguel Alto y flamenco en Jardines de Zoraya. Cena en Aixa opcional y no incluida.', en: 'E-bike tour through Realejo, Albaicín and Sacromonte, sunset at San Miguel Alto and flamenco at Jardines de Zoraya. Optional dinner at Aixa, not included.' },
   },
   {
     day: { es: 'DOM', en: 'SUN' },
@@ -51,9 +51,6 @@ const ITINERARY = [
 const INCLUDED = [
   { es: '6 noches en Oripando Hostel', en: '6 nights at Oripando Hostel' },
   { es: 'Actividades guiadas de aventura', en: 'Guided adventure activities' },
-  { es: 'Dos días de e-bike', en: 'Two e-bike days' },
-  { es: 'Comida en el rancho de Guadix', en: 'Lunch at the Guadix ranch' },
-  { es: 'Visita a la Alhambra (sujeta a entradas)', en: 'Alhambra visit (subject to ticket availability)' },
   { es: 'Espectáculo flamenco', en: 'Flamenco show' },
   { es: 'Traslados programados para las actividades', en: 'Scheduled activity transfers' },
 ];
