@@ -139,7 +139,7 @@ function Salidas({ datos, socios, reservas, recargar, aviso }) {
                   {s.por_confirmar > 0 && <span className="rounded-full bg-[#fde6d6] px-2 py-0.5 text-[#a3471c]">{s.por_confirmar} reserva(s) por confirmar</span>}
                   {s.apuntados_fuera > 0 && <span>{s.apuntados_fuera} apuntados fuera de la web</span>}
                   {s.nota && <span>· {s.nota}</span>}
-                  {socio && <span>· final en <b>{socio.nombre}</b></span>}
+                  {socio && <span>· final en <b>{socio.nombre}</b> <span className={s.socio_estado === 'confirmado' ? 'text-[#2f6b3a]' : s.socio_estado === 'no_puede' ? 'text-[#a33]' : ''}>({s.socio_estado === 'confirmado' ? 'confirmado' : s.socio_estado === 'no_puede' ? 'no puede' : 'sin confirmar'})</span></span>}
                 </div>
                 {v.n > 0 && (
                   <div className="mt-3 rounded-xl bg-[#f6efe2] p-3 text-[14px]">
@@ -239,6 +239,23 @@ function QR({ enlace, codigo }) {
   );
 }
 
+// Enlace privado del portal de cada colaborador: copiar, mandar por WhatsApp o cambiar.
+function Portal({ c, recargar, aviso }) {
+  const url = c.token ? `${window.location.origin}/portal?k=${c.token}` : '';
+  const tel = String(c.contacto || '').replace(/\D/g, '');
+  const num = tel.length === 9 ? `34${tel}` : tel;
+  const nuevo = async () => {
+    if (c.token && !confirm(`¿Cambiar el enlace de ${c.nombre}? El anterior deja de funcionar.`)) return;
+    await api('colaboradores', { accion: 'nuevo_token', fila: { id: c.id } }); aviso('Enlace nuevo creado'); recargar();
+  };
+  if (!url) return <button className={B2} onClick={nuevo}>Crear enlace del portal</button>;
+  return (<>
+    <button className={B2} onClick={() => { navigator.clipboard.writeText(url); aviso('Enlace del portal copiado'); }}>Copiar enlace del portal</button>
+    {num.length >= 10 && <a className={B2} target="_blank" rel="noreferrer" href={`https://wa.me/${num}?text=${encodeURIComponent(`Hola ${c.nombre}, este es tu portal de TRUE: ${c.tipo === 'hostel' ? 'tu QR, las reservas que nos traes y tu comisión del mes' : 'los grupos que te llegan, para confirmarlos, y lo que hemos acordado'}. Es solo tuyo: ${url}`)}`}>Mandar por WhatsApp</a>}
+    <button className={B2} onClick={nuevo}>Cambiar enlace</button>
+  </>);
+}
+
 function Colaboradores({ datos, acuerdos, recargar, aviso }) {
   const vacio = { tipo: 'hostel', nombre: '', codigo: '', contacto: '', comision: 10 };
   const [f, setF] = useState(vacio);
@@ -268,8 +285,9 @@ function Colaboradores({ datos, acuerdos, recargar, aviso }) {
               <li key={c.id} className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-5">
                 <div><b className="font-titulo text-[18px]">{c.nombre}</b> <span className="text-[#6b5c48]">· {c.codigo} · {c.contacto || 'sin contacto'}</span>
                   <p className="text-[14px] text-[#6b5c48]">{c.reservas_total} reservas en total · este mes {c.confirmadas_mes} confirmadas, {Math.round(c.importe_mes)} € · <b className="text-[#1f1a14]">comisión del mes {Math.round((c.importe_mes * c.comision) / 100)} €</b> ({c.comision} %)</p></div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   <QR enlace={enlace} codigo={c.codigo} />
+                  <Portal c={c} recargar={recargar} aviso={aviso} />
                   <button className={B2} onClick={() => { navigator.clipboard.writeText(enlace); aviso('Enlace copiado'); }}>Copiar enlace</button>
                   <button className={B2} onClick={() => guardar('colaboradores', { id: c.id, activo: c.activo ? 0 : 1 })}>{c.activo ? 'Pausar' : 'Activar'}</button>
                 </div>
@@ -283,7 +301,8 @@ function Colaboradores({ datos, acuerdos, recargar, aviso }) {
         <ul className="flex flex-col gap-3">
           {socios.map((c) => (
             <li key={c.id} className="rounded-2xl bg-white p-5">
-              <b className="font-titulo text-[18px]">{c.nombre}</b> <span className="text-[#6b5c48]">· {c.contacto || 'sin contacto'}</span>
+              <div className="flex flex-wrap items-center gap-2"><b className="font-titulo text-[18px]">{c.nombre}</b> <span className="text-[#6b5c48]">· {c.contacto || 'sin contacto'}</span>
+                <span className="ml-auto flex flex-wrap gap-2"><Portal c={c} recargar={recargar} aviso={aviso} /></span></div>
               <ul className="mt-2 text-[14px]">
                 {acuerdos.filter((x) => x.colaborador_id === c.id).map((x) => (
                   <li key={x.id} className="flex items-center gap-2 border-t border-[#eee5d6] py-2">{x.dia} {x.hora} · {x.plazas ? `${x.plazas} plazas` : ''} · {x.precio || ''} {x.nota && `· ${x.nota}`}

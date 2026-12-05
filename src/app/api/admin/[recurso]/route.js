@@ -3,9 +3,9 @@ import { admin } from '@/lib/auth';
 
 // Panel /admin: leer y guardar cada tabla. Solo columnas de esta lista.
 const TABLAS = {
-  salidas: { pk: 'id', cols: ['id', 'fecha', 'franja', 'hora', 'plan', 'plazas', 'minimo', 'apuntados_fuera', 'estado', 'socio_id', 'nota'], borrar: true },
+  salidas: { pk: 'id', cols: ['id', 'fecha', 'franja', 'hora', 'plan', 'plazas', 'minimo', 'apuntados_fuera', 'estado', 'socio_id', 'socio_estado', 'nota'], borrar: true },
   reservas: { pk: 'id', cols: ['estado', 'salida_id', 'personas', 'contacto', 'importe', 'senal', 'nota'], borrar: false, soloEditar: true },
-  colaboradores: { pk: 'id', cols: ['id', 'tipo', 'nombre', 'codigo', 'contacto', 'comision', 'activo'], borrar: false },
+  colaboradores: { pk: 'id', cols: ['id', 'tipo', 'nombre', 'codigo', 'contacto', 'comision', 'activo', 'token'], borrar: false },
   acuerdos: { pk: 'id', cols: ['colaborador_id', 'dia', 'hora', 'plazas', 'precio', 'nota'], borrar: true, auto: true },
   solicitudes: { pk: 'id', cols: ['estado'], borrar: false, soloEditar: true },
 };
@@ -50,6 +50,10 @@ export async function POST(request, { params }) {
     if (f.codigo) f.codigo = String(f.codigo).toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4) || null;
     if (!f.id) f.id = String(f.nombre || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40);
   }
+  // Enlace privado del portal: se crea al dar de alta y se cambia con accion 'nuevo_token'.
+  if (recurso === 'colaboradores' && (b.accion === 'nuevo_token' || !(f.id && (await db.prepare('SELECT 1 FROM colaboradores WHERE id = ?').bind(f.id).first())))) {
+    f.token = [...crypto.getRandomValues(new Uint8Array(18))].map((n) => n.toString(16).padStart(2, '0')).join('');
+  } else delete f.token;
   const cols = t.cols.filter((c) => c in f);
   const vals = cols.map((c) => (f[c] === '' ? null : f[c]));
   const pk = f[t.pk];
