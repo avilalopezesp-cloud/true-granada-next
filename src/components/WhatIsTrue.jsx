@@ -5,7 +5,7 @@ import { useLanguage } from '@/i18n/LanguageContext';
 
 const COPY = {
   es: {
-    kicker: 'What is TRUE',
+    kicker: 'Qué es TRUE',
     title: <>No somos una empresa<br />de tours.<br />Somos <em className="font-light italic text-gold2">locales.</em></>,
     quote: 'No vendemos paquetes de actividades.',
     points: [

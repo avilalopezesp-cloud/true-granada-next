@@ -1,7 +1,7 @@
 // Versión en inglés: la misma página con el idioma fijado por la URL.
 import { LanguageProvider } from '@/i18n/LanguageContext';
 import { alt } from '@/i18n/rutas';
-import Page from '@/app/page';
+import Page from '@/app/(es)/page';
 
 export const metadata = {
   alternates: alt('/', 'en'),

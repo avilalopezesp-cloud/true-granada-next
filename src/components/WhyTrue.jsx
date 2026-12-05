@@ -4,27 +4,27 @@ import { useLanguage } from '@/i18n/LanguageContext';
 
 const COPY = {
   es: {
-    kicker: 'Why TRUE',
+    kicker: 'Por qué TRUE',
     title: <>Honestos. Locales.<br />Obsesionados con Granada.</>,
     cards: [
-      { icon: '🏡', title: 'Somos locales de verdad', text: 'No somos una plataforma. Somos gente del Albaicín. Conocemos cada mirador, cada calle, cada historia.' },
-      { icon: '👂', title: 'Primero te escuchamos', text: 'No te vendemos un paquete fijo. Preguntamos qué quieres y diseñamos la experiencia para ti.' },
-      { icon: '👥', title: 'Grupos pequeños', text: 'Máximo 8–10 personas. Sin autobuses. Sin masificación. Atención real en todo momento.' },
-      { icon: '📲', title: 'WhatsApp directo', text: 'Sin formularios, sin esperas. Escribes y en menos de 1 hora está todo organizado.' },
-      { icon: '✅', title: 'Solo recomendamos lo que haríamos', text: 'Si no nos lo pondríamos a nosotros, no te lo recomendamos a ti. Así de simple.' },
-      { icon: '🌱', title: 'Empezando, y orgullosos', text: 'Somos nuevos. Eso significa que cada cliente recibe atención de los fundadores directamente.' },
+      { title: 'Somos locales de verdad', text: 'No somos una plataforma. Somos gente del Albaicín. Conocemos cada mirador, cada calle, cada historia.' },
+      { title: 'Primero te escuchamos', text: 'No te vendemos un paquete fijo. Preguntamos qué quieres y diseñamos la experiencia para ti.' },
+      { title: 'Grupos pequeños', text: 'Pocas personas por salida. Sin autobuses ni masificación.' },
+      { title: 'WhatsApp directo', text: 'Sin formularios. Nos escribes por WhatsApp y lo organizamos contigo.' },
+      { title: 'Solo recomendamos lo que haríamos', text: 'Si no nos lo pondríamos a nosotros, no te lo recomendamos a ti. Así de simple.' },
+      { title: 'Empezando, y orgullosos', text: 'Somos nuevos. Eso significa que cada cliente recibe atención de los fundadores directamente.' },
     ],
   },
   en: {
     kicker: 'Why TRUE',
     title: <>Honest. Local.<br />Obsessed with Granada.</>,
     cards: [
-      { icon: '🏡', title: 'We are true locals', text: "We're not a platform. We're people from the Albaicín. We know every viewpoint, every street, every story." },
-      { icon: '👂', title: 'We listen first', text: "We don't sell you a fixed package. We ask what you want and design the experience around you." },
-      { icon: '👥', title: 'Small groups', text: 'Maximum 8–10 people. No buses. No crowds. Real attention the whole time.' },
-      { icon: '📲', title: 'Straight to WhatsApp', text: 'No forms, no waiting. You message us and everything is organized in under an hour.' },
-      { icon: '✅', title: "We only recommend what we'd do ourselves", text: "If we wouldn't do it, we won't recommend it to you. That simple." },
-      { icon: '🌱', title: 'Just starting, and proud of it', text: "We're new. That means every client gets direct attention from the founders." },
+      { title: 'We are true locals', text: "We're not a platform. We're people from the Albaicín. We know every viewpoint, every street, every story." },
+      { title: 'We listen first', text: "We don't sell you a fixed package. We ask what you want and design the experience around you." },
+      { title: 'Small groups', text: 'Few people per ride. No buses, no crowds.' },
+      { title: 'Straight to WhatsApp', text: 'No forms. Message us on WhatsApp and we sort it out with you.' },
+      { title: "We only recommend what we'd do ourselves", text: "If we wouldn't do it, we won't recommend it to you. That simple." },
+      { title: 'Just starting, and proud of it', text: "We're new. That means every client gets direct attention from the founders." },
     ],
   },
 };
@@ -43,7 +43,6 @@ export default function WhyTrue() {
         <div className="reveal-group grid grid-cols-2 gap-5 max-[600px]:grid-cols-1">
           {c.cards.map((card) => (
             <div key={card.title} className="reveal rounded-[10px] border border-black/10 bg-paper p-7 transition-all hover:border-gold hover:shadow-[0_4px_20px_rgba(30,26,20,.06)]">
-              <div className="mb-3.5 text-[28px]">{card.icon}</div>
               <div className="mb-2 text-[15px] font-semibold">{card.title}</div>
               <div className="text-[14.5px] leading-[1.7] text-ink2">{card.text}</div>
             </div>

@@ -1,7 +1,7 @@
 // Versión en inglés: la misma página con el idioma fijado por la URL.
 import { LanguageProvider } from '@/i18n/LanguageContext';
 import { alt } from '@/i18n/rutas';
-import Page from '@/app/disena/page';
+import Page from '@/app/(es)/disena/page';
 
 export const metadata = {
   alternates: alt('/disena', 'en'),

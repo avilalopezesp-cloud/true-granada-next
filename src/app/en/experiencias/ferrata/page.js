@@ -2,7 +2,7 @@
 import { LanguageProvider } from '@/i18n/LanguageContext';
 import { alt } from '@/i18n/rutas';
 import { getExperiences } from '@/data/experiences';
-import Page from '@/app/experiencias/ferrata/page';
+import Page from '@/app/(es)/experiencias/ferrata/page';
 
 const exp = getExperiences('en').ferrata;
 

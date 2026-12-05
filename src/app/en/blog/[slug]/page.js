@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import { BLOG_LIST, getBlogPost } from '@/data/blog';
-import BlogPostClient from '@/app/blog/[slug]/BlogPostClient';
+import BlogPostClient from '@/app/(es)/blog/[slug]/BlogPostClient';
 import { LanguageProvider } from '@/i18n/LanguageContext';
 import { alt } from '@/i18n/rutas';
 

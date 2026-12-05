@@ -1,4 +1,4 @@
-import "./globals.css";
+import "@/app/globals.css";
 import ScrollRevealInit from "@/components/ScrollRevealInit";
 import { LanguageProvider } from "@/i18n/LanguageContext";
 

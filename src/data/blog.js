@@ -384,11 +384,11 @@ export const BLOG_POSTS = [
         image: '/images/blog/miradores/01-san-nicolas.jpg',
         paragraphs: {
           es: [
-            'No podemos hablar de los miradores de Granada sin empezar por el más famoso del mundo. El Mirador de San Nicolás, en pleno corazón del Albaicín, ofrece una postal perfecta de la Alhambra con los picos de Sierra Nevada al fondo. Bill Clinton dijo que aquí se ve el mejor atardecer del mundo, y no le faltaba razón.',
+            'No podemos hablar de los miradores de Granada sin empezar por el más famoso del mundo. El Mirador de San Nicolás, en pleno corazón del Albaicín, ofrece una postal perfecta de la Alhambra con los picos de Sierra Nevada al fondo.',
             'La realidad TRUE: al ser el punto más famoso, suele estar abarrotado de gente haciendo la misma foto para redes sociales. Si quieres vivirlo de verdad, nuestro consejo es que madrugues. Ver amanecer desde San Nicolás, en silencio absoluto, escuchando solo los primeros pájaros y viendo cómo la luz de la mañana despierta los muros de la Alhambra, es una experiencia que te transforma.',
           ],
           en: [
-            "We can't talk about Granada's viewpoints without starting with the most famous one in the world. The San Nicolás viewpoint, right in the heart of the Albaicín, offers a picture-perfect view of the Alhambra with the Sierra Nevada peaks behind it. Bill Clinton once said this is where you see the best sunset in the world, and he wasn't wrong.",
+            "We can't talk about Granada's viewpoints without starting with the most famous one in the world. The San Nicolás viewpoint, right in the heart of the Albaicín, offers a picture-perfect view of the Alhambra with the Sierra Nevada peaks behind it.",
             "The TRUE reality: being the most famous spot, it's usually packed with people taking the same photo for social media. If you want to really live it, our advice is to get up early. Watching sunrise from San Nicolás, in absolute silence, hearing only the first birds and watching the morning light wake the Alhambra's walls, is a genuinely transforming experience.",
           ],
         },
@@ -472,8 +472,8 @@ export const BLOG_POSTS = [
           icon: '💡',
           label: { es: 'Tip de explorador', en: "Explorer's tip" },
           text: {
-            es: 'La entrada suele ser gratuita los fines de semana. Es el lugar perfecto para combinarlo con una ruta en bici por la dehesa del Generalife.',
-            en: 'Entry is usually free on weekends. It is the perfect spot to combine with a bike ride through the Generalife woodland.',
+            es: 'Es el lugar perfecto para combinarlo con una ruta en bici por la dehesa del Generalife.',
+            en: 'It is the perfect spot to combine with a bike ride through the Generalife woodland.',
           },
         },
       },

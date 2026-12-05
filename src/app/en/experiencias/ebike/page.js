@@ -2,7 +2,7 @@
 import { LanguageProvider } from '@/i18n/LanguageContext';
 import { alt } from '@/i18n/rutas';
 import { getExperiences } from '@/data/experiences';
-import Page from '@/app/experiencias/ebike/page';
+import Page from '@/app/(es)/experiencias/ebike/page';
 
 const exp = getExperiences('en').ebike;
 
