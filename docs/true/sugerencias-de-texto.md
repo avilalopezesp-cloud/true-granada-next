@@ -44,3 +44,10 @@
 
 ## Cuestionario con ilustraciones (2026-12-09)
 - La ilustración «final-tapas» tiene una pizarra con letras inventadas («Capas»). Conviene pedir a Gemini otra versión sin texto.
+
+## Primera pantalla del cuestionario (2026-12-09, pedido de Sebastián)
+Se quita «Granada no se visita. Se vive con gente.» (ya está en la portada), los chips y la lista «Esta semana en TRUE». Se ponen los textos de la pantalla del cuestionario de betrue.es, para revisar:
+- «Cuéntanos cómo eres. / Nosotros hacemos el plan.»
+- «6 preguntas, 30 segundos y te proponemos la experiencia que encaja contigo.» (el recorrido tiene entre 4 y 6 pasos según el caso)
+- Bocadillo de la Cabra: «Prometo no hacer preguntas raras.» (sustituye a «¡Buenas! Soy la Cabra de TRUE…» del plano)
+- «Guías expertos locales · Pasión por Granada», «Grupos pequeños · Experiencias más auténticas», «Cancelación flexible · Reserva con tranquilidad» (cuadra con la señal que se devuelve si cancelas con 24 h)

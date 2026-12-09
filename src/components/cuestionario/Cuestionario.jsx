@@ -216,22 +216,26 @@ export default function Cuestionario() {
 
   // ---------- Pantallas ----------
   const pantallas = {
+    // Primera pantalla al estilo de betrue.es (pedido de Sebastián): sin repetir el titular de la portada.
     inicio: () => (
-      <>
-        <Cabra pose="hola">¡Buenas! Soy la Cabra de TRUE. Granada en e-bike y con gente de todo el mundo. Mira lo que hay esta semana o diseña tu ruta.</Cabra>
-        <h2 className="qz-h qz-movil">Granada no se visita. Se vive con gente.</h2>
-        <div className="qz-chips">{['E-bike y casco incluidos', 'Guía local', 'Sales de Plaza Larga', 'Planes gratis cada semana'].map((c) => <span key={c}>{c}</span>)}</div>
-        <p className="qz-lbl">Esta semana en TRUE</p>
-        <div className="qz-lista">
-          {todas.slice(0, 4).map((p) => (
-            <button key={p.id} type="button" className="qz-plan" onClick={() => ir('agenda', { ficha: p.id, como: S.como || null })}>
-              <img src={imgPlan(p)} alt="" loading="lazy" /><span>{p.dl} · {p.hora}</span><i className="qz-pt"> · </i><b>{p.nombre}</b><i className="qz-pt"> · </i><span>{p.precio_corto}</span>
-            </button>
-          ))}
+      <div className="qz-ini">
+        <h2 className="qz-ini-h">Cuéntanos cómo eres.<em>Nosotros hacemos el plan.</em></h2>
+        <div className="qz-ini-card">
+          <div className="qz-ini-txt">
+            <p className="qz-ini-lead">6 preguntas, 30 segundos y te proponemos la experiencia que encaja contigo.</p>
+            <button type="button" className="qz-btn main" onClick={() => ir('como')}>Empezar</button>
+          </div>
+          <div className="qz-ini-cabra">
+            <p className="qz-ini-bocadillo">Prometo no hacer preguntas raras.</p>
+            <img src={IL('cabra-hola')} alt="" width="300" height="300" />
+          </div>
+          <ul className="qz-ini-fiable">
+            <li><b>Guías expertos locales</b><span>Pasión por Granada</span></li>
+            <li><b>Grupos pequeños</b><span>Experiencias más auténticas</span></li>
+            <li><b>Cancelación flexible</b><span>Reserva con tranquilidad</span></li>
+          </ul>
         </div>
-        <p className="qz-nota">Toca un plan para verlo.</p>
-        <div className="qz-btns"><button type="button" className="qz-btn main" onClick={() => ir('como')}>Empezar</button></div>
-      </>
+      </div>
     ),
 
     como: () => (
@@ -516,7 +520,7 @@ export default function Cuestionario() {
   const k = Math.max(0, PASOS.indexOf(S.sc === 'cuando' ? 'agenda' : S.sc === 'apuntar' ? 'pasaporte' : ['reserva', 'ok'].includes(S.sc) ? 'pasaporte' : S.sc));
 
   return (
-    <div className={`qz${noche && ['revela', 'pasaporte', 'reserva', 'ok'].includes(S.sc) ? ' noche' : ''}`}>
+    <div className={`qz qz-sc-${S.sc}${noche && ['revela', 'pasaporte', 'reserva', 'ok'].includes(S.sc) ? ' noche' : ''}`}>
       <div className="qz-fondo" aria-hidden="true" />
       <h1 className="qz-sr">Granada no se visita. Se vive con gente.</h1>
       <section className="qz-panel" ref={panel}>
