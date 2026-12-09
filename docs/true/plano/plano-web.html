@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plano web TRUE</title>
+<meta name="claude:search" content="Plano en gris (wireframe) de la web nueva de un negocio de rutas en e-bike y planes sociales en Granada. Tiene tres pestañas: la portada sección a sección con su texto, el cuestionario «Diseña tu Granada» pantalla a pantalla y el panel interno donde el equipo ve quién se apunta a cada plan. El tablón, el cuestionario y el panel se pueden recorrer haciendo clic.">
+<style>
+/* VOICE: plano de trabajo, sin diseño, a petición expresa
+   IDEA: un wireframe de cajas grises para aprobar textos y orden
+   PICTURE: el propio tablón y el cuestionario, clicables
+   COLOUR and TYPE: blanco, grises, negro; fuente del sistema
+   LAYOUT: una columna; cuestionario con pantalla + ticket al lado */
+:root{color-scheme:light;--g1:#f2f2f2;--g2:#e2e2e2;--g3:#bdbdbd;--g4:#777;--ink:#111}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--g3);z-index:5;padding:10px max(4vw,14px)}
+header h1{font-size:18px;margin:0 0 8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{border:1px solid var(--g3);background:var(--g1);padding:10px 18px;font:inherit;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+main{max-width:1180px;margin:0 auto;padding:16px max(4vw,14px) 80px}
+.legend{font-size:13px;color:var(--g4);margin:0 0 14px}
+.sec{border:1px solid var(--g3);background:var(--g1);padding:16px;margin:0 0 14px}
+.lbl{font-size:13px;color:var(--g4);margin:0 0 6px;font-weight:600}
+h2{font-size:26px;line-height:1.15;margin:0 0 8px}
+h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 8px}
+.box{border:1px solid var(--g3);background:#fff;padding:12px}
+.img{background:var(--g2);border:1px dashed var(--g3);color:var(--g4);font-size:13px;display:grid;place-items:center;min-height:110px;padding:8px;text-align:center}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{border:1px solid var(--g3);background:#fff;padding:4px 10px;font-size:14px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;padding:10px 16px;font:inherit;cursor:pointer;min-height:44px}
+.btn.alt{background:#fff;color:var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.note{font-size:13px;color:var(--g4);font-style:italic;border-left:3px solid var(--g3);padding-left:8px;margin:8px 0}
+.dato{border:1px dashed #555;padding:0 4px;font-size:.9em;background:#fff;white-space:nowrap}
+.prop{font-size:12px;color:var(--g4);border:1px solid var(--g3);padding:1px 5px;background:#fff;font-style:normal}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{border:1px solid var(--g3);background:#fff;padding:6px;min-height:120px}
+.day b{display:block;font-size:14px;margin-bottom:4px}
+.plan{display:block;width:100%;text-align:left;border:1px solid var(--g3);background:var(--g1);padding:6px;margin:0 0 6px;font:inherit;font-size:13px;cursor:pointer;min-height:44px}
+.plan:hover,.plan:focus-visible{border-color:var(--ink)}
+.plan.on{outline:2px solid var(--ink)}
+.plan.fit{border-width:2px;border-color:#444}
+.empty{font-size:12px;color:var(--g4)}
+.panel{margin-top:12px;border:2px solid var(--ink);background:#fff;padding:14px}
+label.f{display:block;margin:8px 0}
+input[type=text],input[type=email]{font:inherit;font-size:16px;padding:8px;border:1px solid var(--g3);width:100%;max-width:380px;display:block;margin-top:4px}
+.cnt{display:flex;align-items:center;gap:8px;margin:6px 0}
+.cnt button{width:44px;height:44px;font:inherit;border:1px solid var(--g3);background:#fff;cursor:pointer}
+details{border:1px solid var(--g3);background:#fff;padding:8px 12px;margin:0 0 6px}
+summary{cursor:pointer;font-weight:600}
+/* cuestionario */
+.flow{font-size:14px}
+.flow .row{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:4px 0}
+.sc{border:1px solid var(--g3);background:#fff;padding:4px 8px;font:inherit;font-size:13px;cursor:pointer;min-height:36px}
+.sc.on{background:var(--ink);color:#fff}
+.qwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+.screen{border:2px solid var(--ink);background:#fff;padding:14px;min-height:420px}
+.prog{border-top:2px dashed var(--g3);margin:0 0 12px;padding-top:4px;font-size:12px;color:var(--g4);display:flex;justify-content:space-between}
+.cabra{background:var(--g1);border:1px solid var(--g3);padding:8px 10px;margin:0 0 10px;font-size:15px}
+.cabra::before{content:"Cabra: ";font-weight:700}
+.opt{display:block;width:100%;text-align:left;border:1px solid var(--g3);background:var(--g1);padding:10px;margin:0 0 6px;font:inherit;cursor:pointer;min-height:44px}
+.opt.on{border:2px solid var(--ink);background:#fff}
+.opt:disabled{opacity:.5;cursor:not-allowed}
+.opt small{display:block;color:#444}
+.to{display:block;font-size:12px;color:var(--g4);font-style:italic;margin-top:3px}
+.ticket{border:2px dashed var(--g4);background:var(--g1);padding:12px;position:sticky;top:120px}
+.ticket dl{margin:0}
+.ticket dt{font-size:12px;color:var(--g4);font-weight:700;margin-top:8px}
+.ticket dd{margin:0;font-size:15px;min-height:1.4em}
+.metro{border-left:3px solid var(--ink);padding-left:12px;margin:8px 0}
+.metro div{margin:6px 0}
+.x{border:1px solid var(--g3);background:#fff;cursor:pointer;margin-left:6px;width:32px;height:32px}
+.bar{height:14px;background:var(--g3);margin:2px 0 8px}
+.bar i{display:block;height:100%;background:var(--ink)}
+.mitrue{float:right}
+table{border-collapse:collapse;width:100%;font-size:14px;background:#fff}
+td,th{border:1px solid var(--g3);padding:6px;text-align:left;vertical-align:top}
+.pnav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.kpis{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin:0 0 12px}
+.kpi{border:1px solid var(--g3);background:#fff;padding:10px}.kpi b{display:block;font-size:26px;line-height:1.1}
+.tag{display:inline-block;border:1px solid var(--g4);font-size:12px;padding:0 5px;background:#fff;white-space:nowrap}
+.tag.ok{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tag.f1{border-width:2px}
+.tbl{overflow-x:auto}
+.ph{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:baseline}
+select{font:inherit;font-size:16px;padding:8px;border:1px solid var(--g3);display:block;margin-top:4px;max-width:380px;width:100%;background:#fff}
+@media(max-width:860px){.week{grid-template-columns:minmax(0,1fr)}.day{min-height:0}.qwrap{grid-template-columns:minmax(0,1fr)}.ticket{position:static}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Plano de la web TRUE · v2 · 7 dic 2026</h1>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t-pagina" data-a="tab" data-v="pagina" aria-selected="true">Página</button>
+    <button class="tab" role="tab" id="t-cuestionario" data-a="tab" data-v="cuestionario" aria-selected="false">Cuestionario</button>
+    <button class="tab" role="tab" id="t-panel" data-a="tab" data-v="panel" aria-selected="false">Panel TRUE</button>
+  </div>
+</header>
+<main>
+<p class="legend">Cómo leerlo: el texto normal es el texto final. <span class="dato">[DATO]</span> = falta un dato real, no se inventa. <span class="prop">Propuesta</span> = texto que no estaba cerrado en los documentos: revísalo. Las notas en cursiva gris son para el plano y no salen en la web. Cajas punteadas = foto real.</p>
+
+<!-- ================= PÁGINA ================= -->
+<section id="v-pagina">
+
+<div class="sec">
+  <p class="lbl">1 · Hero</p>
+  <div class="img">Foto real grande: grupo en un mirador al atardecer, con la Alhambra detrás (se ve gente, no bicis)</div>
+  <h2 style="margin-top:12px">Granada no se visita. Se vive con gente.</h2>
+  <p id="live" class="box" style="display:inline-block"></p>
+  <p class="note">Línea en directo: sale sola con el próximo plan del tablón. «Van N» solo con reservas reales.</p>
+  <div class="chips"><span class="chip">E-bike y casco incluidos</span><span class="chip">Guía local</span><span class="chip">Sales de Plaza Larga</span><span class="chip">Planes gratis cada semana</span></div>
+  <div class="btns"><button class="btn" data-a="scroll" data-v="tablon">Ver esta semana</button><button class="btn alt" data-a="toQ" data-v="inicio">Diseña tu ruta</button></div>
+</div>
+
+<div class="sec" id="tablon">
+  <p class="lbl">2 · Esta semana en TRUE (el corazón de la web)</p>
+  <h2>Esta semana en TRUE</h2>
+  <p>Toca un plan para ver qué se hace y quién va. Apuntarte son dos toques. <span class="prop">Propuesta</span></p>
+  <p class="note">Días y horas de ejemplo (agenda de TRUE Social) <span class="dato">[DATO]</span>. En el móvil, lista por días; en el ordenador, 7 columnas. Los planes con borde grueso son los que encajan con quien mira, si ya ha dicho cómo viene.</p>
+  <div class="week" id="week"></div>
+  <div id="panel"></div>
+  <div class="box" style="margin-top:12px">
+    <h3>¿Ninguno te cuadra? Diseña el tuyo</h3>
+    <p>Eliges día, paradas y final. Si vas solo o estás en un hostel, tu ruta se publica aquí como salida compartida y otros se pueden unir. Se confirma con 2 personas.</p>
+    <button class="btn alt" data-a="toQ" data-v="como">Diseña el tuyo</button>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="lbl">3 · Cómo es una tarde TRUE</p>
+  <h2>Cómo es una tarde TRUE</h2>
+  <div class="grid">
+    <div class="box"><div class="img">Foto real: presentación en Plaza Larga</div><h3>1. Presentación en Plaza Larga</h3><p>Nombre, país y qué aportas al grupo. Te damos bici y casco y te presentamos al resto. Nadie se queda solo en un rincón.</p></div>
+    <div class="box"><div class="img">Foto real: rincón del Albaicín</div><h3>2. La parada secreta</h3><p>Un sitio que no sale en Google.</p></div>
+    <div class="box"><div class="img">Foto real: foto de grupo con la Alhambra</div><h3>3. El minuto del atardecer</h3><p>Un minuto sin móviles y foto de grupo con la Alhambra.</p></div>
+    <div class="box"><div class="img">Foto real: grupo brindando</div><h3>4. El final juntos</h3><p>Tapas, flamenco, taller o intercambio. Lo vota el grupo. La cerveza, siempre al final y con las bicis ya devueltas.</p></div>
+  </div>
+</div>
+
+<div class="sec">
+  <p class="lbl">4 · TRUE Crew, el hostel sin paredes</p>
+  <h2>TRUE Crew, el hostel sin paredes</h2>
+  <p>Plaza Larga es el salón y el grupo de WhatsApp, el tablón de recepción. Duermas donde duermas, aquí conoces gente. Llegas solo y te vas con amigos de cinco países.</p>
+  <div class="grid">
+    <div class="box"><div class="img">Foto real: mapa de banderas con chinchetas</div><h3>El mapa de banderas</h3><p>Cada persona que viene pone su chincheta en el mapa del mundo. <span class="prop">Propuesta</span></p></div>
+    <div class="box"><h3>La Comunidad de WhatsApp</h3><p>Un tablón de avisos con los planes de cada semana y un grupo por salida, que sigue vivo después: fotos y «¿quién viene mañana?». <span class="prop">Propuesta</span></p><p>Enlace a «TRUE Crew Granada»: <span class="dato">[DATO]</span></p></div>
+    <div class="box"><h3>Los sellos</h3><p>Cada plan, un sello. Con 3 sellos tienes premio: <span class="dato">[DATO] collar de la Cabra u otro premio</span>.</p></div>
+  </div>
+  <div class="btns"><button class="btn">Entrar al TRUE Crew</button></div>
+  <p class="note">Nuestra regla de recepción: nadie se queda solo en un rincón. (Ya está en la web de pruebas; se puede repetir aquí o en el paso 1 de la tarde.)</p>
+</div>
+
+<div class="sec">
+  <p class="lbl">5 · Diseña tu Granada</p>
+  <h2>Diseña tu Granada</h2>
+  <p>¿Venís en pareja, con amigos o en familia? Haced vuestra ruta: eliges día, paradas y final, y te llevas tu pasaporte TRUE. Desde 45 € por persona. <span class="prop">Propuesta</span></p>
+  <button class="btn" data-a="toQ" data-v="inicio">Diseña tu ruta</button>
+  <p class="note">Abre el cuestionario (pestaña «Cuestionario»).</p>
+</div>
+
+<div class="sec">
+  <p class="lbl">6 · Más aventura</p>
+  <h2>Más aventura</h2>
+  <div class="grid">
+    <div class="box"><div class="img">Foto real: e-bike en el Albaicín</div><h3>E-bike por el Albaicín</h3><p>2 a 2,5 h desde Plaza Larga. 55 € por persona hasta 3, 50 € de 4 a 5 y 45 € de 6 en adelante. E-bike y casco incluidos.</p></div>
+    <div class="box"><div class="img">Foto real: barranquismo</div><h3>Barranquismo</h3><p>Río Verde, a unos 45 min en coche. 4–5 h, para principiantes. Desde 55 € <span class="dato">[DATO]</span>.</p></div>
+    <div class="box"><div class="img">Foto real: vía ferrata</div><h3>Vía ferrata</h3><p>Quéntar, a unos 20 min en coche. 3–4 h, sin experiencia previa. Desde 55 € <span class="dato">[DATO]</span>.</p></div>
+    <div class="box"><div class="img">Foto real: Sierra Nevada nevada</div><h3>Winter Escape · del 18 al 24 de enero de 2027</h3><p>Una semana en Granada para parejas y grupos pequeños de 40+, máximo 14 personas: vía ferrata, nieve en Sierra Nevada, e-bike y flamenco. Las plazas son pocas y aún no abrimos reservas. Precio <span class="dato">[DATO]</span>.</p><button class="btn alt">Apuntarme a la lista de espera</button></div>
+  </div>
+  <p class="note">Duraciones de barranquismo y ferrata, y Quéntar, sacados de la web de pruebas: confírmalos.</p>
+</div>
+
+<div class="sec">
+  <p class="lbl">7 · Mapa de Plaza Larga y alrededores</p>
+  <h2>Todo empieza en Plaza Larga.</h2>
+  <p>Nuestra base está en el corazón del Albaicín. De aquí sale la ruta en e-bike; el barranquismo y la vía ferrata están a un rato en coche.</p>
+  <div class="img" style="min-height:180px">Mapa ilustrado (el de la web de pruebas). Etiquetas separadas, cada una en su sitio: Sierra Nevada · Mar Mediterráneo · Granada · Alhambra · Plaza Larga · Albaicín</div>
+  <div class="grid" style="margin-top:10px">
+    <div class="box"><b>1 · Ruta en e-bike</b><br>Albaicín, Alhambra y miradores. Sales desde aquí.</div>
+    <div class="box"><b>2 · Vía ferrata</b><br>Quéntar. 20 min en coche.</div>
+    <div class="box"><b>3 · Barranquismo</b><br>Río Verde. 45 min en coche.</div>
+  </div>
+  <p class="note">Arreglo: hoy el texto del mapa sale pegado («Sierra NevadaMar Mediterráneo…»).</p>
+</div>
+
+<div class="sec">
+  <p class="lbl">8 · Para hostels y para socios</p>
+  <div class="grid">
+    <div class="box"><h3>¿Tienes un hostel?</h3><p>Tus huéspedes salen con gente de otros hostels y vuelven con plan para cenar. Te damos tu QR y tu código, y cobras comisión por cada reserva: <span class="dato">[DATO] 5 € u otra</span>. <span class="prop">Propuesta</span></p><button class="btn alt">Para hostels</button></div>
+    <div class="box"><h3>¿Tienes un bar o un taller?</h3><p>Bares con música, talleres de arte e intercambios de idiomas: te llevamos grupos de 4 a 8 personas al final de la ruta. <span class="prop">Propuesta</span></p><button class="btn alt">Para bares y talleres</button></div>
+  </div>
+  <p class="note">Llevan a sus páginas. La de socios ya está diseñada aparte.</p>
+</div>
+
+<div class="sec">
+  <p class="lbl">9 · Quiénes somos</p>
+  <div class="img">Foto real: Fernando en Plaza Larga</div>
+  <h2 style="margin-top:12px">Venimos de la recepción de un hostel.</h2>
+  <p>Detrás del mostrador aprendimos lo que más pregunta quien llega a Granada: qué hago hoy y con quién. Fernando montó y llevó un hostel durante 7 años. T.R.U.E. es Travel, Ride, Unite, Explore. <span class="prop">Propuesta</span></p>
+  <button class="btn alt">Escríbenos</button>
+</div>
+
+<div class="sec">
+  <p class="lbl">10 · Preguntas frecuentes y pie de página</p>
+  <h2>Preguntas frecuentes</h2>
+  <p class="note">Respuestas sacadas de 02 y 03. Lo que no sabemos va con [DATO]. <span class="prop">Propuesta</span></p>
+  <details><summary>¿Puedo ir solo?</summary><p>Sí. La mayoría de planes son compartidos y te presentamos al resto en Plaza Larga.</p></details>
+  <details><summary>¿Qué incluye la ruta en e-bike?</summary><p>E-bike, casco y guía local. El final (tapas, flamenco, taller…) se paga aparte.</p></details>
+  <details><summary>¿Cuánto cuesta?</summary><p>55 € por persona hasta 3, 50 € de 4 a 5 y 45 € de 6 en adelante. Los planes gratis son gratis; en la Mesa Larga cada uno paga lo suyo.</p></details>
+  <details><summary>¿Cómo reservo y qué pasa si cancelo?</summary><p>Pagas una señal de 5 € por persona. Se devuelve si no se llega al mínimo de 2 personas o si cancelas con 24 h.</p></details>
+  <details><summary>¿Dónde quedamos?</summary><p>En Plaza Larga, en el Albaicín. Las bicis no se llevan a los hostels.</p></details>
+  <details><summary>¿Qué llevo?</summary><p>Calzado cómodo y agua. La e-bike y el casco los ponemos nosotros.</p></details>
+  <details><summary>¿En qué idioma es?</summary><p>En español o en inglés.</p></details>
+  <details><summary>¿Pueden venir niños?</summary><p>Sí, en ruta de familia. Edad mínima <span class="dato">[DATO]</span> y precio de peques <span class="dato">[DATO]</span>.</p></details>
+  <details><summary>¿Y si llueve?</summary><p><span class="dato">[DATO]</span></p></details>
+  <div class="box" style="margin-top:12px">
+    <p><b>Pie de página</b></p>
+    <p>WhatsApp <span class="dato">[DATO] hoy 689 507 099</span> · Email <span class="dato">[DATO] hoy de betrue.es</span> · Plaza Larga, Albaicín, Granada</p>
+    <p>Instagram @betrue.esp · Español / English · Condiciones <span class="dato">[DATO]</span> · Aviso legal y privacidad <span class="dato">[DATO]</span></p>
+    <p>© 2026 TRUE Granada Experiences</p>
+  </div>
+</div>
+</section>
+
+<!-- ================= CUESTIONARIO ================= -->
+<section id="v-cuestionario" hidden>
+  <div class="sec flow">
+    <p class="lbl">Recorridos · toca una pantalla para saltar a ella</p>
+    <div class="row"><b>Común:</b> <span id="f1"></span></div>
+    <div class="row"><b>Plan de pago (ride):</b> <span id="f2"></span></div>
+    <div class="row"><b>Plan gratis:</b> <span id="f3"></span></div>
+    <div class="row"><b>Diseñar la mía:</b> <span id="f4"></span></div>
+    <div class="row"><b>Extras:</b> <span id="f5"></span></div>
+    <p class="note">Pareja y familia se saltan «gente». En un ride, paradas y final se votan con el grupo. Pulsa «Empezar otra vez» en el pasaporte para reiniciar.</p>
+  </div>
+  <div class="qwrap">
+    <div class="screen" id="qs"></div>
+    <aside class="ticket" aria-label="Ticket">
+      <b>Ticket (se va rellenando)</b>
+      <dl id="tk"></dl>
+      <p class="note">Ticket crema con borde dentado en la web real. Aquí se ve lo que se apunta en cada paso.</p>
+    </aside>
+  </div>
+  <div class="sec" style="margin-top:14px">
+    <p class="lbl">Reglas del cuestionario</p>
+    <ul>
+      <li>E-bike por persona según el grupo: 55 € hasta 3, 50 € de 4 a 5, 45 € de 6 en adelante. Mínimo 2 personas.</li>
+      <li>Señal de 5 € por persona; se devuelve si no se llega al mínimo o si se cancela con 24 h.</li>
+      <li>Duración en bici = 30 min + minutos de las paradas (máx. 4). El final suma su tiempo.</li>
+      <li>Esfuerzo = suma de puntos: hasta 3 suave, hasta 7 medio, más alto.</li>
+      <li>Código TRUE-NNNN, o TRUE-ORI-NNNN / TRUE-CEN-NNNN / TRUE-OTR-NNNN si viene de un hostel. Planes gratis: TRUE-CREW-NNN.</li>
+      <li>«Quién va»: solo nombre de pila y bandera, y solo de quien marcó el permiso. «Van N», países y personas salen de reservas reales.</li>
+      <li>Número de WhatsApp: <span class="dato">[DATO]</span>. Minutos, esfuerzo y viabilidad de las paradas: <span class="dato">[DATO]</span> (rutas de Sebastián). Precios de los finales: de ejemplo <span class="dato">[DATO]</span>, ningún socio confirmado.</li>
+    </ul>
+    <p class="lbl">Sin decidir (de TRUE Social), no están en el plano</p>
+    <ol>
+      <li>Separar «con quién vienes» de «dónde duermes»: Hostel (cuál) · Otro alojamiento · Vivo en Granada.</li>
+      <li>Si falta 1 para confirmar: botón «Invita a alguien de tu hostel».</li>
+      <li>En modo hostel: «2 personas de Oripando ya van».</li>
+      <li>Si no reserva: «¿Hoy no? Únete gratis a la Mesa Larga del martes» + «Entrar al TRUE Crew».</li>
+      <li>En el pasaporte: «Eres la persona número X del TRUE Crew» (solo con datos reales).</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ================= PANEL ================= -->
+<section id="v-panel" hidden>
+  <div class="sec">
+    <p class="lbl">Panel TRUE · lo que ve Fernando</p>
+    <p>Para saber quién va a cada plan, confirmar salidas, crear planes nuevos y cobrar a los hostels. Pensado para el móvil, porque se usa en la calle.</p>
+    <p class="note">En el plan (01) el panel va a «Después». En la fase 1 lo mismo se hace con una hoja de cálculo y un aviso por WhatsApp o email por cada reserva. Cada parte lleva su etiqueta: <span class="tag f1">Fase 1</span> = hace falta ya, aunque sea en la hoja · <span class="tag">Después</span> = cuando haya reservas. Nombres y números de ejemplo. Lo que reserves en las pestañas Página y Cuestionario aparece aquí.</p>
+  </div>
+  <div class="pnav" id="pnav"></div>
+  <div class="screen" id="pv" style="min-height:300px"></div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D='<span class="dato">[DATO]</span>';
+const WD=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const today=new Date();today.setHours(0,0,0,0);
+const days=[...Array(7)].map((_,i)=>{const d=new Date(today);d.setDate(d.getDate()+i);return d});
+const dlabel=(d,i)=>i===0?'Hoy':i===1?'Mañana':WD[d.getDay()]+' '+d.getDate();
+const rnd=n=>String(Math.floor(Math.random()*10**n)).padStart(n,'0');
+const tier=n=>n<=3?55:n<=5?50:45;
+
+const PLANS=[
+ {id:'ride',name:'Golden Hour Ride',h:'16:00',wd:[1,3,5,6],kind:'pago',bike:1,price:'55 / 50 / 45 € por persona según el grupo',que:'Salida compartida en e-bike de 2 a 2,5 h desde Plaza Larga. El grupo vota las paradas y el final.',ruta:'San Nicolás → Sacromonte → Llano de la Perdiz',donde:'Plaza Larga',para:'Solos, hostels y amigos',fit:['solo','hostel','amigos']},
+ {id:'mesa',name:'La Mesa Larga',h:'21:00',wd:[2],kind:'gratis',adult:1,price:'Cada uno paga lo suyo',que:'Cena compartida en un bar o carmen socio. Cada uno pide lo suyo o trae algo de su país.',donde:'Bar o carmen socio '+D,para:'Todos (adultos)',fit:['solo','hostel','amigos']},
+ {id:'inter',name:'Intercambio en el mirador',h:'17:30',wd:[4],kind:'gratis',adult:1,price:'Gratis',que:'Intercambio de idiomas al atardecer, con mesas por idioma y algo de beber.',donde:'Mirador o terraza socia '+D,para:'Erasmus, viajeros y gente de aquí',fit:['solo','hostel','amigos']},
+ {id:'lento',name:'Ride lento + desayuno',h:'10:00',wd:[0],kind:'pago',bike:1,price:'55 / 50 / 45 € por persona; desayuno aparte',que:'Ruta fácil y corta en e-bike y desayuno al final (aparte).',ruta:'San Nicolás → Paseo de los Tristes',donde:'Plaza Larga',para:'Parejas y familias',fit:['pareja','familia']},
+ {id:'noche',name:'Noche TRUE',h:'19:30',wd:[6],kind:'gratis',adult:1,nuevo:1,price:'Entrada por definir '+D,que:'Una vez al mes: atardecer en San Miguel Alto y despedida con música.',donde:'San Miguel Alto',para:'Todos (adultos)',fit:['solo','hostel','amigos']}
+];
+const P=id=>PLANS.find(p=>p.id===id);
+const plansOn=d=>PLANS.filter(p=>!p.hide&&(p.wd.includes(d.getDay())||p.once===d.toDateString())).sort((a,b)=>a.h.localeCompare(b.h));
+const free=p=>p.kind==='gratis';
+const priceShort=p=>p.id==='inter'?'Gratis':p.id==='mesa'?'Cada uno lo suyo':p.id==='noche'?'Por definir':'desde 45 €';
+
+/* ---------- Tabs ---------- */
+function tab(v){
+  for(const t of ['pagina','cuestionario','panel']){$('#v-'+t).hidden=t!==v;$('#t-'+t).setAttribute('aria-selected',t===v)}
+  if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
+  if(v==='panel')pRender();
+  window.scrollTo(0,0);
+}
+
+/* ---------- Página: hero en directo ---------- */
+function nextPlan(){
+  const now=new Date();
+  for(let i=0;i<7;i++)for(const p of plansOn(days[i])){
+    const [h,m]=p.h.split(':');const t=new Date(days[i]);t.setHours(+h,+m);
+    if(t>now)return {p,i};
+  }
+}
+{const n=nextPlan();$('#live').textContent=n?`${dlabel(days[n.i],n.i)} ${n.p.h} · ${n.p.name} · van N`:'';}
+
+/* ---------- Página: tablón ---------- */
+const B={};
+function week(){
+  $('#week').innerHTML=days.map((d,i)=>{
+    const ps=plansOn(d);
+    return `<div class="day"><b>${dlabel(d,i)}</b>${ps.length?ps.map(p=>`<button class="plan${B.p===p.id&&B.i===i?' on':''}" data-a="bOpen" data-v="${p.id}|${i}"><b style="display:inline">${p.h}</b> · ${esc(p.name)}${p.nuevo?' · <i>Nuevo</i>':''}<br>Van N · banderas<br>${priceShort(p)}</button>`).join(''):'<span class="empty">Sin plan fijo</span>'}</div>`;
+  }).join('');
+}
+function panel(){
+  const el=$('#panel');if(!B.p){el.innerHTML='';return}
+  const p=P(B.p),d=days[B.i],dl=dlabel(d,B.i);
+  let h=`<div class="panel"><p class="lbl">`;
+  if(B.step==='ficha'){
+    h+=`Paso 1 · Ficha del plan</p><p>${dl} · ${p.h} · ${p.donde}</p><h3>${esc(p.name)}${p.nuevo?' · Nuevo':''}</h3><p>${p.que}</p>`+
+    (p.ruta?`<div class="img" style="min-height:80px">Mini mapa · Ruta propuesta: ${p.ruta}. El grupo puede cambiarla.</div>`:'')+
+    `<p style="margin-top:8px"><b>Precio:</b> ${p.price}<br><b>Para quién:</b> ${p.para}${p.bike?'<br>E-bike y casco incluidos':''}</p>`+
+    `<p><b>Quién va:</b> Van N · nombres de pila y banderas</p><p class="note">Solo de quien dio permiso, y de reservas reales.</p>`+
+    `<div class="btns"><button class="btn" data-a="bStep" data-v="form">Me apunto</button><button class="btn alt" data-a="bClose">Cerrar</button></div>`+
+    (p.bike?`<p class="note">Cambio propuesto en 01-plan-web: aquí el botón es «Me apunto» y votar la ruta va después de apuntarse. Pendiente de que lo apruebes.</p>`:'');
+  }else if(B.step==='form'){
+    if(free(p)){
+      h+=`Paso 2 · Me apunto (plan sin señal)</p><p>¡Genial! ${esc(p.name)}, ${dl.toLowerCase()} a las ${p.h}. Solo necesito esto:</p>`+
+      `<label class="f">Tu nombre<input type="text" data-i="bNombre" value="${esc(B.nombre)}"></label>`+
+      `<label class="f">WhatsApp o email<input type="text" data-i="bWa" value="${esc(B.wa)}"></label>`+
+      `<label class="f"><input type="checkbox" data-i="bPerm" ${B.perm?'checked':''}> Que los demás vean mi nombre y mi bandera en «quién va»</label>`+
+      `<div class="btns"><button class="btn" data-a="bOk" ${B.nombre&&B.wa?'':'disabled'}>Me apunto gratis</button><button class="btn alt" data-a="bStep" data-v="ficha">Volver</button></div>`+
+      (p.id!=='inter'?`<p class="note">${p.id==='mesa'?'Es gratis apuntarse; la cena la paga cada uno.':'La entrada de la Noche TRUE está por definir [DATO]: de momento, apuntarse sin pagar.'}</p>`:'');
+    }else{
+      const n=B.n,s=5*n;
+      h+=`Paso 2 · Me apunto (plan de pago)</p><p>${esc(p.name)} · ${dl} · ${p.h}</p>`+
+      `<div class="cnt">¿Cuántos venís? <button data-a="bN" data-v="-1" aria-label="Menos">−</button><b>${n}</b><button data-a="bN" data-v="1" aria-label="Más">+</button></div>`+
+      `<p class="note">Precio: ${tier(n)} € por persona con ${n} (baja si se une más gente a la salida).</p>`+
+      `<label class="f">Tu nombre<input type="text" data-i="bNombre" value="${esc(B.nombre)}"></label>`+
+      `<label class="f">WhatsApp<input type="text" data-i="bWa" value="${esc(B.wa)}"></label>`+
+      `<label class="f"><input type="checkbox" data-i="bAcepto" ${B.acepto?'checked':''}> Acepto las condiciones: la señal se devuelve si no se llega al mínimo o si cancelo con 24 h.</label>`+
+      `<div class="btns"><button class="btn" data-a="bOk" ${B.nombre&&B.wa&&B.acepto?'':'disabled'}>Pagar señal de 5 € por persona (${s} €)</button><button class="btn alt" data-a="bWhats">Reservar por WhatsApp</button><button class="btn alt" data-a="bStep" data-v="ficha">Volver</button></div>`+
+      (B.whats?`<div class="box" style="margin-top:8px"><b>Mensaje ya escrito:</b><br>Hola TRUE 🐐 Soy ${esc(B.nombre||'[nombre]')}. ${dl} ${p.h} · ${n} ${n>1?'personas':'persona'} · ${esc(p.name)} desde Plaza Larga · compartida · Total aprox. ${tier(n)*n} €<p class="note">Número de WhatsApp: [DATO].</p></div>`:'');
+    }
+  }else{
+    const code=free(p)?'TRUE-CREW-'+B.code.slice(0,3):'TRUE-'+B.code;
+    h+=`Paso 3 · Confirmación</p><h3>¡Hecho, ${esc(B.nombre)}!</h3><p>Tu código: <b>${code}</b></p>`+
+    (p.bike?`<p>${dl} · ${p.h} en Plaza Larga. Trae calzado cómodo y agua; la e-bike y el casco los ponemos nosotros.</p>`:`<p>Te mandamos un recordatorio el mismo día.</p>`)+
+    `<div class="btns"><button class="btn alt">Entra al grupo de esta salida</button>`+(p.bike?`<button class="btn alt" data-a="bVote">¿Quieres votar la ruta?</button>`:'')+`<button class="btn alt" data-a="bClose">Cerrar</button></div>`+
+    `<p class="note">Enlace al grupo de la salida: [DATO]. ${p.bike?'«Votar la ruta» abre la pantalla de paradas del cuestionario en modo voto.':''}</p>`;
+  }
+  el.innerHTML=h+'</div>';
+}
+function bRender(){week();panel()}
+
+/* ---------- Cuestionario: datos ---------- */
+const STOPS=[
+ {id:'sn',n:'Mirador de San Nicolás',m:20,e:1,t:'vistas',f:'La vista clásica: la Alhambra delante y Sierra Nevada detrás.'},
+ {id:'tr',n:'Paseo de los Tristes',m:20,e:1,t:'historia',f:'El nombre viene de los cortejos fúnebres que pasaban por aquí hacia el cementerio.'},
+ {id:'sc',n:'Cuevas del Sacromonte',m:35,e:2,t:'barrio',f:'Barrio de casas cueva y cuna de la zambra gitana.'},
+ {id:'ab',n:'Abadía del Sacromonte',m:25,e:3,t:'historia',f:'Levantada en el siglo XVII tras el hallazgo de los Libros Plúmbeos.'},
+ {id:'ll',n:'Llano de la Perdiz',m:30,e:3,t:'vistas',f:'Explanada en lo alto del cerro del Sol, con la ciudad a tus pies.'},
+ {id:'al',n:'La Alhambra por arriba',m:35,e:3,t:'naturaleza',f:'Pinares de la Dehesa del Generalife, por encima de los palacios.'},
+ {id:'cm',n:'Carmen de los Mártires',m:30,e:2,t:'naturaleza',f:'Jardín romántico del siglo XIX con pavos reales sueltos.'},
+ {id:'re',n:'Grafitis del Realejo',m:30,e:1,t:'arte',f:'Muros firmados por El Niño de las Pinturas, el grafitero de Granada.'}];
+const ST=id=>STOPS.find(s=>s.id===id);
+const LISTAS=[['La clásica',['sn','tr','sc']],['Romántica',['sn','cm']],['La secreta',['ab','ll','al']],['Arte y barrio',['sn','sc','re']]];
+const FINALS=[
+ {id:'tapas',n:'Tapas en el Albaicín',p:12,s:'Dos bares de barrio con el guía · 1 h',m:60},
+ {id:'cueva',n:'Flamenco en una cueva',p:22,s:'Espectáculo en el Sacromonte · 1 h 15',m:75,night:1},
+ {id:'jazz',n:'Flamenco y jazz en directo',p:15,s:'Miércoles · Esa noche en un bar, de 21:00 a 23:00',m:120,wed:1,adult:1,night:1},
+ {id:'taller',n:'Taller de arte',p:18,s:'Cerámica o grafiti · 1 h 30',m:90},
+ {id:'idiomas',n:'Intercambio de idiomas',p:0,s:'Gratis, tu consumición aparte · 1 h',m:60,adult:1},
+ {id:'mirador',n:'Algo en un mirador',p:5,s:'Cerrar mirando la Alhambra · 30 min',m:30},
+ {id:'sin',n:'Sin final',p:0,s:'Solo la ruta',m:0}];
+const FI=id=>FINALS.find(f=>f.id===id);
+const COMO=[['solo','Voy solo/a','Y con ganas de conocer gente','Solo/a'],['pareja','En pareja','Plan cita o plan colegas','En pareja'],['amigos','Con amigos','Decidimos juntos','Con amigos'],['familia','En familia','Con peques o mayores','En familia'],['hostel','Estoy en un hostel','Únete a la gente de otros hostels','Hostel']];
+const HOSTELS=[['Oripando Hostel','ORI'],['Central House','CEN'],['Otro hostel','OTR']];
+const APORTA=['Pongo la conversación','Hago las fotos','Me sé las leyendas','Encuentro el mejor bar','Escucho y disfruto'];
+const NAMES={inicio:'1 inicio',como:'2 como',agenda:'3 agenda',cuando:'4 cuando',paradas:'5 paradas',final:'6 final',gente:'7 gente',revela:'8 revela',pasaporte:'9 pasaporte',reserva:'10 reserva',apuntar:'11 apuntar',ok:'12 ok',votar:'13 votar',mitrue:'14 Mi TRUE'};
+
+let S;
+function reset(){S={sc:'inicio',como:null,pareja:'cita',amigos:2,nombres:[],nuevo:'',ad:2,pq:0,my:0,hostel:'Oripando Hostel',mode:null,plan:null,pday:null,ficha:null,day:null,otra:false,hora:'16:00',paradas:[],final:null,idioma:null,aporta:null,abierto:null,collar:false,nombre:'',wa:'',acepto:false,perm:false,code:rnd(4),email:'',sent:false}}
+reset();
+const N=()=>({solo:1,hostel:1,pareja:2,amigos:S.amigos,familia:S.ad+S.pq+S.my}[S.como]||1);
+const social=()=>S.como==='solo'||S.como==='hostel'||(S.como==='amigos'&&S.abierto===true);
+const mineLabel=()=>S.como==='solo'||S.como==='hostel'?'Diseñar la mía':'Diseñar la nuestra';
+const dayTxt=()=>S.mode==='mia'?(S.otra?'Otra fecha':S.day!=null?dlabel(days[S.day],S.day):''):(S.pday!=null?dlabel(days[S.pday],S.pday):'');
+const horaTxt=()=>S.mode==='mia'?S.hora:(S.plan?P(S.plan).h:'');
+const isWed=()=>S.mode==='mia'?(S.day!=null&&days[S.day].getDay()===3):(S.pday!=null&&days[S.pday].getDay()===3);
+const mins=()=>30+S.paradas.reduce((a,id)=>a+ST(id).m,0);
+const effort=()=>{const e=S.paradas.reduce((a,id)=>a+ST(id).e,0);return e<=3?'Suave':e<=7?'Medio':'Alto'};
+const hm=m=>`${Math.floor(m/60)} h${m%60?' '+(m%60):''}`;
+const code=()=>{if(S.mode==='gratis')return 'TRUE-CREW-'+S.code.slice(0,3);const h=S.como==='hostel'?HOSTELS.find(x=>x[0]===S.hostel)[1]+'-':'';return 'TRUE-'+h+S.code};
+const goatName=()=>{
+  const q={solo:'Cabra',hostel:'Cabra',pareja:'Dos Cabras',amigos:'Rebaño',familia:'Familia Cabra'}[S.como]||'Cabra';
+  const c={};S.paradas.forEach(id=>{const t=ST(id).t;c[t]=(c[t]||0)+1});
+  const top=Object.keys(c).sort((a,b)=>c[b]-c[a])[0];
+  const t={vistas:'Cazamiradores',historia:'Cuentahistorias',barrio:'de Barrio',naturaleza:'de Monte',arte:'del Grafiti'}[top]||'Cazamiradores';
+  return `${q} ${t} ${parseInt(horaTxt())<12?'de la Mañana':'del Atardecer'}`;
+};
+const kindTxt=()=>S.mode==='ride'||social()?'compartida':'privada';
+const total=()=>{const n=N(),f=S.final?FI(S.final).p:0;return tier(n)*n+f*n};
+
+/* ---------- Cuestionario: pantallas ---------- */
+const opt=(a,v,on,title,sub,to,dis)=>`<button class="opt${on?' on':''}" data-a="${a}" data-v="${v}" ${dis?'disabled':''}><b>${title}</b>${sub?`<small>${sub}</small>`:''}${to?`<span class="to">${to}</span>`:''}</button>`;
+const go=(sc,label,dis,alt)=>`<button class="btn${alt?' alt':''}" data-a="go" data-v="${sc}" ${dis?'disabled':''}>${label}</button>`;
+const cnt=(k,label,sub)=>`<div class="cnt">${label}${sub?` <small>(${sub})</small>`:''} <button data-a="cnt" data-v="${k}|-1" aria-label="Menos">−</button><b>${S[k]}</b><button data-a="cnt" data-v="${k}|1" aria-label="Más">+</button></div>`;
+
+function agendaRows(){
+  let h='';
+  days.forEach((d,i)=>{
+    const ps=plansOn(d).filter(p=>!(S.como==='familia'&&p.adult));
+    if(!ps.length)return;
+    h+=`<p class="lbl" style="margin-top:8px">${dlabel(d,i)}</p>`;
+    ps.forEach(p=>{
+      const fit=S.como&&p.fit.includes(S.como);
+      h+=`<button class="plan${fit?' fit':''}${S.ficha===p.id+'|'+i?' on':''}" data-a="ficha" data-v="${p.id}|${i}">${p.h} · <b style="display:inline">${esc(p.name)}</b>${free(p)&&p.id==='inter'?' · Gratis':''}${p.nuevo?' · Nuevo':''} · Van N · ${esc(p.para)} · ${priceShort(p)}${fit?' <i>· te encaja</i>':''}</button>`;
+    });
+  });
+  return h;
+}
+function fichaQ(){
+  if(!S.ficha)return '';
+  const [id,i]=S.ficha.split('|'),p=P(id),dl=dlabel(days[+i],+i);
+  return `<div class="panel"><p class="lbl">Ficha del plan</p><p>${dl} · ${p.h} · ${p.donde}</p><h3>${esc(p.name)}</h3><p>${p.que}</p><p>${p.price}<br>${esc(p.para)}${p.bike?'<br>E-bike y casco incluidos':''}</p>`+
+  (p.ruta?`<div class="img" style="min-height:70px">Mini mapa · ${p.ruta}. El grupo puede cambiarla.</div>`:'')+
+  `<p style="margin-top:6px">Van N · nombres de pila y banderas</p>`+
+  (p.bike?opt('pick',S.ficha,0,'Me apunto y voto la ruta','','→ 5 paradas (modo voto) · Ticket PLAN: '+p.name+' · '+dl):opt('pick',S.ficha,0,'Me apunto gratis','','→ 11 apuntar · Ticket PLAN: '+p.name+' · '+dl))+
+  (p.bike?`<p class="note">Si apruebas el cambio de 01-plan-web, aquí será «Me apunto» y la votación irá después de apuntarse.</p>`:'')+`</div>`;
+}
+
+const SCR={
+inicio:()=>`<div class="cabra">¡Buenas! Soy la Cabra de TRUE. Granada en e-bike y con gente de todo el mundo. Mira lo que hay esta semana o diseña tu ruta.</div>
+ <h2>Granada no se visita. Se vive con gente.</h2>
+ <div class="chips"><span class="chip">E-bike y casco incluidos</span><span class="chip">Guía local</span><span class="chip">Sales de Plaza Larga</span><span class="chip">Planes gratis cada semana</span></div>
+ <p class="lbl">Esta semana en TRUE</p>${(()=>{const l=[];days.forEach((d,i)=>plansOn(d).forEach(p=>l.push([p,i])));return l.slice(0,4).map(([p,i])=>`<button class="plan" data-a="inicioPlan" data-v="${p.id}|${i}">${dlabel(days[i],i)} · ${p.h} · ${esc(p.name)} · ${priceShort(p)}<span class="to">→ 3 agenda con la ficha abierta</span></button>`).join('')})()}
+ <p class="note">Toca un plan para verlo.</p>
+ <div class="btns">${go('como','Empezar')}</div><span class="to">Empezar → 2 como · Ticket DESDE: Plaza Larga</span>`,
+
+como:()=>{
+ let h=`<div class="cabra">Primero: ¿cómo venís?</div>`+COMO.map(([k,t,s,tk])=>opt('como',k,S.como===k,t,s,'Ticket CON: '+tk)).join('');
+ const c=S.como;
+ if(c==='solo')h+=`<div class="box"><h3>Aquí haces amigos.</h3><p>Te enseñamos los planes de esta semana con gente que también viaja sola. Llegas solo y te vas con gente para cenar.</p></div>`;
+ if(c==='pareja')h+=`<div class="box"><h3>¿Qué plan es?</h3><div class="chips"><button class="opt${S.pareja==='cita'?' on':''}" data-a="pareja" data-v="cita"><b>Plan cita</b><small>Ruta solo para vosotros, al atardecer y con un final para brindar.</small></button><button class="opt${S.pareja==='colegas'?' on':''}" data-a="pareja" data-v="colegas"><b>Plan colegas</b><small>Ruta solo para vosotros dos, a vuestro ritmo.</small></button></div></div>`;
+ if(c==='amigos')h+=`<div class="box"><h3>Reservad juntos.</h3>${cnt('amigos','Personas','mín. 2, máx. 12')}<p>¿Cómo se llaman? Así cada uno recibe su pasaporte y paga su parte.</p><input type="text" data-i="nuevo" value="${esc(S.nuevo)}" placeholder="Nombre"><div class="btns"><button class="btn alt" data-a="addName">Añadir</button></div><div class="chips">${S.nombres.map(n=>`<span class="chip">${esc(n)}</span>`).join('')}</div></div>`;
+ if(c==='familia')h+=`<div class="box"><h3>Ruta a medida de la familia.</h3>${cnt('ad','Adultos')}${cnt('pq','Peques','menores de 12 · precio por decidir')}${cnt('my','Mayores','65 o más · e-bike, sin esfuerzo')}<p class="note">Precio de peques: [DATO].</p></div>`;
+ if(c==='hostel')h+=`<div class="box"><h3>Únete a la gente de tu hostel y de otros.</h3>${HOSTELS.map(([n,cd])=>opt('hostel',n,S.hostel===n,n,'','Código TRUE-'+cd+'-NNNN')).join('')}<p>Cada semana hay rides, cenas e intercambios con viajeros de varios hostels de Granada.</p><p class="note">Si llega por el QR de un hostel, viene ya marcado.</p></div>`;
+ return h+`<div class="btns">${go('agenda','Siguiente',!c)}</div><span class="to">→ 3 agenda</span>`;
+},
+
+agenda:()=>`<div class="cabra">${['pareja','familia'].includes(S.como)?'Estos son los planes de la semana. Os marco los que mejor os encajan, o diseñad la vuestra.':'Esto es lo que hay esta semana. Te marco lo que mejor te encaja. Toca uno para ver qué se hace y quién va.'}</div>
+ ${agendaRows()}${fichaQ()}
+ <button class="plan" style="margin-top:8px" data-a="mia"><b style="display:inline">+ ${mineLabel()}</b> · Eliges día, paradas y final${social()||S.como==='amigos'?'':' · privada'} · desde 45 €<span class="to">→ 4 cuando</span></button>
+ <p class="note">Encaje: ride → solo, hostel, amigos; ride lento → pareja, familia; Mesa Larga, intercambio y Noche TRUE → solo, hostel, amigos. En familia se ocultan los planes solo para adultos.</p>`,
+
+cuando:()=>{
+ let h=`<div class="cabra">¿Qué día os viene bien?</div><div class="chips">`+days.map((d,i)=>`<button class="sc${S.day===i&&!S.otra?' on':''}" data-a="day" data-v="${i}">${dlabel(d,i)}${d.getDay()===3?' •':''}</button>`).join('')+`<button class="sc${S.otra?' on':''}" data-a="otra">Otra fecha</button></div>`;
+ if(S.otra)h+=`<div class="img" style="min-height:60px">Calendario</div>`;
+ h+=`<p class="note" style="font-style:normal">Los días con punto hay flamenco y jazz por la noche.</p>`;
+ h+=opt('hora','10:00',S.hora==='10:00','Mañana','Salida a las 10:00')+opt('hora','16:00',S.hora==='16:00','Atardecer','Salida a las 16:00');
+ if(S.day!=null||S.otra){
+  const sel=S.otra?'Otra fecha':dlabel(days[S.day],S.day);
+  if(S.como==='solo'||S.como==='hostel'||S.como==='amigos'){
+   const gh=!S.otra&&S.hora==='16:00'&&P('ride').wd.includes(days[S.day].getDay());
+   h+=gh?`<button class="plan" data-a="ficha2" data-v="ride|${S.day}"><b style="display:inline">Golden Hour Ride de ese día</b> · Van N · toca para verla y unirte<span class="to">→ 3 agenda con su ficha</span></button>`:`<div class="box"><b>Salida compartida · ${sel} ${S.hora}</b><br>Serás el primero: se confirma con 2.</div>`;
+   if(S.como==='amigos')h+=`<p class="note">En amigos, «compartida» solo si luego eligen «Grupo abierto» en la pantalla gente.</p>`;
+  }else h+=`<div class="box"><b>Salida privada · ${sel} ${S.hora}</b><br>Solo vosotros con el guía.</div>`;
+ }
+ return h+`<div class="btns">${go('paradas','Siguiente',S.day==null&&!S.otra)}</div><span class="to">→ 5 paradas · Ticket PLAN: Mi ruta · día</span>`;
+},
+
+paradas:()=>{
+ const vote=S.mode==='ride';
+ let h=`<div class="cabra">${vote?'Esta salida la decide el grupo. Vota tus paradas (hasta 4); el guía lleva las más votadas.':'Arma tu línea. Toca una ruta lista o añade paradas sueltas (hasta 4).'}</div>`;
+ h+=`<p class="lbl">Rutas listas</p><div class="chips">`+LISTAS.map(([n,ids])=>`<button class="sc" data-a="lista" data-v="${n}">${n}<span class="to">${ids.map(i=>ST(i).n).join(', ')}</span></button>`).join('')+`</div>`;
+ h+=`<div class="metro"><div><b>Plaza Larga</b> · Recoges tu e-bike</div>`+S.paradas.map((id,k)=>`<div>${k+1}. ${ST(id).n} · +${ST(id).m} min <button class="x" data-a="quita" data-v="${id}" aria-label="Quitar">×</button><br><small class="to" style="font-style:normal">Cabra: «${ST(id).f}»</small></div>`).join('')+
+  (S.paradas.length<4?`<div class="to">Añade otra parada</div>`:`<div><b>Ruta completa</b></div>`)+`</div>`;
+ if(S.paradas.length)h+=`<div class="box">${hm(mins())} en bici · ${tier(N())} € por persona · esfuerzo ${effort().toLowerCase()}</div>`;
+ h+=`<p class="lbl" style="margin-top:10px">Paradas (foto pequeña, nombre, minutos, esfuerzo)</p>`+STOPS.map(s=>{const on=S.paradas.includes(s.id);return opt('para',s.id,on,s.n,`${s.m} min · esfuerzo ${'●'.repeat(s.e)}${'○'.repeat(3-s.e)} · ${s.t}`,on?'Añadida (toca para quitar)':'',!on&&S.paradas.length>=4)}).join('');
+ h+=`<p class="note">Minutos, esfuerzo y viabilidad reales: [DATO], pendientes de las rutas de Sebastián.</p>`;
+ return h+`<div class="btns">${go('final','Siguiente',!S.paradas.length)}</div><span class="to">→ 6 final · Ticket RUTA: N paradas</span>`;
+},
+
+final:()=>{
+ const vote=S.mode==='ride',fam=S.como==='familia',wed=isWed();
+ let h=`<div class="cabra">${vote?'¿Dónde queréis terminar? Gana lo más votado.':'¿Y cómo acabamos la tarde? Esto es lo que la gente recuerda.'}</div>`;
+ h+=FINALS.filter(f=>!(fam&&f.adult)).map(f=>opt('final',f.id,S.final===f.id,f.n+(f.p?` · +${f.p} €`:''),f.s,f.wed&&!wed?'Solo los miércoles':'Ticket TARDE: '+f.n,f.wed&&!wed)).join('');
+ h+=`<p class="note">Precios de ejemplo [DATO]; ningún socio confirmado. En familia se ocultan los de adultos.</p>`;
+ const skip=['pareja','familia'].includes(S.como);
+ return h+`<div class="btns">${go(skip?'revela':'gente',skip?'Sellar mi pasaporte':'Siguiente',!S.final)}</div><span class="to">→ ${skip?'8 revela (pareja y familia se saltan gente)':'7 gente'}</span>`;
+},
+
+gente:()=>{
+ if(S.como==='amigos'&&S.mode==='mia')return `<div class="cabra">Sois ${S.amigos}. ¿Abrimos el grupo a otros viajeros? Cuantos más, menos paga cada uno.</div>`+
+  opt('abierto','0',S.abierto===false,'Solo nosotros','Privada · 55 € por persona','Ticket: privada')+opt('abierto','1',S.abierto===true,'Grupo abierto','Compartida · desde 50 € por persona','Ticket: compartida · se publica en el tablón')+
+  `<p class="note" style="font-style:normal">Precio por persona: 55 € hasta 3, 50 € de 4 a 5, 45 € de 6 en adelante.</p><div class="btns">${go('revela','Sellar mi pasaporte',S.abierto==null)}</div><span class="to">→ 8 revela</span>`;
+ return `<div class="cabra">Para juntarte con gente afín: dos cosas rápidas.</div><p class="lbl">¿En qué idioma quieres la ruta?</p>`+
+  `<div class="chips">${['Español','English'].map(x=>`<button class="sc${S.idioma===x?' on':''}" data-a="idioma" data-v="${x}">${x}</button>`).join('')}</div>`+
+  `<p class="lbl">¿Qué aportas al grupo?</p>`+APORTA.map(a=>opt('aporta',a,S.aporta===a,a)).join('')+
+  `<p class="note" style="font-style:normal">El guía lo usa en Plaza Larga para presentaros.</p><div class="btns">${go('revela','Sellar mi pasaporte',!S.idioma||!S.aporta)}</div><span class="to">→ 8 revela · se apunta para el guía, no sale en el ticket</span>`;
+},
+
+revela:()=>{
+ const night=S.final&&FI(S.final).night||S.plan==='noche';
+ return `<div class="img" style="min-height:260px">La Cabra estampando el sello (unos 3 s)${night?'<br><b>Tema noche</b> (final de noche)':''}<br><br>«Un momento…» → «Juntando tus ${S.paradas.length} paradas» → «Buscando tu nombre de cabra» → «Dibujando el mapa»</div>
+ <div class="btns">${go('pasaporte','Saltar')}</div><p class="note">Pasa solo al pasaporte. Si el móvil pide menos movimiento, se salta casi al momento.</p>`;
+},
+
+pasaporte:()=>{
+ const f=S.final?FI(S.final):null,n=N(),comp=kindTxt()==='compartida';
+ const por=(S.mode==='ride'?esc(P(S.plan).name)+': ':'')+S.paradas.map(id=>ST(id).n.replace('Mirador de ','').replace('Cuevas del ','')).join(', ')+(f&&f.id!=='sin'?`, y para acabar ${f.n.toLowerCase()}`:'')+'.';
+ return `<div class="box" style="text-align:center"><b>Sello: TRUE Granada · ${dayTxt()}</b></div>
+ <p class="lbl" style="margin-top:10px">Pasaporte TRUE · ruta en e-bike</p><h2>${goatName()}</h2><p>${por}</p>
+ <div class="img" style="min-height:140px">Mapa ilustrado: la ruta se dibuja desde Plaza Larga (el único mapa del cuestionario)</div>
+ <table style="margin:10px 0"><tr><th>Duración</th><th>Esfuerzo</th><th>Total para ${n}</th></tr><tr><td>${hm(mins()+(f?f.m:0))}</td><td>${effort()}</td><td>${total()} €</td></tr></table>
+ ${S.paradas.map(id=>`<p><b>${ST(id).n}</b> · ${ST(id).f}</p>`).join('')}${f?`<p><b>Final:</b> ${f.n}</p>`:''}
+ <p><b>Tus sellos</b> ● ○ ○ · Con 3 sellos te damos el collar de la Cabra (premio de ejemplo). <span class="dato">[DATO]</span></p>
+ <p>${dayTxt()} · ${horaTxt()} · ${kindTxt()} · <b>${code()}</b></p>
+ ${comp?'<p><b>Quién va contigo</b> · nombres de pila y banderas (reservas reales)</p>':''}
+ <div class="btns">${go('reserva','Reservar aquí · señal de '+5*n+' €')}<button class="btn alt" data-a="whatsQ">Por WhatsApp</button>${S.como==='amigos'?go('votar','Que vote el grupo',0,1):''}<button class="btn alt" data-a="ig">Historia de Instagram</button><button class="btn alt" data-a="restart">Empezar otra vez</button></div>
+ <span class="to">Reservar → 10 reserva · WhatsApp → mensaje ya escrito · Que vote el grupo → 13 votar · Empezar otra vez → 1 inicio</span>
+ ${S.whats?`<div class="box" style="margin-top:8px">Hola TRUE 🐐 Soy «${goatName()}». Código ${code()}. ${dayTxt()} ${horaTxt()} · ${n} ${n>1?'personas':'persona'} · Ruta en e-bike: Plaza Larga → ${S.paradas.map(id=>ST(id).n).join(' → ')}${f?' → '+f.n:''} · ${kindTxt()} · Total aprox. ${total()} €<p class="note">Número de WhatsApp: [DATO].</p></div>`:''}
+ ${S.igOn?'<p class="note">Genera una imagen del pasaporte para la historia de Instagram.</p>':''}`;
+},
+
+reserva:()=>{
+ const n=N(),f=S.final?FI(S.final):null;
+ return `<div class="cabra">Último paso. Con la señal te guardo la plaza.</div>
+ <div class="box"><p>${dayTxt()} · ${horaTxt()} · ${kindTxt()} · ${code()}</p><p>Ruta en e-bike · ${tier(n)} € × ${n}</p>${f&&f.p?`<p>${f.n} · ${f.p} € × ${n}</p>`:''}<p><b>Total: ${total()+(S.collar?8:0)} €</b></p><p>Hoy pagas la señal: <b>${5*n} €</b></p></div>
+ <label class="f"><input type="checkbox" data-i="collar" ${S.collar?'checked':''}> Añadir el collar de la Cabra · 8 € (precio de ejemplo). Te lo damos al final de la ruta. <span class="dato">[DATO]</span></label>
+ <label class="f">Tu nombre<input type="text" data-i="nombre" value="${esc(S.nombre)}"></label>
+ <label class="f">WhatsApp o email<input type="text" data-i="wa" value="${esc(S.wa)}"></label>
+ <label class="f"><input type="checkbox" data-i="acepto" ${S.acepto?'checked':''}> Acepto las condiciones: la señal se devuelve si no se llega al mínimo o si cancelo con 24 h.</label>
+ <p class="note" style="font-style:normal">Con tu email o WhatsApp se crea tu Mi TRUE.</p>
+ <div class="btns">${go('pasaporte','Volver',0,1)}${go('ok','Pagar '+5*n+' € de señal',!(S.nombre&&S.wa&&S.acepto))}</div><span class="to">→ 12 ok · Ticket: código ${code()}</span>`;
+},
+
+apuntar:()=>{
+ const p=P(S.plan);
+ return `<div class="cabra">¡Genial! ${esc(p.name)}, ${dayTxt().toLowerCase()} a las ${p.h}. Solo necesito esto:</div>
+ <label class="f">Tu nombre<input type="text" data-i="nombre" value="${esc(S.nombre)}"></label>
+ <label class="f">WhatsApp o email<input type="text" data-i="wa" value="${esc(S.wa)}"></label>
+ <label class="f"><input type="checkbox" data-i="perm" ${S.perm?'checked':''}> Que los demás vean mi nombre y mi bandera en «quién va»</label>
+ <div class="btns">${go('ok','Me apunto gratis',!(S.nombre&&S.wa))}</div><span class="to">→ 12 ok · código ${code()}</span>`;
+},
+
+ok:()=>`<h2>¡Hecho, ${esc(S.nombre||'[nombre]')}!</h2><p>Código <b>${code()}</b></p>
+ <p>${S.mode==='gratis'?'Te mandamos un recordatorio el mismo día.':`${dayTxt()} · ${horaTxt()} en Plaza Larga. Trae calzado cómodo y agua; la e-bike y el casco los ponemos nosotros.`}</p>
+ <p>Ya tienes tu Mi TRUE: ahí ves este plan, tus sellos y lo que hay cada semana.</p><div class="btns">${go('mitrue','Abrir Mi TRUE')}</div><span class="to">→ 14 Mi TRUE</span>`,
+
+votar:()=>{
+ const v=[...S.paradas.map((id,k)=>[ST(id).n,[3,2,2,1][k]]),[S.final?FI(S.final).n:'Final',3]];
+ return `<div class="cabra">Tu grupo recibe un WhatsApp y vota desde su móvil, sin registrarse.</div>`+
+ v.map(([n,x])=>`<p style="margin:0">${n} · ${x} de ${S.amigos}</p><div class="bar"><i style="width:${Math.min(100,x/S.amigos*100)}%"></i></div>`).join('')+
+ `<p class="note">Votos de ejemplo. «Usar lo votado» deja las paradas que vota al menos la mitad (máx. 4) y el final más votado.</p><div class="btns">${go('pasaporte','Usar lo votado')}</div><span class="to">→ 9 pasaporte</span>`;
+},
+
+mitrue:()=>`<h2>Mi TRUE</h2>${S.sent?'<div class="box">Mira tu correo.</div>':`<label class="f">Tu email<input type="email" data-i="email" value="${esc(S.email)}"></label><div class="btns"><button class="btn" data-a="sendLink" ${S.email?'':'disabled'}>Enviarme el enlace</button></div>`}
+ <p class="note">Sin contraseña.</p>
+ <div class="grid" style="margin-top:10px"><div class="box"><b>Mis planes</b><br>Próximos y hechos</div><div class="box"><b>Esta semana</b><br>El tablón</div><div class="box"><b>Sellos</b><br>N de 3 sellos · Te faltan N para el collar de la Cabra</div><div class="box"><b>Avisos</b><br>Por WhatsApp (Comunidad TRUE Crew) / por email (resumen el lunes)</div></div>
+ <p class="note">Fase 1: basta con la confirmación y el aviso por WhatsApp. Mi TRUE completo va a «Después».</p>`
+};
+
+function ticket(){
+ const f=S.final?FI(S.final):null;
+ const con=S.como?COMO.find(c=>c[0]===S.como)[3]+(S.como==='hostel'?' · '+S.hostel:'')+(S.como==='pareja'?' · plan '+S.pareja:'')+(['amigos','familia'].includes(S.como)?' · '+N()+' personas':''):'';
+ const plan=S.mode==='mia'?(dayTxt()?'Mi ruta · '+dayTxt()+' '+S.hora:'Mi ruta'):S.plan?P(S.plan).name+' · '+dayTxt()+' '+horaTxt():'';
+ const rows=[['DESDE','Plaza Larga'],['CON',con],['PLAN',plan],['RUTA',S.paradas.length?S.paradas.length+' paradas':''],['TARDE',f?f.n:'']];
+ $('#tk').innerHTML=rows.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')+(['reserva','ok','pasaporte','apuntar'].includes(S.sc)?`<dt>CÓDIGO</dt><dd>${code()}</dd>`:'');
+}
+const FLOWS={f1:['inicio','como','agenda'],f2:['paradas','final','gente','revela','pasaporte','reserva','ok'],f3:['apuntar','ok'],f4:['cuando','paradas','final','gente','revela','pasaporte','reserva','ok'],f5:['votar','mitrue']};
+function flows(){for(const k in FLOWS)$('#'+k).innerHTML=FLOWS[k].map((s,i)=>`${i?'→ ':''}<button class="sc${S.sc===s?' on':''}" data-a="jump" data-v="${k}|${s}">${NAMES[s]}</button>`).join(' ')}
+function qRender(){
+ const steps=['inicio','como','agenda','paradas','final','gente','revela','pasaporte'];
+ const k=Math.max(0,steps.indexOf(S.sc));
+ $('#qs').innerHTML=`<div class="prog"><span>Pantalla ${NAMES[S.sc]}</span><button class="btn alt mitrue" style="min-height:32px;padding:2px 10px" data-a="go" data-v="mitrue">Mi TRUE</button></div><div class="prog" style="border:0"><span>Cabra ${'─'.repeat(k)}●${'─'.repeat(steps.length-1-k)} PASAPORTE</span></div>`+SCR[S.sc]();
+ ticket();flows();
+}
+/* Rellena lo mínimo para poder saltar a cualquier pantalla */
+function ensure(flow,sc){
+ if(!S.como)S.como='solo';
+ if(flow==='f2'){S.mode='ride';S.plan='ride';if(S.pday==null)S.pday=days.findIndex(d=>P('ride').wd.includes(d.getDay()))}
+ if(flow==='f3'){S.mode='gratis';S.plan='inter';S.pday=days.findIndex(d=>d.getDay()===4)}
+ if(flow==='f4'||(!S.mode&&!['inicio','como','agenda'].includes(sc))){S.mode='mia';if(S.day==null)S.day=0}
+ const after=['final','gente','revela','pasaporte','reserva','ok','votar'];
+ if(after.includes(sc)&&!S.paradas.length&&S.mode!=='gratis')S.paradas=['sn','sc','ll'];
+ if(['gente','revela','pasaporte','reserva','ok','votar'].includes(sc)&&!S.final&&S.mode!=='gratis')S.final='cueva';
+ if(sc==='votar'){S.como='amigos';if(S.amigos<2)S.amigos=4}
+}
+let timer;
+function goQ(sc){clearTimeout(timer);S.sc=sc;if(sc==='ok')saveQ();if(sc!=='pasaporte'){S.whats=false;S.igOn=false}qRender();if(sc==='revela')timer=setTimeout(()=>{if(S.sc==='revela'){S.sc='pasaporte';qRender()}},3000);$('#qs').scrollIntoView({block:'nearest'})}
+
+/* ---------- Acciones ---------- */
+const A={
+ tab,
+ scroll:v=>document.getElementById(v).scrollIntoView({behavior:'smooth'}),
+ toQ:v=>{reset();if(v==='como')S.sc='como';tab('cuestionario');goQ(S.sc)},
+ bOpen:v=>{const [p,i]=v.split('|');Object.assign(B,{p,i:+i,step:'ficha',n:1,whats:false,acepto:false,perm:false,code:rnd(4)});bRender();$('#panel').scrollIntoView({behavior:'smooth',block:'nearest'})},
+ bStep:v=>{B.step=v;panel()},
+ bClose:()=>{B.p=null;bRender()},
+ bN:v=>{B.n=Math.min(12,Math.max(1,B.n+ +v));panel()},
+ bWhats:()=>{B.whats=true;panel()},
+ bOk:()=>{B.step='ok';const p=P(B.p);RES.push({inst:B.p+'|'+B.i,nombre:B.nombre,pais:'—',personas:free(p)?1:B.n,contacto:B.wa,code:free(p)?'TRUE-CREW-'+B.code.slice(0,3):'TRUE-'+B.code,origen:'Web',senal:free(p)?0:5*B.n,perm:!!B.perm,nuevo:1});panel()},
+ bVote:()=>{reset();S.como='solo';S.mode='ride';S.plan=B.p;S.pday=B.i;S.nombre=B.nombre;tab('cuestionario');goQ('paradas')},
+ go:v=>goQ(v),
+ jump:v=>{const [f,s]=v.split('|');ensure(f,s);goQ(s)},
+ como:v=>{S.como=v;qRender()},
+ pareja:v=>{S.pareja=v;qRender()},
+ hostel:v=>{S.hostel=v;qRender()},
+ cnt:v=>{const [k,d]=v.split('|');const lim={amigos:[2,12],ad:[1,12],pq:[0,12],my:[0,12]}[k];S[k]=Math.min(lim[1],Math.max(lim[0],S[k]+ +d));qRender()},
+ addName:()=>{if(S.nuevo.trim()){S.nombres.push(S.nuevo.trim());S.nuevo='';qRender()}},
+ inicioPlan:v=>{S.ficha=v;goQ('agenda')},
+ ficha:v=>{S.ficha=S.ficha===v?null:v;qRender()},
+ ficha2:v=>{S.ficha=v;S.mode=null;goQ('agenda')},
+ pick:v=>{const [id,i]=v.split('|');S.plan=id;S.pday=+i;S.mode=P(id).bike?'ride':'gratis';goQ(P(id).bike?'paradas':'apuntar')},
+ mia:()=>{S.mode='mia';S.plan=null;S.ficha=null;goQ('cuando')},
+ day:v=>{S.day=+v;S.otra=false;qRender()},
+ otra:()=>{S.otra=true;S.day=null;qRender()},
+ hora:v=>{S.hora=v;qRender()},
+ lista:v=>{S.paradas=[...LISTAS.find(l=>l[0]===v)[1]];qRender()},
+ para:v=>{S.paradas=S.paradas.includes(v)?S.paradas.filter(x=>x!==v):S.paradas.length<4?[...S.paradas,v]:S.paradas;qRender()},
+ quita:v=>{S.paradas=S.paradas.filter(x=>x!==v);qRender()},
+ final:v=>{S.final=v;qRender()},
+ abierto:v=>{S.abierto=v==='1';qRender()},
+ idioma:v=>{S.idioma=v;qRender()},
+ aporta:v=>{S.aporta=v;qRender()},
+ whatsQ:()=>{S.whats=true;qRender()},
+ ig:()=>{S.igOn=true;qRender()},
+ restart:()=>{reset();goQ('inicio')},
+ sendLink:()=>{S.sent=true;qRender()}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;A[t.dataset.a]&&A[t.dataset.a](t.dataset.v,t)});
+/* Inputs: guardan el valor y solo repintan botones dependientes */
+const IN={pNombre:['P','nombre'],pPais:['P','pais'],bNombre:['B','nombre'],bWa:['B','wa'],bPerm:['B','perm'],bAcepto:['B','acepto'],nuevo:['S','nuevo'],nombre:['S','nombre'],wa:['S','wa'],perm:['S','perm'],acepto:['S','acepto'],collar:['S','collar'],email:['S','email']};
+function onIn(e){
+ const k=e.target.dataset.i;if(!k||!IN[k])return;const [o,f]=IN[k];const obj=o==='B'?B:o==='P'?PV:S;
+ obj[f]=e.target.type==='checkbox'?e.target.checked:e.target.value;
+ if(e.type==='change'||e.target.type==='checkbox'){const id=e.target.dataset.i;o==='B'?panel():qRender();const el=document.querySelector(`[data-i="${id}"]`);if(el&&el.type!=='checkbox'){el.focus();el.setSelectionRange(el.value.length,el.value.length)}}
+}
+document.addEventListener('input',e=>{onIn(e);const k=e.target.dataset.i;if(k&&e.target.type!=='checkbox'){
+  /* actualizar disabled sin perder el foco */
+  if(k.startsWith('b')){const ok=document.querySelector('#panel [data-a="bOk"]');if(ok)ok.disabled=P(B.p)&&free(P(B.p))?!(B.nombre&&B.wa):!(B.nombre&&B.wa&&B.acepto)}
+  else{document.querySelectorAll('#qs [data-a="go"][data-v="ok"]').forEach(b=>b.disabled=S.sc==='reserva'?!(S.nombre&&S.wa&&S.acepto):!(S.nombre&&S.wa));const sl=document.querySelector('#qs [data-a="sendLink"]');if(sl)sl.disabled=!S.email}
+}});
+document.addEventListener('change',e=>{if(e.target.type==='checkbox')onIn(e)});
+
+/* ---------- Panel TRUE ---------- */
+const fi=id=>days.findIndex(d=>P(id).wd.includes(d.getDay()));
+const ri=(()=>{const a=[];days.forEach((d,i)=>{if(P('ride').wd.includes(d.getDay()))a.push(i)});return a})();
+const RES=[
+ {inst:'ride|'+ri[0],nombre:'Lena',pais:'Alemania',personas:1,contacto:'WhatsApp',code:'TRUE-ORI-0412',origen:'Oripando Hostel',senal:5,idioma:'English',aporta:'Hago las fotos',perm:1},
+ {inst:'ride|'+ri[0],nombre:'Tom',pais:'Reino Unido',personas:2,contacto:'Email',code:'TRUE-0417',origen:'Web',senal:10,idioma:'English',aporta:'Encuentro el mejor bar',perm:1},
+ {inst:'ride|'+ri[1],nombre:'Marta',pais:'España',personas:1,contacto:'WhatsApp',code:'TRUE-0420',origen:'Web',senal:5,idioma:'Español',aporta:'Me sé las leyendas',perm:0},
+ {inst:'mesa|'+fi('mesa'),nombre:'Giulia',pais:'Italia',personas:1,contacto:'WhatsApp',code:'TRUE-CREW-031',origen:'Central House',senal:0,perm:1},
+ {inst:'mesa|'+fi('mesa'),nombre:'Hugo',pais:'Francia',personas:1,contacto:'WhatsApp',code:'TRUE-CREW-032',origen:'Web',senal:0,perm:1},
+ {inst:'mesa|'+fi('mesa'),nombre:'Ken',pais:'Japón',personas:1,contacto:'Email',code:'TRUE-CREW-033',origen:'Oripando Hostel',senal:0,perm:0},
+ {inst:'inter|'+fi('inter'),nombre:'Sara',pais:'España',personas:1,contacto:'WhatsApp',code:'TRUE-CREW-034',origen:'Web',senal:0,perm:1},
+ {inst:'inter|'+fi('inter'),nombre:'Jan',pais:'Países Bajos',personas:1,contacto:'WhatsApp',code:'TRUE-CREW-035',origen:'Por WhatsApp',senal:0,perm:1}
+];
+const SOL=[
+ {nombre:'Claire',como:'En pareja',personas:2,dia:dlabel(days[3],3),hora:'16:00',ruta:'San Nicolás, Carmen de los Mártires',final:'Algo en un mirador',tipo:'privada',total:120,code:'TRUE-0421',estado:'nueva'},
+ {nombre:'Familia Ruiz',como:'En familia',personas:4,dia:dlabel(days[6],6),hora:'10:00',ruta:'San Nicolás, Paseo de los Tristes',final:'Sin final',tipo:'privada',total:200,code:'TRUE-0422',estado:'nueva'}
+];
+const IST={};const ist=k=>IST[k]||(IST[k]={});
+const PV={view:'hoy',inst:null,filtro:'todas',nombre:'',pais:'',n:1,msg:false};
+const resOf=k=>RES.filter(r=>r.inst===k&&!r.baja);
+const pers=k=>resOf(k).reduce((a,r)=>a+r.personas,0);
+const insts=()=>{const a=[];days.forEach((d,i)=>plansOn(d).forEach(p=>a.push({k:p.id+'|'+i,p,i})));return a};
+function estado(k){
+ const p=P(k.split('|')[0]),n=pers(k),s=ist(k);
+ if(s.cancel)return ['Cancelada',''];
+ if(free(p))return [n?n+' apuntados':'Sin apuntados',n?'ok':''];
+ if(s.conf)return ['Confirmada','ok'];
+ if(!n)return ['Sin apuntados',''];
+ if(n<2)return ['Falta '+(2-n)+' para el mínimo',''];
+ return ['Se puede confirmar',''];
+}
+const tg=(t,c)=>`<span class="tag ${c||''}">${t}</span>`;
+const F1=tg('Fase 1','f1'),DS=tg('Después');
+const VIEWS=[['hoy','Hoy'],['semana','Semana'],['solicitudes','Solicitudes'],['reservas','Reservas'],['crear','Crear plan'],['hostels','Hostels'],['crew','TRUE Crew']];
+const PVIEW={
+hoy:()=>{
+ const all=insts(),np=all.reduce((a,x)=>a+pers(x.k),0),eur=RES.filter(r=>!r.baja).reduce((a,r)=>a+r.senal,0);
+ const porConf=all.filter(x=>!free(x.p)&&!ist(x.k).conf&&!ist(x.k).cancel&&pers(x.k)>0).length;
+ const nuevas=SOL.filter(s=>s.estado==='nueva').length;
+ let h=`<div class="ph"><h2>Hoy, ${['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][days[0].getDay()]} ${days[0].getDate()}</h2>${F1}</div>
+ <div class="kpis"><div class="kpi"><b>${all.length}</b>planes esta semana</div><div class="kpi"><b>${np}</b>personas apuntadas</div><div class="kpi"><b>${eur} €</b>en señales</div><div class="kpi"><b>${porConf}</b>salidas por confirmar</div><div class="kpi"><b>${nuevas}</b>rutas a medida nuevas</div></div>
+ <p class="lbl">Pendiente de hacer</p>`;
+ const av=[];
+ all.forEach(x=>{if(free(x.p)||ist(x.k).cancel||ist(x.k).conf)return;const n=pers(x.k),dl=dlabel(days[x.i],x.i);
+  if(n===1)av.push(`Falta 1 para confirmar ${x.p.name} · ${dl} ${x.p.h}. <button class="btn alt" data-a="pAviso" data-v="${x.k}">Avisar al TRUE Crew</button>`);
+  if(n>=2)av.push(`${x.p.name} · ${dl} ${x.p.h} ya tiene ${n}. <button class="btn" data-a="pOpen" data-v="${x.k}">Confirmar</button>`)});
+ if(nuevas)av.push(`${nuevas} ruta${nuevas>1?'s':''} a medida por aceptar. <button class="btn alt" data-a="pView" data-v="solicitudes">Ver solicitudes</button>`);
+ h+=av.length?av.map(a=>`<div class="box" style="margin-bottom:6px">${a}</div>`).join(''):'<p class="empty">Nada pendiente.</p>';
+ h+=`<p class="lbl" style="margin-top:12px">Planes de hoy</p>`+(plansOn(days[0]).map(p=>{const k=p.id+'|0',e=estado(k);return `<button class="plan" data-a="pOpen" data-v="${k}">${p.h} · <b style="display:inline">${esc(p.name)}</b> · ${pers(k)} personas · ${tg(e[0],e[1])}</button>`}).join('')||'<p class="empty">Hoy no hay plan fijo.</p>');
+ h+=`<p class="lbl" style="margin-top:12px">Últimas reservas ${F1}</p>`+RES.slice(-5).reverse().map(r=>{const [id,i]=r.inst.split('|');return `<div class="box" style="margin-bottom:6px">${r.nuevo?tg('Nueva','ok')+' ':''}<b>${esc(r.nombre)}</b> · ${r.personas} pers. · ${esc(P(id).name)} ${dlabel(days[+i],+i)} · ${esc(r.origen)} · ${r.senal?r.senal+' € de señal':'gratis'}</div>`}).join('');
+ return h+`<p class="note">Fase 1: cada reserva llega como aviso por WhatsApp o email con estos mismos datos, y se apunta en la hoja.</p>`;
+},
+semana:()=>`<div class="ph"><h2>Semana</h2><button class="btn alt" data-a="pView" data-v="crear">+ Crear plan</button></div>
+ <p class="note">Igual que el tablón de la web, pero con quién va y el estado de cada salida. Toca una para ver la lista.</p>
+ <div class="week">${days.map((d,i)=>`<div class="day"><b>${dlabel(d,i)}</b>${plansOn(d).map(p=>{const k=p.id+'|'+i,e=estado(k);return `<button class="plan" data-a="pOpen" data-v="${k}"><b style="display:inline">${p.h}</b> · ${esc(p.name)}<br>${pers(k)} personas<br>${tg(e[0],e[1])}</button>`}).join('')||'<span class="empty">Libre</span>'}</div>`).join('')}</div>`,
+salida:()=>{
+ const k=PV.inst,[id,i]=k.split('|'),p=P(id),dl=dlabel(days[+i],+i),rs=resOf(k),e=estado(k),s=ist(k),n=pers(k);
+ let h=`<button class="btn alt" data-a="pView" data-v="semana">← Semana</button>
+ <div class="ph" style="margin-top:10px"><h2>${esc(p.name)} · ${dl} · ${p.h}</h2>${tg(e[0],e[1])}</div>
+ <p>${p.donde} · ${p.price}</p>
+ <div class="kpis"><div class="kpi"><b>${n}</b>personas</div><div class="kpi"><b>${free(p)?'—':'2'}</b>mínimo</div><div class="kpi"><b>[DATO]</b>plazas máx. (bicis)</div><div class="kpi"><b>${rs.reduce((a,r)=>a+r.senal,0)} €</b>en señales</div></div>
+ <div class="ph"><p class="lbl">Quién va ${F1}</p></div>
+ <div class="tbl"><table><tr><th>Asistió</th><th>Nombre</th><th>País</th><th>Pers.</th><th>Contacto</th><th>Código</th><th>Viene de</th><th>Señal</th><th>Idioma</th><th>Aporta</th><th>Sale en «quién va»</th><th></th></tr>
+ ${rs.map(r=>{const x=RES.indexOf(r);return `<tr><td><input type="checkbox" data-a="pAsist" data-v="${x}" ${r.asist?'checked':''} aria-label="Asistió"></td><td>${esc(r.nombre)}</td><td>${esc(r.pais)}</td><td>${r.personas}</td><td>${esc(r.contacto)}</td><td>${r.code}</td><td>${esc(r.origen)}</td><td>${r.senal?r.senal+' €':'—'}</td><td>${esc(r.idioma||'—')}</td><td>${esc(r.aporta||'—')}</td><td>${r.perm?'Sí':'No'}</td><td><button class="x" data-a="pBaja" data-v="${x}" aria-label="Dar de baja">×</button></td></tr>`}).join('')||'<tr><td colspan="12" class="empty">Nadie apuntado todavía.</td></tr>'}
+ </table></div>
+ <p class="note">«Asistió» suma un sello a esa persona (pestaña TRUE Crew). La × da de baja y, si pagó, devuelve la señal.</p>
+ <div class="box" style="margin-top:10px"><b>Añadir a mano</b> (reserva que llega por WhatsApp o en persona) ${F1}
+  <label class="f">Nombre<input type="text" data-i="pNombre" value="${esc(PV.nombre)}"></label>
+  <label class="f">País<input type="text" data-i="pPais" value="${esc(PV.pais)}"></label>
+  <div class="cnt">Personas <button data-a="pN" data-v="-1" aria-label="Menos">−</button><b>${PV.n}</b><button data-a="pN" data-v="1" aria-label="Más">+</button></div>
+  <button class="btn alt" data-a="pAdd">Añadir a la lista</button></div>`;
+ if(p.bike)h+=`<p class="lbl" style="margin-top:12px">Votos del grupo ${DS}</p>
+  ${[['Mirador de San Nicolás',3],['Cuevas del Sacromonte',2],['Llano de la Perdiz',2],['Abadía del Sacromonte',1]].map(([a,v])=>`<p style="margin:0">${a} · ${v}</p><div class="bar"><i style="width:${v/3*100}%"></i></div>`).join('')}
+  <p style="margin:0">Final: Tapas en el Albaicín · 2 · Flamenco en una cueva · 1</p><p class="note">El guía lleva las paradas más votadas (máx. 4) y el final que gana.</p>`;
+ h+=`<p class="lbl" style="margin-top:12px">Hoja del guía para Plaza Larga ${DS}</p><div class="box">${rs.length?rs.map(r=>`${esc(r.nombre)} (${esc(r.pais)})${r.aporta?' · '+esc(r.aporta.toLowerCase()):''}${r.idioma?' · '+r.idioma:''}`).join('<br>'):'—'}</div><p class="note">Para la presentación: nombre, país y qué aporta cada uno.</p>`;
+ h+=`<p class="lbl" style="margin-top:12px">Acciones ${F1}</p><div class="btns">
+  ${!free(p)&&!s.conf&&!s.cancel?`<button class="btn" data-a="pConf" ${n<2?'disabled':''}>Confirmar salida y avisar</button>`:''}
+  <button class="btn alt" data-a="pMsg">Mensaje al grupo</button>
+  ${n===1&&!free(p)?`<button class="btn alt" data-a="pAviso" data-v="${k}">Avisar al TRUE Crew: falta 1</button>`:''}
+  ${!s.cancel?`<button class="btn alt" data-a="pCancel">Cancelar y devolver señales</button>`:''}</div>
+  ${PV.msg?`<div class="box" style="margin-top:8px"><b>Mensaje ya escrito para el grupo de la salida:</b><br>¡Hola! ${s.conf?'Salida confirmada':'Os recordamos'}: ${esc(p.name)}, ${dl.toLowerCase()} a las ${p.h} en ${p.donde.replace(D,'')}. ${p.bike?'Traed calzado cómodo y agua; la e-bike y el casco los ponemos nosotros.':''} Nos vemos 🐐</div>`:''}
+  ${s.aviso?`<div class="box" style="margin-top:8px"><b>Aviso para la Comunidad TRUE Crew:</b><br>Falta 1 persona para la ${esc(p.name)} de ${dl.toLowerCase()} a las ${p.h}. ¿Quién se viene? Apúntate en la web.</div>`:''}
+  <p class="note">Cancelar avisa a todos y devuelve la señal (regla: si no se llega al mínimo, se devuelve). Confirmar se puede con 2 o más.</p>`;
+ return h;
+},
+solicitudes:()=>`<div class="ph"><h2>Rutas a medida</h2>${F1}</div><p class="note">Lo que llega del cuestionario cuando alguien diseña su ruta. Las privadas las aceptáis vosotros (hay que tener guía y bicis ese día). Las compartidas, al aceptarlas, salen en el tablón para que se una más gente.</p>`+
+ (SOL.map((s,x)=>`<div class="box" style="margin-bottom:8px"><div class="ph"><b>${esc(s.nombre)} · ${esc(s.como)} · ${s.personas} pers.</b>${tg(s.estado==='nueva'?'Nueva':s.estado,s.estado==='aceptada'?'ok':'')}</div>
+ <p>${s.dia} · ${s.hora} · ${s.tipo}<br>Ruta: ${esc(s.ruta)}<br>Final: ${esc(s.final)}<br>Total aprox. ${s.total} € · señal ${5*s.personas} € · ${s.code}</p>
+ ${s.estado==='nueva'?`<div class="btns"><button class="btn" data-a="pSol" data-v="${x}|aceptada">Aceptar</button><button class="btn alt" data-a="pSol" data-v="${x}|otra hora propuesta">Proponer otra hora</button><button class="btn alt" data-a="pSol" data-v="${x}|rechazada · señal devuelta">Rechazar y devolver señal</button></div>`:''}
+ ${s.estado==='aceptada'&&s.tipo==='compartida'?'<p class="note">Publicada en el tablón como salida compartida.</p>':''}</div>`).join('')||'<p class="empty">No hay solicitudes.</p>'),
+reservas:()=>{
+ const f=PV.filtro,rs=RES.map((r,x)=>({...r,x})).filter(r=>f==='todas'||(f==='senal'&&r.senal)||(f==='gratis'&&!r.senal)||(f==='bajas'&&r.baja)||(f==='hostel'&&/Hostel|House/.test(r.origen)));
+ return `<div class="ph"><h2>Todas las reservas</h2>${F1}</div><div class="chips">${[['todas','Todas'],['senal','Con señal'],['gratis','Gratis'],['hostel','De hostels'],['bajas','Bajas']].map(([k,t])=>`<button class="sc${f===k?' on':''}" data-a="pFiltro" data-v="${k}">${t}</button>`).join('')}</div>
+ <div class="tbl"><table><tr><th>Plan</th><th>Día</th><th>Nombre</th><th>Pers.</th><th>Código</th><th>Viene de</th><th>Señal</th><th>Estado</th></tr>${rs.map(r=>{const [id,i]=r.inst.split('|');return `<tr><td>${esc(P(id).name)}</td><td>${dlabel(days[+i],+i)}</td><td>${esc(r.nombre)}</td><td>${r.personas}</td><td>${r.code}</td><td>${esc(r.origen)}</td><td>${r.senal?r.senal+' €':'—'}</td><td>${r.baja?'Baja · señal devuelta':'Activa'}</td></tr>`}).join('')}</table></div>
+ <p class="note">En la fase 1 esta tabla es la hoja de cálculo. Botón «Copiar a la hoja» cuando haya panel.</p>`;
+},
+crear:()=>`<div class="ph"><h2>Crear plan</h2>${F1}</div><p class="note">Fase 1: se rellena una fila en la hoja y sale en el tablón. Después: este formulario.</p>
+ <label class="f">Tipo<select id="cTipo">${PLANS.filter(p=>!p.once).map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('')}<option value="otro">Otro plan</option></select></label>
+ <label class="f">Nombre que se ve en el tablón<input type="text" id="cNombre" placeholder="Por ejemplo: Golden Hour Ride"></label>
+ <label class="f">Día<select id="cDia">${days.map((d,i)=>`<option value="${i}">${dlabel(d,i)}</option>`).join('')}</select></label>
+ <label class="f">Hora<input type="text" id="cHora" value="16:00"></label>
+ <label class="f">Punto de salida<input type="text" id="cDonde" value="Plaza Larga"></label>
+ <label class="f">Precio<select id="cPrecio"><option>E-bike: 55 / 50 / 45 € por persona según el grupo</option><option>Gratis</option><option>Cada uno paga lo suyo</option><option>Otro (escribir)</option></select></label>
+ <label class="f">Qué se hace<input type="text" id="cQue"></label>
+ <label class="f">Para quién<input type="text" id="cPara" placeholder="Solos, hostels y amigos"></label>
+ <label class="f"><input type="checkbox" id="cNuevo"> Etiqueta «Nuevo»</label>
+ <label class="f"><input type="checkbox" id="cRep"> Repetir cada semana</label>
+ <p class="note">Plazas máximas: [DATO], según las bicis que haya.</p>
+ <div class="btns"><button class="btn" data-a="pCrear">Publicar en el tablón</button></div>`,
+hostels:()=>{
+ const H=[['Oripando Hostel','ORI'],['Central House','CEN'],['Otro hostel','OTR']];
+ return `<div class="ph"><h2>Hostels</h2>${DS}</div><p class="note">Cada hostel tiene su QR y su código. Aquí se ve cuánto ha traído cada uno y cuánto se le debe. Fase 1: se cuentan los códigos en la hoja.</p>
+ <div class="tbl"><table><tr><th>Hostel</th><th>Código</th><th>Reservas</th><th>Personas</th><th>Comisión</th><th>A pagar</th><th></th></tr>${H.map(([n,c])=>{const rs=RES.filter(r=>r.origen===n&&!r.baja);return `<tr><td>${n}</td><td>TRUE-${c}-…</td><td>${rs.length}</td><td>${rs.reduce((a,r)=>a+r.personas,0)}</td><td>[DATO] 5 € estándar</td><td>[DATO]</td><td><button class="btn alt">Ver QR</button></td></tr>`}).join('')}</table></div>
+ <p class="note">Por decidir: si la comisión es por reserva o por persona, y si cuentan los planes gratis.</p>`;
+},
+crew:()=>{
+ const act=RES.filter(r=>!r.baja),gente={};act.forEach(r=>{const g=gente[r.nombre]||(gente[r.nombre]={pais:r.pais,planes:0,sellos:0});g.planes++;if(r.asist)g.sellos++});
+ const paises={};Object.values(gente).forEach(g=>{if(g.pais!=='—')paises[g.pais]=(paises[g.pais]||0)+1});
+ return `<div class="ph"><h2>TRUE Crew</h2>${DS}</div>
+ <div class="kpis"><div class="kpi"><b>${Object.keys(gente).length}</b>personas distintas</div><div class="kpi"><b>${Object.keys(paises).length}</b>países</div><div class="kpi"><b>[DATO]</b>en la Comunidad de WhatsApp</div></div>
+ <p class="lbl">Mapa de banderas</p><div class="img">Mapa del mundo con un punto por país · ${Object.entries(paises).map(([p,n])=>`${esc(p)} ${n}`).join(' · ')}</div>
+ <p class="lbl" style="margin-top:12px">Sellos</p><div class="tbl"><table><tr><th>Nombre</th><th>País</th><th>Planes</th><th>Sellos</th><th>Premio</th></tr>${Object.entries(gente).map(([n,g])=>`<tr><td>${esc(n)}</td><td>${esc(g.pais)}</td><td>${g.planes}</td><td>${'●'.repeat(Math.min(3,g.sellos))}${'○'.repeat(Math.max(0,3-g.sellos))}</td><td>${g.sellos>=3?'Toca premio [DATO]':'—'}</td></tr>`).join('')}</table></div>
+ <p class="note">Un sello por cada plan al que la persona va de verdad (se marca «Asistió» en la salida). Solo datos reales.</p>`;
+}
+};
+function pRender(){
+ $('#pnav').innerHTML=VIEWS.map(([k,t])=>`<button class="tab" aria-selected="${PV.view===k||(PV.view==='salida'&&k==='semana')}" data-a="pView" data-v="${k}">${t}${k==='solicitudes'&&SOL.some(s=>s.estado==='nueva')?' ·'+SOL.filter(s=>s.estado==='nueva').length:''}</button>`).join('');
+ $('#pv').innerHTML=PVIEW[PV.view]();
+}
+function saveQ(){
+ if(S.saved)return;S.saved=true;
+ const org=S.como==='hostel'?S.hostel:'Web';
+ if(S.mode==='mia'){const f=S.final?FI(S.final).n:'Sin final';SOL.push({nombre:S.nombre||'—',como:COMO.find(c=>c[0]===S.como)[3],personas:N(),dia:dayTxt(),hora:S.hora,ruta:S.paradas.map(id=>ST(id).n).join(', '),final:f,tipo:kindTxt(),total:total(),code:code(),estado:'nueva',dayIdx:S.otra?null:S.day,nuevo:1});return}
+ if(S.plan&&S.pday!=null)RES.push({inst:S.plan+'|'+S.pday,nombre:S.nombre||'—',pais:'—',personas:S.mode==='gratis'?1:N(),contacto:S.wa,code:code(),origen:org,senal:S.mode==='gratis'?0:5*N(),idioma:S.idioma,aporta:S.aporta,perm:S.mode==='gratis'?S.perm:1,nuevo:1});
+}
+Object.assign(A,{
+ pView:v=>{PV.view=v;PV.msg=false;pRender();$('#pnav').scrollIntoView({block:'nearest'})},
+ pOpen:v=>{PV.inst=v;PV.view='salida';PV.msg=false;pRender();$('#pnav').scrollIntoView({block:'nearest'})},
+ pAsist:v=>{RES[+v].asist=!RES[+v].asist;pRender()},
+ pBaja:v=>{RES[+v].baja=1;pRender()},
+ pN:v=>{PV.n=Math.min(12,Math.max(1,PV.n+ +v));pRender()},
+ pAdd:()=>{if(!PV.nombre.trim())return;const p=P(PV.inst.split('|')[0]);RES.push({inst:PV.inst,nombre:PV.nombre.trim(),pais:PV.pais.trim()||'—',personas:PV.n,contacto:'WhatsApp',code:free(p)?'TRUE-CREW-'+rnd(3):'TRUE-'+rnd(4),origen:'Por WhatsApp',senal:0,perm:0});PV.nombre='';PV.pais='';PV.n=1;pRender();bRender()},
+ pConf:()=>{ist(PV.inst).conf=1;PV.msg=true;pRender()},
+ pMsg:()=>{PV.msg=!PV.msg;pRender()},
+ pAviso:v=>{ist(v).aviso=1;PV.inst=v;PV.view='salida';pRender()},
+ pCancel:()=>{ist(PV.inst).cancel=1;resOf(PV.inst).forEach(r=>{r.baja=1});pRender()},
+ pFiltro:v=>{PV.filtro=v;pRender()},
+ pSol:v=>{const [x,e]=v.split('|'),s=SOL[+x];s.estado=e;
+  if(e==='aceptada'&&s.tipo==='compartida'&&s.dayIdx!=null){const id='sol'+x;PLANS.push({id,name:'Salida compartida · ruta de '+s.nombre,h:s.hora,wd:[],once:days[s.dayIdx].toDateString(),kind:'pago',bike:1,nuevo:1,price:'55 / 50 / 45 € por persona según el grupo',que:'Ruta diseñada por alguien del TRUE Crew: '+s.ruta+'. Final: '+s.final+'.',ruta:s.ruta,donde:'Plaza Larga',para:'Solos, hostels y amigos',fit:['solo','hostel','amigos']});RES.push({inst:id+'|'+s.dayIdx,nombre:s.nombre,pais:'—',personas:s.personas,contacto:'—',code:s.code,origen:'Web',senal:5*s.personas,perm:1});bRender()}
+  pRender()},
+ pCrear:()=>{
+  const g=id=>document.getElementById(id),tipo=g('cTipo').value,base=tipo==='otro'?{}:P(tipo),i=+g('cDia').value,pr=g('cPrecio').value;
+  const id='new'+rnd(5),name=g('cNombre').value.trim()||base.name||'Plan nuevo',kind=pr.startsWith('E-bike')?'pago':'gratis';
+  PLANS.push({id,name,h:g('cHora').value||'16:00',wd:g('cRep').checked?[days[i].getDay()]:[],once:g('cRep').checked?undefined:days[i].toDateString(),kind,bike:kind==='pago'?1:0,nuevo:g('cNuevo').checked?1:0,price:pr,que:g('cQue').value||base.que||'',ruta:base.ruta,donde:g('cDonde').value||'Plaza Larga',para:g('cPara').value||base.para||'Todos',fit:base.fit||['solo','hostel','amigos'],adult:base.adult});
+  PV.view='semana';pRender();bRender();
+ }
+});
+
+bRender();qRender();
+const start=()=>tab(['cuestionario','panel'].includes(location.hash.slice(1))?location.hash.slice(1):'pagina');
+start();addEventListener('hashchange',start);
+}
+</script>
+</body>
+</html>

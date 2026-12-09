@@ -1,6 +1,7 @@
 import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
-import Portada from '@/components/inicio/Portada';
+import PortadaTRUE from '@/components/tablon/PortadaTRUE';
+import { Figtree } from 'next/font/google';
 import ExperienciasLista from '@/components/inicio/ExperienciasLista';
 import PlazaLargaMap from '@/components/PlazaLargaMap';
 import { AsiEsUnaSalida, EntradaDisena, TrueCrew, PruebaSocial, WinterEscape, QuienesSomos } from '@/components/inicio/Secciones';
@@ -12,6 +13,9 @@ export const metadata = {
   description:
     'Granada en e-bike desde Plaza Larga, con guía local y grupos pequeños. Tú eliges las paradas. Desde 45 € por persona, e-bike y casco incluidos. También barranquismo y vía ferrata.',
 };
+
+// Letra del texto: Figtree (sin licencia web de Avenir Next, [DATO]).
+const figtree = Figtree({ subsets: ['latin'], weight: ['400', '500', '600', '700'], variable: '--f-texto', display: 'swap' });
 
 // Ficha del negocio para Google (solo datos que ya están en la web).
 const NEGOCIO = {
@@ -27,11 +31,11 @@ const NEGOCIO = {
 
 export default function Inicio() {
   return (
-    <div className="pagina-negra">
+    <div className={`pagina-negra ${figtree.variable}`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(NEGOCIO) }} />
       <Nav transparente />
       <main>
-        <Portada />
+        <PortadaTRUE />
         <AsiEsUnaSalida />
         <EntradaDisena />
         <div className="claro claro-papel">

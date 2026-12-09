@@ -1,0 +1,26 @@
+# Sugerencias de texto (parte 1: portada y tablón)
+
+9 de diciembre de 2026. Textos que no están en el plano o que el plano marca como «Propuesta». Todos se pueden cambiar.
+
+## Añadidos que no están en el plano
+
+| Dónde | Texto | Por qué |
+|---|---|---|
+| Tablón, bajo la entradilla | «[DATO] Días y horas de ejemplo» | La agenda del plano es de ejemplo. Desaparece cuando se confirman los horarios en el panel |
+| Formularios de «Me apunto» | «Privacidad: [DATO]» | Se guardan nombre y WhatsApp: hace falta un aviso de privacidad antes de abrirlo de verdad |
+| Confirmación tras «Pagar señal» | «Modo prueba: no se ha cobrado nada.» | No se cobra hasta tener el alta de turismo activo y el seguro |
+| Errores del formulario | «No quedan plazas para tantas personas.» · «Demasiados intentos. Prueba en un minuto.» · «No se ha podido guardar. Prueba otra vez o escríbenos por WhatsApp.» | Mensajes de error que el plano no define |
+| Ficha de un ride | «Ruta propuesta. El grupo puede cambiarla.» (bajo la lista de paradas) | El plano pone «Mini mapa · Ruta propuesta: … El grupo puede cambiarla.». En la ficha va la lista de paradas, sin mapa (04-referencia-visual) |
+| Formulario de un ride | «Precio: 55 € por persona con 2 (baja si se une más gente a la salida).» | En el plano es una nota gris, pero es información útil para quien reserva |
+
+## Del plano que no sale todavía
+
+- «Entra al grupo de esta salida»: falta el enlace del grupo ([DATO]).
+- «¿Quieres votar la ruta?»: llega con el cuestionario (parte 2) y está pendiente de que apruebes votar después de apuntarse.
+- Noche TRUE: no tiene fecha («un sábado al mes»), así que no sale en el tablón hasta que se le ponga una.
+- Las notas de los planes gratis («Es gratis apuntarse; la cena la paga cada uno.») son notas del plano y no salen.
+
+## Textos marcados como «Propuesta» que ya se usan
+
+- «Toca un plan para ver qué se hace y quién va. Apuntarte son dos toques.»
+- Días y horas de la agenda (Golden Hour lun, mié, vie y sáb 16:00; Mesa Larga mar 21:00; Intercambio jue 17:30; Ride lento dom 10:00).

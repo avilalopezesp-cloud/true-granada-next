@@ -40,6 +40,9 @@ const COPY = {
   },
 };
 
+// Inglés escondido hasta que se apruebe el texto en español (M-016, 2026-12-09).
+const INGLES = false;
+
 // `transparente`: la cabecera empieza sin fondo encima de una foto o vídeo
 // y se vuelve negra al bajar. Sin él, es negra desde el principio.
 export default function Nav({ transparente = false }) {
@@ -85,9 +88,9 @@ export default function Nav({ transparente = false }) {
               {l.label}
             </a>
           ))}
-          <button type="button" onClick={cambiarIdioma} lang={lang === 'es' ? 'en' : 'es'} className="underline-offset-[6px] hover:underline">
+          {INGLES && <button type="button" onClick={cambiarIdioma} lang={lang === 'es' ? 'en' : 'es'} className="underline-offset-[6px] hover:underline">
             {c.otroIdioma}
-          </button>
+          </button>}
           <a
             href={whatsappLink()}
             target="_blank"
@@ -138,14 +141,14 @@ export default function Nav({ transparente = false }) {
             {l.label}
           </a>
         ))}
-        <button
+        {INGLES && <button
           type="button"
           onClick={() => { cambiarIdioma(); setAbierto(false); }}
           lang={lang === 'es' ? 'en' : 'es'}
           className="mt-6 font-titulo text-[18px] text-beige underline underline-offset-[6px]"
         >
           {c.otroIdioma}
-        </button>
+        </button>}
       </nav>
     </header>
   );
