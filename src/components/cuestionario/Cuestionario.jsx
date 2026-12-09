@@ -22,13 +22,14 @@ const fmtFecha = (iso) => { const d = new Date(`${iso}T12:00:00Z`); return `${WD
 const dowDe = (iso) => new Date(`${iso}T12:00:00Z`).getUTCDay();
 const rnd = (n) => String(Math.floor(Math.random() * 10 ** n)).padStart(n, '0');
 
-const FOTO = {
-  inicio: '/video/portada-poster.jpg', como: '/images/ebike-cover.jpg', agenda: '/images/ebike-real-2.jpg', cuando: '/images/ebike-real-4.jpg',
-  paradas: '/images/blog/miradores/cover.jpg', final: '/images/cta-final-bg.jpg', gente: '/images/team-1.jpg',
-  pasaporte: '/images/ebike-real-3.jpg', reserva: '/images/ebike-real-3.jpg', apuntar: '/images/team-2.jpg', ok: '/images/ebike-real-1.jpg', revela: '/images/ebike-real-3.jpg',
-};
-// Solo fotos reales de TRUE (las de /images/quiz son ilustraciones: no se usan).
-const FOTO_COMO = { solo: '/images/ebike-real-2.jpg', pareja: '/images/ebike-real-4.jpg', amigos: '/images/team-1.jpg', familia: '/images/ebike-cover.jpg', hostel: '/images/team-2.jpg' };
+// Ilustraciones del mundo de la Cabra (Gemini, decisión de Sebastián del 2026-12-09). Sin fotos de fondo.
+const IL = (n) => `/images/cabra/${n}.webp`;
+const IMG_COMO = { solo: 'como-solo', pareja: 'como-pareja', amigos: 'como-amigos', familia: 'como-familia', hostel: 'como-hostel' };
+const IMG_PLAN = { 'golden-hour': 'plan-golden-hour', 'mesa-larga': 'plan-mesa-larga', intercambio: 'plan-intercambio', 'ride-lento': 'plan-ride-lento', 'noche-true': 'plan-noche-true' };
+const imgPlan = (p) => IL(IMG_PLAN[p.plan] || 'cabra-hola');
+const IMG_STOP = { nicolas: 'parada-san-nicolas', tristes: 'parada-paseo-tristes', sacro: 'parada-sacromonte', abadia: 'parada-abadia', llano: 'parada-llano-perdiz', generalife: 'parada-alhambra-arriba', martires: 'parada-carmen-martires', realejo: 'parada-realejo' };
+const IMG_FIN = { tapas: 'final-tapas', cueva: 'final-flamenco-cueva', jazz: 'final-flamenco-jazz', taller: 'final-taller-arte', idiomas: 'final-idiomas', mirador: 'final-mirador', nada: 'final-nada' };
+const IMG_APORTA = ['aporta-conversacion', 'aporta-fotos', 'aporta-leyendas', 'aporta-bar', 'aporta-escucho'];
 
 const inicial = () => ({
   sc: 'inicio', como: null, pareja: 'cita', amigos: 2, nombres: [], nuevo: '', ad: 2, pq: 0, my: 0, hostel: 'Oripando Hostel', hostelQR: null,
@@ -36,13 +37,14 @@ const inicial = () => ({
   nombre: '', wa: '', acepto: false, perm: false, code: rnd(4), dice: null, codigoFinal: null, prueba: false, error: '', enviando: false, historia: false,
 });
 
-const Opt = ({ on, onClick, b, s, dis, extra }) => (
-  <button type="button" className={`qz-opt${on ? ' on' : ''}`} aria-pressed={!!on} disabled={dis} onClick={onClick}>
-    <b>{b}</b>{s && <small>{s}</small>}{extra}
+const Opt = ({ on, onClick, b, s, dis, extra, img }) => (
+  <button type="button" className={`qz-opt${on ? ' on' : ''}${img ? ' con-img' : ''}`} aria-pressed={!!on} disabled={dis} onClick={onClick}>
+    {img && <img className="qz-opt-img" src={IL(img)} alt="" loading="lazy" />}
+    <span className="qz-opt-txt"><b>{b}</b>{s && <small>{s}</small>}</span>{extra}
   </button>
 );
-const Cabra = ({ children }) => (
-  <div className="qz-cabra"><img src="/images/cabra-sello.webp" alt="" width="52" height="70" /><p>{children}</p></div>
+const Cabra = ({ children, pose = 'pensando' }) => (
+  <div className="qz-cabra"><img src={IL(`cabra-${pose}`)} alt="" width="120" height="120" /><p>{children}</p></div>
 );
 function Contador({ label, sub, valor, min, max = 12, cambia }) {
   return (
@@ -107,6 +109,7 @@ export default function Cuestionario() {
     const tecla = (e) => {
       if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
       const ops = [...document.querySelectorAll('.qz-pantalla .qz-opt:not(:disabled)')];
+      if (e.key === 'Escape') { setS((s) => ({ ...s, ficha: null })); return; }
       if (/^[1-9]$/.test(e.key) && ops[+e.key - 1]) { ops[+e.key - 1].click(); ops[+e.key - 1].focus(); }
       else if (e.key === 'Enter' && e.target === document.body) document.querySelector('.qz-pantalla .qz-btn.main:not(:disabled)')?.click();
     };
@@ -215,14 +218,14 @@ export default function Cuestionario() {
   const pantallas = {
     inicio: () => (
       <>
-        <Cabra>¡Buenas! Soy la Cabra de TRUE. Granada en e-bike y con gente de todo el mundo. Mira lo que hay esta semana o diseña tu ruta.</Cabra>
+        <Cabra pose="hola">¡Buenas! Soy la Cabra de TRUE. Granada en e-bike y con gente de todo el mundo. Mira lo que hay esta semana o diseña tu ruta.</Cabra>
         <h2 className="qz-h qz-movil">Granada no se visita. Se vive con gente.</h2>
         <div className="qz-chips">{['E-bike y casco incluidos', 'Guía local', 'Sales de Plaza Larga', 'Planes gratis cada semana'].map((c) => <span key={c}>{c}</span>)}</div>
         <p className="qz-lbl">Esta semana en TRUE</p>
         <div className="qz-lista">
           {todas.slice(0, 4).map((p) => (
             <button key={p.id} type="button" className="qz-plan" onClick={() => ir('agenda', { ficha: p.id, como: S.como || null })}>
-              <span>{p.dl} · {p.hora}</span><i className="qz-pt"> · </i><b>{p.nombre}</b><i className="qz-pt"> · </i><span>{p.precio_corto}</span>
+              <img src={imgPlan(p)} alt="" loading="lazy" /><span>{p.dl} · {p.hora}</span><i className="qz-pt"> · </i><b>{p.nombre}</b><i className="qz-pt"> · </i><span>{p.precio_corto}</span>
             </button>
           ))}
         </div>
@@ -234,13 +237,13 @@ export default function Cuestionario() {
     como: () => (
       <>
         <Cabra>Primero: ¿cómo venís?</Cabra>
-        <div className="qz-lista">{COMO.map(([k, t, s]) => <Opt key={k} on={S.como === k} b={t} s={s} onClick={() => set({ como: k })} />)}</div>
+        <div className="qz-lista">{COMO.map(([k, t, s]) => <Opt key={k} img={IMG_COMO[k]} on={S.como === k} b={t} s={s} onClick={() => set({ como: k })} />)}</div>
         {S.como === 'solo' && <div className="qz-box"><h3>Aquí haces amigos.</h3><p>Te enseñamos los planes de esta semana con gente que también viaja sola. Llegas solo y te vas con gente para cenar.</p></div>}
         {S.como === 'pareja' && (
           <div className="qz-box"><h3>¿Qué plan es?</h3>
             <div className="qz-lista">
-              <Opt on={S.pareja === 'cita'} b="Plan cita" s="Ruta solo para vosotros, al atardecer y con un final para brindar." onClick={() => set({ pareja: 'cita' })} />
-              <Opt on={S.pareja === 'colegas'} b="Plan colegas" s="Ruta solo para vosotros dos, a vuestro ritmo." onClick={() => set({ pareja: 'colegas' })} />
+              <Opt img="pareja-cita" on={S.pareja === 'cita'} b="Plan cita" s="Ruta solo para vosotros, al atardecer y con un final para brindar." onClick={() => set({ pareja: 'cita' })} />
+              <Opt img="pareja-colegas" on={S.pareja === 'colegas'} b="Plan colegas" s="Ruta solo para vosotros dos, a vuestro ritmo." onClick={() => set({ pareja: 'colegas' })} />
             </div>
           </div>
         )}
@@ -281,7 +284,14 @@ export default function Cuestionario() {
         <>
           <Cabra>{pf ? 'Estos son los planes de la semana. Os marco los que mejor os encajan, o diseñad la vuestra.' : 'Esto es lo que hay esta semana. Te marco lo que mejor te encaja. Toca uno para ver qué se hace y quién va.'}</Cabra>
           {!dias && <p className="qz-nota">…</p>}
-          {fichaSel && <div className="qz-pc qz-ficha-pc"><FichaPlan p={fichaSel} onPick={() => elegir(fichaSel)} /></div>}
+          {fichaSel && (
+            <div className="qz-pc qz-modal" onClick={() => set({ ficha: null })}>
+              <div className="qz-modal-in" role="dialog" aria-modal="true" aria-label={fichaSel.nombre} onClick={(e) => e.stopPropagation()}>
+                <button type="button" className="qz-cerrar" aria-label="Cerrar" onClick={() => set({ ficha: null })}>×</button>
+                <FichaPlan p={fichaSel} onPick={() => elegir(fichaSel)} />
+              </div>
+            </div>
+          )}
           <div className="qz-semana">
           {dias?.map((d, i) => {
             const ps = d.planes.filter((p) => !(S.como === 'familia' && p.adultos));
@@ -295,7 +305,7 @@ export default function Cuestionario() {
                     return (
                       <div key={p.id}>
                         <button type="button" className={`qz-plan${fit ? ' fit' : ''}${on ? ' on' : ''}`} aria-expanded={on} onClick={() => set({ ficha: on ? null : p.id })}>
-                          {p.hora} · <b>{p.nombre}</b>{p.nuevo ? ' · Nuevo' : ''} · Van {p.van} · {p.para} · {p.precio_corto}{fit && <i> · te encaja</i>}
+                          <img src={imgPlan(p)} alt="" loading="lazy" />{p.hora} · <b>{p.nombre}</b>{p.nuevo ? ' · Nuevo' : ''} · Van {p.van} · {p.para} · {p.precio_corto}{fit && <i> · te encaja</i>}
                         </button>
                         {on && <div className="qz-mov"><FichaPlan p={{ ...p, dl: etiquetaDia(d, i) }} onPick={() => elegir(p)} /></div>}
                       </div>
@@ -329,8 +339,8 @@ export default function Cuestionario() {
           {S.otra && <input className="qz-input" type="date" aria-label="Otra fecha" min={dias?.[0].fecha} value={S.otra} onChange={(e) => e.target.value && set({ otra: e.target.value })} />}
           <p className="qz-nota">Los días con punto hay flamenco y jazz por la noche.</p>
           <div className="qz-lista">
-            <Opt on={S.hora === '10:00'} b="Mañana" s="Salida a las 10:00" onClick={() => set({ hora: '10:00' })} />
-            <Opt on={S.hora === '16:00'} b="Atardecer" s="Salida a las 16:00" onClick={() => set({ hora: '16:00' })} />
+            <Opt img="cuando-manana" on={S.hora === '10:00'} b="Mañana" s="Salida a las 10:00" onClick={() => set({ hora: '10:00' })} />
+            <Opt img="cuando-atardecer" on={S.hora === '16:00'} b="Atardecer" s="Salida a las 16:00" onClick={() => set({ hora: '16:00' })} />
           </div>
           {sel && (S.como === 'solo' || S.como === 'hostel' || S.como === 'amigos'
             ? (gh
@@ -359,19 +369,18 @@ export default function Cuestionario() {
           </ol>
           {S.paradas.length > 0 && <div className="qz-box">{hm(minutos(S.paradas))} en bici · {tier(N)} € por persona · esfuerzo {esfuerzo(S.paradas).toLowerCase()}</div>}
           </div>
-          <div className="qz-pc qz-minimapa" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mapaSVG(paradasObj, { tema: 'oscuro' }) }} />
-          </div>
           <div className="qz-stops">
             {STOPS.map((s) => {
               const on = S.paradas.includes(s.id);
               return (
                 <button key={s.id} type="button" className={`qz-stop${on ? ' on' : ''}`} aria-pressed={on} disabled={!on && S.paradas.length >= 4} onClick={() => togglePara(s.id)}>
-                  {s.foto ? <img src={s.foto} alt="" loading="lazy" /> : <span className="hueco">Foto</span>}
+                  <img src={IL(IMG_STOP[s.id])} alt="" loading="lazy" />
                   <b>{s.n}</b>
                   <small>{s.m} min · <span aria-label={`esfuerzo ${s.e} de 3`}>{'●'.repeat(s.e)}{'○'.repeat(3 - s.e)}</span></small>
                 </button>
               );
             })}
+          </div>
           </div>
           <div className="qz-btns"><button type="button" className="qz-btn main" disabled={!S.paradas.length} onClick={() => ir('final')}>Siguiente</button></div>
         </>
@@ -387,7 +396,7 @@ export default function Cuestionario() {
           <div className="qz-lista">
             {FINALS.filter((x) => !(fam && x.adultos)).map((x) => {
               const dis = x.miercoles && !esMiercoles;
-              return <Opt key={x.id} on={S.final === x.id} b={x.n} s={dis ? 'Solo los miércoles' : x.s} dis={dis} onClick={() => set({ final: x.id })} />;
+              return <Opt key={x.id} img={IMG_FIN[x.id]} on={S.final === x.id} b={x.n} s={dis ? 'Solo los miércoles' : x.s} dis={dis} onClick={() => set({ final: x.id })} />;
             })}
           </div>
           <div className="qz-btns"><button type="button" className="qz-btn main" disabled={!S.final} onClick={() => ir(salta ? 'revela' : 'gente')}>{salta ? 'Sellar mi pasaporte' : 'Siguiente'}</button></div>
@@ -411,7 +420,7 @@ export default function Cuestionario() {
         <p className="qz-lbl">¿En qué idioma quieres la ruta?</p>
         <div className="qz-chips sel">{['Español', 'English'].map((x) => <button key={x} type="button" className={S.idioma === x ? 'on' : ''} onClick={() => set({ idioma: x })}>{x}</button>)}</div>
         <p className="qz-lbl">¿Qué aportas al grupo?</p>
-        <div className="qz-lista">{APORTA.map((a) => <Opt key={a} on={S.aporta === a} b={a} onClick={() => set({ aporta: a })} />)}</div>
+        <div className="qz-lista">{APORTA.map((a, i) => <Opt key={a} img={IMG_APORTA[i]} on={S.aporta === a} b={a} onClick={() => set({ aporta: a })} />)}</div>
         <p className="qz-nota">El guía lo usa en Plaza Larga para presentaros.</p>
         <div className="qz-btns"><button type="button" className="qz-btn main" disabled={!S.idioma || !S.aporta} onClick={() => ir('revela')}>Sellar mi pasaporte</button></div>
       </>
@@ -435,7 +444,7 @@ export default function Cuestionario() {
               <div><dt>Esfuerzo</dt><dd>{esfuerzo(S.paradas)}</dd></div>
               <div><dt>Total para {N}</dt><dd>{total} €</dd></div>
             </dl>
-            {paradasObj.map((p) => <p key={p.id} className="qz-par"><b>{p.n}</b> · {p.f}</p>)}
+            {paradasObj.map((p) => <p key={p.id} className="qz-par"><b>{p.n}</b><span className="qz-f-txt"> · {p.f}</span></p>)}
             {f && <p className="qz-par"><b>Final:</b> {f.n}</p>}
             <p className="qz-linea">{dayTxt} · {horaTxt} · {kind} · <b>{code}</b></p>
             <div className="qz-barras" aria-hidden="true" />
@@ -488,6 +497,7 @@ export default function Cuestionario() {
 
     ok: () => (
       <>
+        <img className="qz-ok-img" src={IL('cabra-hecho')} alt="" width="240" height="240" />
         <h2 className="qz-h">¡Hecho, {S.nombre}!</h2>
         <p>Código <b className="qz-code">{code}</b></p>
         {S.prueba && <p className="qz-aviso">Modo prueba: no se ha cobrado nada.</p>}
@@ -504,13 +514,11 @@ export default function Cuestionario() {
   if (['pasaporte', 'reserva', 'ok', 'apuntar'].includes(S.sc)) filas.push(['CÓDIGO', code]);
 
   const k = Math.max(0, PASOS.indexOf(S.sc === 'cuando' ? 'agenda' : S.sc === 'apuntar' ? 'pasaporte' : ['reserva', 'ok'].includes(S.sc) ? 'pasaporte' : S.sc));
-  const foto = S.sc === 'como' && S.como ? FOTO_COMO[S.como] : S.sc === 'paradas' && paradasObj.at(-1)?.foto ? paradasObj.at(-1).foto : FOTO[S.sc];
 
   return (
     <div className={`qz${noche && ['revela', 'pasaporte', 'reserva', 'ok'].includes(S.sc) ? ' noche' : ''}`}>
-      <aside className="qz-foto" style={{ backgroundImage: `url(${foto})` }}>
-        <h1>Granada no se visita. Se vive con gente.</h1>
-      </aside>
+      <div className="qz-fondo" aria-hidden="true" />
+      <h1 className="qz-sr">Granada no se visita. Se vive con gente.</h1>
       <section className="qz-panel" ref={panel}>
         <div className="qz-prog">
           <button type="button" className="qz-atras" aria-label="Atrás" disabled={!pila.current.length} onClick={atras}>←</button>
@@ -533,6 +541,7 @@ function FichaPlan({ p, onPick }) {
   const paradas = p.ruta ? p.ruta.split('→').map((s) => s.trim()) : [];
   return (
     <div className="qz-ficha">
+      <img className="qz-ficha-img" src={imgPlan(p)} alt="" />
       <p className="qz-meta2">{p.dl} · {p.hora} · {p.donde}</p>
       <h3>{p.nombre}</h3>
       <p>{p.que}</p>
@@ -553,7 +562,7 @@ function Revela({ n, onSaltar }) {
   }, [frases.length]);
   return (
     <div className="qz-revela">
-      <div className="qz-estampa"><img src="/images/cabra-sello.webp" alt="" width="140" height="188" /></div>
+      <img className="qz-estampa" src={IL('cabra-sello')} alt="" width="300" height="300" />
       <p aria-live="polite">{frases[i]}</p>
       <button type="button" className="qz-btn ghost" onClick={onSaltar}>Saltar</button>
     </div>
