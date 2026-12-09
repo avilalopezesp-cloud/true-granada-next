@@ -24,3 +24,20 @@
 
 - «Toca un plan para ver qué se hace y quién va. Apuntarte son dos toques.»
 - Días y horas de la agenda (Golden Hour lun, mié, vie y sáb 16:00; Mesa Larga mar 21:00; Intercambio jue 17:30; Ride lento dom 10:00).
+
+## Parte 2 · Cuestionario (2026-12-09)
+
+**Ocultos o cambiados (y por qué):**
+- Precios de los finales: en el plano son de ejemplo y no hay socio confirmado → no se muestran ni se suman al total. [DATO]
+- «Mi TRUE», «Ya tienes tu Mi TRUE…» y «Con tu email o WhatsApp se crea tu Mi TRUE»: ocultos (Mi TRUE es «Después» en el plano; sería falso).
+- Casilla del collar y línea de sellos: ocultas. [DATO]
+- «Que vote el grupo» (pantalla votar): oculto hasta tener votos reales y enlace del grupo. [DATO]
+- Minutos, esfuerzo y viabilidad de cada parada: los del plano, por confirmar. [DATO]
+- Fotos de paradas: solo San Nicolás y Llano de la Perdiz tienen foto real; el resto lleva un hueco «Foto».
+
+**Textos añadidos que no están en el plano:**
+- «Privacidad: [DATO]» en reserva y apuntar.
+- «Modo prueba: no se ha cobrado nada.» en la confirmación.
+- Mensajes de error: «No quedan plazas para tantas personas.», «Demasiados intentos. Prueba en un minuto.», «No se ha podido guardar. Prueba otra vez o escríbenos por WhatsApp.»
+- Confirmación ride: «Trae calzado cómodo y agua; la e-bike y el casco los ponemos nosotros.»
+- Frases de la revelación: «Un momento…», «Juntando tus N paradas», «Buscando tu nombre de cabra», «Dibujando el mapa».

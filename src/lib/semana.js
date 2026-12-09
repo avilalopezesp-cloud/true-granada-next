@@ -51,3 +51,7 @@ export function paisDe(contacto) {
 }
 export const bandera = (pais) =>
   pais && /^[A-Z]{2}$/.test(pais) ? String.fromCodePoint(...[...pais].map((c) => 0x1f1a5 + c.charCodeAt(0))) : '';
+
+// Quién cuenta en «van N»: reservas confirmadas y apuntes con datos del tablón o del cuestionario
+// (los que solo pulsaron WhatsApp no cuentan hasta que el operador los confirma).
+export const CUENTA = "(estado = 'confirmada' OR (estado = 'nueva' AND origen IN ('tablon','cuestionario') AND modo != 'whatsapp'))";

@@ -1,5 +1,5 @@
 import { getDB, json } from '@/lib/db';
-import { diasTablon, tocaPlan, salidaId, horaGranada, hoyGranada } from '@/lib/semana';
+import { CUENTA, diasTablon, tocaPlan, salidaId, horaGranada, hoyGranada } from '@/lib/semana';
 
 // Público: el tablón de los próximos 7 días con «van N» y «quién va» reales.
 // «Quién va» solo lleva nombre de pila y país de quien dio permiso.
@@ -12,7 +12,7 @@ export async function GET() {
     db.prepare('SELECT * FROM salidas WHERE fecha BETWEEN ? AND ?').bind(desde, hasta).all(),
     db.prepare(`SELECT salida_id, personas, nombre, pais, permiso FROM reservas
       WHERE salida_id IN (SELECT id FROM salidas WHERE fecha BETWEEN ? AND ?)
-        AND (estado = 'confirmada' OR (estado = 'nueva' AND origen = 'tablon' AND modo != 'whatsapp'))`).bind(desde, hasta).all(),
+        AND ${CUENTA}`).bind(desde, hasta).all(),
   ]);
   const porId = Object.fromEntries(planes.map((p) => [p.id, p]));
   const salidaDe = Object.fromEntries(salidas.map((s) => [s.id, s]));

@@ -1,0 +1,147 @@
+/* «Diseña tu Granada» (M-016 fase 1). Estilo del prototipo: negro, papel crema, naranja solo en lo elegido y en el botón principal. */
+.qz{--bg:#0e0c0a;--pan:#171411;--paper:#efe4cc;--beige:#baa373;--or:#db662c;--wood:#1f120c;--muted:#cfc3a8;
+  min-height:100svh;background:var(--bg);color:var(--paper);font-family:var(--f-texto),system-ui,sans-serif;font-size:16px;line-height:1.5}
+.qz *{box-sizing:border-box;min-width:0}
+.qz h1,.qz h2,.qz h3,.qz-goat,.qz-code{font-family:'Erode','Erode Fallback',Georgia,serif}
+.qz button{font:inherit}
+.qz :focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+.qz.noche{--bg:#0b0f1c;--pan:#141a2c}
+
+/* Foto grande (solo ordenador) */
+.qz-foto{display:none}
+@media(min-width:1000px){
+  .qz{display:grid;grid-template-columns:6fr 4fr;align-items:start}
+  .qz-foto{display:flex;align-items:flex-end;position:sticky;top:0;height:100svh;background:center/cover var(--pan);padding:56px;transition:background-image .6s}
+  .qz-foto::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,12,10,.1) 40%,rgba(14,12,10,.85))}
+  .qz-foto h1{position:relative;margin:0;font-size:clamp(44px,4.6vw,76px);line-height:1;font-weight:700;max-width:12ch;text-wrap:balance}
+  .qz.noche .qz-foto::before{background:linear-gradient(180deg,rgba(11,15,28,.5),rgba(11,15,28,.92))}
+}
+
+/* Panel con la pregunta */
+.qz-panel{padding:16px 18px 120px;max-width:640px;margin:0 auto;width:100%}
+@media(min-width:1000px){.qz-panel{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:0 22px;max-width:none;padding:24px 26px 60px}
+  .qz-prog,.qz-volver{grid-column:1/-1}.qz-pantalla{grid-column:1}.qz-ticket{grid-column:2;grid-row:2}}
+
+/* Línea discontinua por la que avanza la Cabra hasta PASAPORTE */
+.qz-prog{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.qz-atras{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(239,228,204,.3);font-size:18px}
+.qz-atras:disabled{opacity:.25;cursor:default}
+.qz-camino{flex:1;position:relative;height:36px;margin-right:18px;background:linear-gradient(90deg,rgba(239,228,204,.45) 50%,transparent 0) 0 50%/12px 2px repeat-x}
+.qz-camino img{position:absolute;top:50%;width:30px;height:auto;transform:translate(-50%,-55%);transition:left .7s cubic-bezier(.3,1.4,.5,1)}
+.qz-meta{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--beige)}
+
+/* Pantalla */
+.qz-pantalla{animation:qz-in .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes qz-in{from{opacity:0;transform:translateY(14px)}}
+.qz-cabra{display:flex;gap:12px;align-items:flex-start;margin:0 0 18px}
+.qz-cabra img{width:52px;height:auto;flex:none;transform:rotate(-6deg)}
+.qz-cabra p{margin:0;position:relative;background:var(--paper);color:var(--wood);border-radius:4px 16px 16px 16px;padding:12px 16px;font-weight:600;font-size:15px;animation:qz-bocadillo .4s cubic-bezier(.3,1.4,.5,1)}
+@keyframes qz-bocadillo{from{transform:scale(.9);opacity:0}}
+.qz-h{margin:0 0 14px;font-size:clamp(34px,8vw,46px);line-height:1.02;font-weight:700}
+@media(min-width:1000px){.qz-movil{display:none}}
+.qz-lbl{margin:18px 0 8px;font-size:13px;font-weight:700;color:var(--beige)}
+.qz-nota{margin:10px 0;font-size:13px;color:var(--muted)}
+.qz-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.qz-chips span{font-size:13px;padding:6px 12px;border:1px solid rgba(239,228,204,.35);border-radius:999px}
+.qz-chips.sel button{all:unset;cursor:pointer;font-size:14px;font-weight:600;padding:9px 14px;border-radius:999px;border:1.5px solid rgba(239,228,204,.35);transition:border-color .2s}
+.qz-chips.sel button.on{border-color:var(--or);box-shadow:inset 0 0 0 1px var(--or)}
+.qz-lista{display:flex;flex-direction:column;gap:8px}
+.qz-opt{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:flex;flex-direction:column;gap:2px;padding:14px 46px 14px 16px;border-radius:12px;background:var(--pan);border:1.5px solid rgba(239,228,204,.14);transition:border-color .2s,transform .15s}
+.qz-opt:hover:not(:disabled){transform:translateY(-1px);border-color:rgba(239,228,204,.35)}
+.qz-opt b{font-size:16px}.qz-opt small{font-size:13px;color:var(--muted)}
+.qz-opt.on{border-color:var(--or)}
+.qz-opt.on::after{content:"✓";position:absolute;right:16px;top:50%;translate:0 -50%;width:22px;height:22px;border-radius:50%;background:var(--or);color:var(--bg);display:grid;place-items:center;font-size:13px;font-weight:700}
+.qz-opt:disabled{opacity:.4;cursor:not-allowed}
+.qz-box{margin:14px 0;padding:16px;border-radius:12px;border:1px dashed rgba(239,228,204,.3);background:rgba(239,228,204,.04)}
+.qz-box h3{margin:0 0 8px;font-size:22px}.qz-box p{margin:6px 0}
+.qz-plan{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:12px 14px;border-radius:10px;background:var(--pan);border:1.5px solid rgba(239,228,204,.12);font-size:14px;line-height:1.45}
+.qz-plan.fit{border-color:rgba(239,228,204,.55);border-width:2px}
+.qz-plan.on{border-color:var(--or)}
+.qz-plan i{color:var(--beige)}
+.qz-plan.mia{margin-top:14px;border-style:dashed;border-color:rgba(239,228,204,.4)}
+.qz-ficha{margin:8px 0 6px;padding:16px;border-radius:12px;background:var(--paper);color:var(--wood);animation:qz-in .35s ease}
+.qz-ficha h3{margin:2px 0 6px;font-size:24px}.qz-ficha p{margin:6px 0}
+.qz-ficha .qz-nota{color:#6b5844}
+.qz-ficha .qz-opt{background:var(--or);color:var(--bg);border-color:var(--or);margin-top:8px;padding-right:16px}
+.qz-meta2{font-size:13px;font-weight:600;color:#6b5844}
+.qz-cnt{display:flex;align-items:center;gap:12px;margin:10px 0}
+.qz-cnt span{flex:1;font-weight:600}.qz-cnt small{font-weight:400;color:var(--muted)}
+.qz-cnt button{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--paper);display:grid;place-items:center;font-size:18px}
+.qz-cnt button:disabled{opacity:.3;cursor:default}
+.qz-cnt b{font:700 22px 'Erode',Georgia,serif;min-width:24px;text-align:center}
+.qz-fila{display:flex;gap:8px}.qz-fila .qz-input{flex:1}
+.qz-input{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1.5px solid rgba(239,228,204,.3);background:var(--pan);color:var(--paper);width:100%;color-scheme:dark}
+.qz-input:focus{outline:none;border-color:var(--or)}
+.qz-f{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;margin:12px 0}
+.qz-check{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:12px 0;cursor:pointer}
+.qz-check input{width:20px;height:20px;accent-color:var(--or);flex:none;margin-top:1px}
+.qz-err{color:#ff9a7a;font-weight:600;font-size:14px}
+.qz-aviso{background:rgba(219,102,44,.14);border:1px solid rgba(219,102,44,.55);border-radius:9px;padding:10px 12px;font-size:14px}
+.qz-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.qz-btns.col{flex-direction:column}
+.qz-btn{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 140px;text-align:center;font-weight:700;padding:14px 20px;border-radius:10px;border:1.5px solid var(--paper);min-height:50px;display:flex;align-items:center;justify-content:center;transition:transform .2s,opacity .2s}
+.qz-btns.col .qz-btn,.qz-revela .qz-btn{flex:none;width:100%}
+.qz-revela .qz-btn{width:auto;padding:12px 26px}
+.qz-btn.main{background:var(--or);border-color:var(--or);color:var(--bg)}
+.qz-btn.ghost{border-color:rgba(239,228,204,.3);font-weight:600}
+.qz-btn:hover:not(:disabled){transform:translateY(-2px)}
+.qz-btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* Paradas: línea de metro y fichas */
+.qz-metro{list-style:none;margin:16px 0;padding:0 0 0 22px;border-left:3px solid var(--or);display:flex;flex-direction:column;gap:10px}
+.qz-metro li{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;animation:qz-in .3s ease}
+.qz-metro li::before{content:"";position:absolute;left:-32px;top:50%;translate:0 -50%;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--or)}
+.qz-metro li.ini::before{border-radius:3px;background:var(--beige);border-color:var(--beige)}
+.qz-metro li.fin{color:var(--muted);font-style:italic}.qz-metro li.fin::before{border-style:dashed;border-color:rgba(239,228,204,.4)}
+.qz-metro button{all:unset;cursor:pointer;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(239,228,204,.3)}
+.qz-stops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.qz-stop{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:8px;border-radius:12px;background:var(--pan);border:1.5px solid rgba(239,228,204,.12)}
+.qz-stop img,.qz-stop .hueco{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:8px;margin-bottom:4px}
+.qz-stop .hueco{display:grid;place-items:center;border:1.5px dashed rgba(239,228,204,.25);font-size:12px;color:var(--muted)}
+.qz-stop b{font-size:14px;line-height:1.2}.qz-stop small{font-size:12px;color:var(--muted)}
+.qz-stop.on{border-color:var(--or)}
+.qz-stop:disabled{opacity:.35;cursor:not-allowed}
+
+/* Revelación: la Cabra estampa el sello */
+.qz-revela{min-height:52svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center}
+.qz-estampa{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;border:5px solid var(--paper);outline:2px solid var(--paper);outline-offset:-14px;animation:qz-stamp .7s cubic-bezier(.5,0,.6,1.6) .2s both}
+.qz-estampa img{width:62%;height:auto}
+@keyframes qz-stamp{0%{opacity:0;transform:scale(2.6) rotate(-18deg)}70%{opacity:1;transform:scale(.94) rotate(-6deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+.qz-revela p{margin:0;font:600 22px 'Erode',Georgia,serif;min-height:1.5em}
+
+/* Pasaporte: billete grande con borde dentado */
+.qz-pas{position:relative;background:var(--paper);color:var(--wood);border-radius:14px;padding:26px 20px 22px;animation:qz-in .6s ease;
+  -webkit-mask:radial-gradient(circle at 0 160px,transparent 12px,#000 12.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 160px,transparent 12px,#000 12.5px) right/51% 100% no-repeat;
+  mask:radial-gradient(circle at 0 160px,transparent 12px,#000 12.5px) left/51% 100% no-repeat,radial-gradient(circle at 100% 160px,transparent 12px,#000 12.5px) right/51% 100% no-repeat}
+.qz.noche .qz-pas{background:#1a2036;color:var(--paper)}
+.qz-sello{position:absolute;right:16px;top:16px;width:96px;height:96px;border-radius:50%;border:3px solid var(--or);color:var(--or);display:grid;place-items:center;text-align:center;font-size:11px;font-weight:700;line-height:1.2;padding:12px;transform:rotate(-12deg)}
+.qz-pas .qz-lbl{margin:0 0 4px;color:#8a7550}
+.qz.noche .qz-pas .qz-lbl{color:var(--beige)}
+.qz-goat{margin:0 110px 10px 0;font-size:clamp(30px,7vw,40px);line-height:1.02;font-weight:700}
+.qz-mapa{margin:14px 0;border-radius:10px;overflow:hidden}
+.qz-mapa svg{display:block;width:100%;height:auto}
+.qz-mapa .qz-ruta{stroke-dasharray:1;stroke-dashoffset:1;animation:qz-traza 1.8s ease .3s forwards}
+@keyframes qz-traza{to{stroke-dashoffset:0}}
+.qz-datos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;border-top:2px dashed rgba(31,18,12,.25);border-bottom:2px dashed rgba(31,18,12,.25);padding:10px 0}
+.qz-datos dt{font-size:12px;font-weight:700;opacity:.7}.qz-datos dd{margin:0;font:700 20px 'Erode',Georgia,serif}
+.qz-par{margin:6px 0;font-size:14px}
+.qz-linea{margin:14px 0 8px;font-size:14px}
+.qz-barras{height:46px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px,currentColor 5px 6px,transparent 6px 9px,currentColor 9px 12px,transparent 12px 14px);opacity:.85}
+.qz-code{font-size:26px}
+
+/* Ticket que se rellena */
+.qz-ticket{margin:26px 0 0;padding:14px 16px;background:var(--paper);color:var(--wood);border-radius:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 14px;
+  -webkit-mask:radial-gradient(circle at 50% 0,transparent 8px,#000 8.5px) top/22px 51% repeat-x,radial-gradient(circle at 50% 100%,transparent 8px,#000 8.5px) bottom/22px 51% repeat-x;
+  mask:radial-gradient(circle at 50% 0,transparent 8px,#000 8.5px) top/22px 51% repeat-x,radial-gradient(circle at 50% 100%,transparent 8px,#000 8.5px) bottom/22px 51% repeat-x}
+.qz-ticket div{opacity:.45;transition:opacity .4s}
+.qz-ticket div.lleno{opacity:1;animation:qz-sella .4s ease}
+@keyframes qz-sella{from{transform:scale(1.08)}}
+.qz-ticket dt{font-size:11px;font-weight:700;letter-spacing:.06em;color:#8a7550}
+.qz-ticket dd{margin:0;font-size:13px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+@media(min-width:1000px){.qz-ticket{position:sticky;top:24px;margin:0;grid-template-columns:1fr;padding:18px 14px;align-self:start;
+  -webkit-mask:radial-gradient(circle at 0 50%,transparent 8px,#000 8.5px) left/51% 22px repeat-y,radial-gradient(circle at 100% 50%,transparent 8px,#000 8.5px) right/51% 22px repeat-y;
+  mask:radial-gradient(circle at 0 50%,transparent 8px,#000 8.5px) left/51% 22px repeat-y,radial-gradient(circle at 100% 50%,transparent 8px,#000 8.5px) right/51% 22px repeat-y}}
+.qz-volver{margin-top:28px;font-size:14px;color:var(--muted)}
+.qz-volver a{color:inherit}
+
+@media(prefers-reduced-motion:reduce){.qz *,.qz *::before,.qz *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-delay:0s!important}}
