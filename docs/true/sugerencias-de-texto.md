@@ -41,3 +41,6 @@
 - Mensajes de error: «No quedan plazas para tantas personas.», «Demasiados intentos. Prueba en un minuto.», «No se ha podido guardar. Prueba otra vez o escríbenos por WhatsApp.»
 - Confirmación ride: «Trae calzado cómodo y agua; la e-bike y el casco los ponemos nosotros.»
 - Frases de la revelación: «Un momento…», «Juntando tus N paradas», «Buscando tu nombre de cabra», «Dibujando el mapa».
+
+## Cuestionario con ilustraciones (2026-12-09)
+- La ilustración «final-tapas» tiene una pizarra con letras inventadas («Capas»). Conviene pedir a Gemini otra versión sin texto.
