@@ -61,3 +61,14 @@ Se quita «Granada no se visita. Se vive con gente.» (ya está en la portada), 
 - Textos de ayuda añadidos en el panel (no están en el plano): avisos de «modo prueba» en señales, «Ajustes de la salida» (plazas, mínimo, apuntados fuera, socio, nota), «Horario de ejemplo» en Crear plan y la lista «Planes del tablón» para editar/ocultar.
 - Hostels: el plano los marca «Después». Se deja lo que ya funcionaba (alta, QR, enlace, portal) con aviso de que falta la comisión [DATO]; la cifra de comisión no se muestra.
 - TRUE Crew: solo maqueta con aviso «Esta parte aún no funciona». Premio de los sellos y Comunidad de WhatsApp: [DATO].
+
+## Portada, secciones 3 a 10 (2026-12-09)
+
+Textos del plano tal cual. Ocultos hasta tener el [DATO]:
+- TRUE Crew · sellos: «Con 3 sellos tienes premio.» (falta cuál es el premio). Enlace a la Comunidad «TRUE Crew Granada»: el botón «Entrar al TRUE Crew» lleva de momento a /crew.
+- Más aventura: precio de barranquismo y vía ferrata («Desde 55 €») y precio del Winter Escape.
+- Hostels: la comisión («5 € u otra»).
+- Preguntas: edad mínima y precio de peques en «¿Pueden venir niños?»; la pregunta «¿Y si llueve?» no sale.
+- Pie: Condiciones y Aviso legal/privacidad. WhatsApp y email se quedan los de hoy (689 507 099 e info@betrue.es) hasta que los confirméis.
+Fotos que faltan (se usa la real más parecida): presentación en Plaza Larga, foto de grupo con la Alhambra al atardecer, grupo brindando (de momento, ilustración de la Cabra en la mesa larga), mapa de banderas, Fernando en Plaza Larga (de momento, foto del equipo).
+Mapa: «Granada» y «Alhambra» movidas para que no se pisen con las rutas.

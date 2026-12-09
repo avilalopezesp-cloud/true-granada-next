@@ -25,7 +25,7 @@ const STOPS = [
     key: 'ferrata',
     n: 2,
     href: '/experiencias/ferrata',
-    name: { es: 'Vía Ferrata', en: 'Via Ferrata' },
+    name: { es: 'Vía ferrata', en: 'Via ferrata' },
     place: { es: 'Quéntar', en: 'Quéntar' },
     time: { es: '20 min en coche', en: '20 min by car' },
     mapName: { es: 'Quéntar', en: 'Quéntar' },
@@ -51,7 +51,7 @@ const COPY = {
   es: {
     kicker: 'De aquí, de verdad',
     title: 'Todo empieza en Plaza Larga.',
-    text: 'Nuestra base está en el corazón del Albaicín. De aquí sale la ruta en e-bike; el barranquismo y la vía ferrata están a un rato en coche:',
+    text: 'Nuestra base está en el corazón del Albaicín. De aquí sale la ruta en e-bike; el barranquismo y la vía ferrata están a un rato en coche.',
     see: 'Ver experiencia',
     granada: 'Granada',
     sierra: 'Sierra Nevada',
@@ -118,7 +118,7 @@ export default function PlazaLargaMap() {
           <g className="fill-white/[.13]">
             {CITY_DOTS.map(([x, y]) => <circle key={`${x}-${y}`} cx={x} cy={y} r="1.6" />)}
           </g>
-          <text x="262" y="262" textAnchor="middle" className="fill-white/45 font-serif text-[14px] italic">{c.granada}</text>
+          <text x="300" y="300" textAnchor="start" className="fill-white/45 font-serif text-[14px] italic">{c.granada}</text>
 
           {/* North */}
           <g className="fill-beige/70" transform="translate(560 54)">
@@ -128,8 +128,8 @@ export default function PlazaLargaMap() {
 
           {/* Alhambra */}
           <g className="max-sm:hidden">
-            <path d="M343 176 h14 v-6 h-3 v-4 h-2 v4 h-4 v-4 h-2 v4 h-3 z" className="fill-white/35" />
-            <text x="364" y="176" className="fill-white/50 font-serif text-[13px] italic">Alhambra</text>
+            <path d="M352 234 h14 v-6 h-3 v-4 h-2 v4 h-4 v-4 h-2 v4 h-3 z" className="fill-white/35" />
+            <text x="372" y="234" className="fill-white/50 font-serif text-[13px] italic">Alhambra</text>
           </g>
 
           {/* Routes */}

@@ -2,9 +2,8 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import PortadaTRUE from '@/components/tablon/PortadaTRUE';
 import { Figtree } from 'next/font/google';
-import ExperienciasLista from '@/components/inicio/ExperienciasLista';
 import PlazaLargaMap from '@/components/PlazaLargaMap';
-import { AsiEsUnaSalida, EntradaDisena, TrueCrew, PruebaSocial, WinterEscape, QuienesSomos } from '@/components/inicio/Secciones';
+import { Tarde, Crew, Disena, MasAventura, HostelsSocios, Quienes, Preguntas } from '@/components/tablon/Secciones';
 import { alt } from '@/i18n/rutas';
 
 export const metadata = {
@@ -35,17 +34,16 @@ export default function Inicio() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(NEGOCIO) }} />
       <Nav transparente />
       <main>
+        {/* Orden del plano: 1 hero · 2 esta semana · 3 la tarde · 4 TRUE Crew · 5 diseña · 6 más aventura · 7 mapa · 8 hostels y socios · 9 quiénes · 10 preguntas */}
         <PortadaTRUE />
-        <AsiEsUnaSalida />
-        <EntradaDisena />
-        <div className="claro claro-papel">
-          <ExperienciasLista />
-        </div>
-        <PruebaSocial />
-        <TrueCrew />
-        <WinterEscape />
+        <Tarde />
+        <Crew />
+        <Disena />
+        <MasAventura />
         <PlazaLargaMap />
-        <QuienesSomos />
+        <HostelsSocios />
+        <Quienes />
+        <Preguntas />
       </main>
       <Footer />
     </div>
