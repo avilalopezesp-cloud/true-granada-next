@@ -53,3 +53,11 @@ Se quita «Granada no se visita. Se vive con gente.» (ya está en la portada), 
 - «Guías expertos locales · Pasión por Granada», «Grupos pequeños · Experiencias más auténticas», «Cancelación flexible · Reserva con tranquilidad» (cuadra con la señal que se devuelve si cancelas con 24 h)
 - Corregido (Sebastián: «la promesa tiene que ser real»): «6 preguntas, 30 segundos…» → «Como mucho 6 pasos y unos 2 minutos. Te proponemos la experiencia que encaja contigo.»
   Pasos reales: unirse a una salida 5 (con quién, plan, paradas, final, idioma y qué aportas); diseñar la tuya 6 (añade el día); pareja y familia 5; plan gratis 2 y los datos. Los 2 minutos son una estimación (unos 20 s por pantalla, eligiendo paradas). Medir con gente real.
+
+## Parte 3 · Panel (2026-12-09)
+
+- Rutas a medida → al aceptar una compartida, el plano la publica como «Salida compartida · ruta de [nombre]». El nombre solo se pone si esa persona dio permiso para salir en «quién va»; si no, sale «ruta de alguien del TRUE Crew» (texto añadido, por la regla de privacidad).
+- «Proponer otra hora»: el plano no trae el mensaje. Texto añadido: «Hola [nombre], soy Fernando de TRUE 🐐 Hemos visto tu ruta ([código]) para el [día] a las [hora]. Ese día no nos cuadra a esa hora: ¿te va bien a otra hora?». Revisar.
+- Textos de ayuda añadidos en el panel (no están en el plano): avisos de «modo prueba» en señales, «Ajustes de la salida» (plazas, mínimo, apuntados fuera, socio, nota), «Horario de ejemplo» en Crear plan y la lista «Planes del tablón» para editar/ocultar.
+- Hostels: el plano los marca «Después». Se deja lo que ya funcionaba (alta, QR, enlace, portal) con aviso de que falta la comisión [DATO]; la cifra de comisión no se muestra.
+- TRUE Crew: solo maqueta con aviso «Esta parte aún no funciona». Premio de los sellos y Comunidad de WhatsApp: [DATO].

@@ -38,7 +38,7 @@ export async function POST(request) {
       estado: 'nueva', salida_id: null, modo: 'ruta', personas, fecha, franja: franjaDe(hora), compartida: b.compartida ? 1 : 0,
       hostel, nombre_ruta: txt(b.nombre_ruta, 120) || 'Ruta propia', pasaporte: JSON.stringify({ ...extra, origen, fecha, hora, personas }),
       contacto, importe: precioPersona(personas) * personas, senal: 'pendiente', nota: 'Señal en modo prueba: no se ha cobrado nada.',
-      plan: null, hora, nombre, pais: paisDe(contacto), permiso: 0, origen,
+      plan: null, hora, nombre, pais: paisDe(contacto), permiso: b.permiso ? 1 : 0, origen,
     });
   }
 
