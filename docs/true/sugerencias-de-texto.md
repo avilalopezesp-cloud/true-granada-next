@@ -51,3 +51,5 @@ Se quita «Granada no se visita. Se vive con gente.» (ya está en la portada), 
 - «6 preguntas, 30 segundos y te proponemos la experiencia que encaja contigo.» (el recorrido tiene entre 4 y 6 pasos según el caso)
 - Bocadillo de la Cabra: «Prometo no hacer preguntas raras.» (sustituye a «¡Buenas! Soy la Cabra de TRUE…» del plano)
 - «Guías expertos locales · Pasión por Granada», «Grupos pequeños · Experiencias más auténticas», «Cancelación flexible · Reserva con tranquilidad» (cuadra con la señal que se devuelve si cancelas con 24 h)
+- Corregido (Sebastián: «la promesa tiene que ser real»): «6 preguntas, 30 segundos…» → «Como mucho 6 pasos y unos 2 minutos. Te proponemos la experiencia que encaja contigo.»
+  Pasos reales: unirse a una salida 5 (con quién, plan, paradas, final, idioma y qué aportas); diseñar la tuya 6 (añade el día); pareja y familia 5; plan gratis 2 y los datos. Los 2 minutos son una estimación (unos 20 s por pantalla, eligiendo paradas). Medir con gente real.

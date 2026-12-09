@@ -222,7 +222,7 @@ export default function Cuestionario() {
         <h2 className="qz-ini-h">Cuéntanos cómo eres.<em>Nosotros hacemos el plan.</em></h2>
         <div className="qz-ini-card">
           <div className="qz-ini-txt">
-            <p className="qz-ini-lead">6 preguntas, 30 segundos y te proponemos la experiencia que encaja contigo.</p>
+            <p className="qz-ini-lead">Como mucho 6 pasos y unos 2 minutos. Te proponemos la experiencia que encaja contigo.</p>
             <button type="button" className="qz-btn main" onClick={() => ir('como')}>Empezar</button>
           </div>
           <div className="qz-ini-cabra">
