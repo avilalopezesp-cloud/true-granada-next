@@ -160,3 +160,12 @@
 .pt-hueco{height:160px;border-radius:10px;border:2px dashed rgba(31,18,12,.35);display:grid;place-items:center;text-align:center;padding:12px;font-size:13px;color:#6b5844;margin:4px 0 14px}
 .pt-escritorio{display:none}
 @media(min-width:900px){.pt-movil{display:none}.pt-escritorio{display:grid}}
+
+/* Hero con el vídeo de betrue.es de fondo (sustituye a las historias en abanico, 2026-12-09). */
+.pt-fondo{position:absolute;inset:0;z-index:-2;overflow:hidden;background:var(--pan)}
+.pt-fondo video{width:100%;height:100%;object-fit:cover;filter:saturate(1.05) brightness(.9);transform:scale(var(--z,1.04))}
+@media(min-width:900px){
+  .pt-hero.fondo{grid-template-columns:1fr;align-items:end;min-height:100svh}
+  .pt-hero.fondo .pt-copy{padding:0 0 clamp(48px,8vh,96px) clamp(32px,6vw,96px)}
+  .pt-hero.fondo .pt-shade{background:linear-gradient(90deg,rgba(14,12,10,.8) 0%,rgba(14,12,10,.35) 45%,rgba(14,12,10,0) 70%),linear-gradient(180deg,rgba(14,12,10,.55),rgba(14,12,10,0) 22%,rgba(14,12,10,0) 70%,var(--bg))}
+}
