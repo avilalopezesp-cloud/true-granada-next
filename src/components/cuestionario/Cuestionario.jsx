@@ -23,11 +23,12 @@ const dowDe = (iso) => new Date(`${iso}T12:00:00Z`).getUTCDay();
 const rnd = (n) => String(Math.floor(Math.random() * 10 ** n)).padStart(n, '0');
 
 const FOTO = {
-  inicio: '/video/portada-poster.jpg', agenda: '/images/ebike-real-2.jpg', cuando: '/images/ebike-real-4.jpg',
+  inicio: '/video/portada-poster.jpg', como: '/images/ebike-cover.jpg', agenda: '/images/ebike-real-2.jpg', cuando: '/images/ebike-real-4.jpg',
   paradas: '/images/blog/miradores/cover.jpg', final: '/images/cta-final-bg.jpg', gente: '/images/team-1.jpg',
   pasaporte: '/images/ebike-real-3.jpg', reserva: '/images/ebike-real-3.jpg', apuntar: '/images/team-2.jpg', ok: '/images/ebike-real-1.jpg', revela: '/images/ebike-real-3.jpg',
 };
-const FOTO_COMO = { solo: '/images/quiz/quiz-solo.webp', pareja: '/images/quiz/quiz-en-pareja.webp', amigos: '/images/quiz/quiz-con-amigos.webp', familia: '/images/quiz/quiz-en-familia.webp', hostel: '/images/quiz/quiz-solo.webp' };
+// Solo fotos reales de TRUE (las de /images/quiz son ilustraciones: no se usan).
+const FOTO_COMO = { solo: '/images/ebike-real-2.jpg', pareja: '/images/ebike-real-4.jpg', amigos: '/images/team-1.jpg', familia: '/images/ebike-cover.jpg', hostel: '/images/team-2.jpg' };
 
 const inicial = () => ({
   sc: 'inicio', como: null, pareja: 'cita', amigos: 2, nombres: [], nuevo: '', ad: 2, pq: 0, my: 0, hostel: 'Oripando Hostel', hostelQR: null,
@@ -101,6 +102,17 @@ export default function Cuestionario() {
     const t = setTimeout(() => set({ sc: 'pasaporte' }), rm ? 300 : 3200);
     return () => clearTimeout(t);
   }, [S.sc]);
+
+  useEffect(() => {
+    const tecla = (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      const ops = [...document.querySelectorAll('.qz-pantalla .qz-opt:not(:disabled)')];
+      if (/^[1-9]$/.test(e.key) && ops[+e.key - 1]) { ops[+e.key - 1].click(); ops[+e.key - 1].focus(); }
+      else if (e.key === 'Enter' && e.target === document.body) document.querySelector('.qz-pantalla .qz-btn.main:not(:disabled)')?.click();
+    };
+    addEventListener('keydown', tecla);
+    return () => removeEventListener('keydown', tecla);
+  }, []);
 
   // ---------- Derivados ----------
   const todas = dias ? dias.flatMap((d, i) => d.planes.map((p) => ({ ...p, i, dl: etiquetaDia(d, i) }))) : [];
@@ -210,7 +222,7 @@ export default function Cuestionario() {
         <div className="qz-lista">
           {todas.slice(0, 4).map((p) => (
             <button key={p.id} type="button" className="qz-plan" onClick={() => ir('agenda', { ficha: p.id, como: S.como || null })}>
-              {p.dl} · {p.hora} · <b>{p.nombre}</b> · {p.precio_corto}
+              <span>{p.dl} · {p.hora}</span><i className="qz-pt"> · </i><b>{p.nombre}</b><i className="qz-pt"> · </i><span>{p.precio_corto}</span>
             </button>
           ))}
         </div>
@@ -262,16 +274,20 @@ export default function Cuestionario() {
     ),
 
     agenda: () => {
+      const fichaSel = S.ficha ? tarjeta(S.ficha) : null;
+      const elegir = (p) => (p.tipo === 'ebike' ? ir('paradas', { mode: 'ride', plan: p.id }) : ir('apuntar', { mode: 'gratis', plan: p.id }));
       const pf = ['pareja', 'familia'].includes(S.como);
       return (
         <>
           <Cabra>{pf ? 'Estos son los planes de la semana. Os marco los que mejor os encajan, o diseñad la vuestra.' : 'Esto es lo que hay esta semana. Te marco lo que mejor te encaja. Toca uno para ver qué se hace y quién va.'}</Cabra>
           {!dias && <p className="qz-nota">…</p>}
+          {fichaSel && <div className="qz-pc qz-ficha-pc"><FichaPlan p={fichaSel} onPick={() => elegir(fichaSel)} /></div>}
+          <div className="qz-semana">
           {dias?.map((d, i) => {
             const ps = d.planes.filter((p) => !(S.como === 'familia' && p.adultos));
             if (!ps.length) return null;
             return (
-              <div key={d.fecha}>
+              <div key={d.fecha} className="qz-dia">
                 <p className="qz-lbl">{etiquetaDia(d, i)}</p>
                 <div className="qz-lista">
                   {ps.map((p) => {
@@ -281,7 +297,7 @@ export default function Cuestionario() {
                         <button type="button" className={`qz-plan${fit ? ' fit' : ''}${on ? ' on' : ''}`} aria-expanded={on} onClick={() => set({ ficha: on ? null : p.id })}>
                           {p.hora} · <b>{p.nombre}</b>{p.nuevo ? ' · Nuevo' : ''} · Van {p.van} · {p.para} · {p.precio_corto}{fit && <i> · te encaja</i>}
                         </button>
-                        {on && <FichaPlan p={{ ...p, dl: etiquetaDia(d, i) }} onPick={() => (p.tipo === 'ebike' ? ir('paradas', { mode: 'ride', plan: p.id }) : ir('apuntar', { mode: 'gratis', plan: p.id }))} />}
+                        {on && <div className="qz-mov"><FichaPlan p={{ ...p, dl: etiquetaDia(d, i) }} onPick={() => elegir(p)} /></div>}
                       </div>
                     );
                   })}
@@ -289,6 +305,7 @@ export default function Cuestionario() {
               </div>
             );
           })}
+          </div>
           <button type="button" className="qz-plan mia" onClick={() => ir('cuando', { mode: 'mia', plan: null, ficha: null })}>
             <b>+ {mineLabel}</b> · Eliges día, paradas y final{social || S.como === 'amigos' ? '' : ' · privada'} · desde 45 €
           </button>
@@ -330,6 +347,7 @@ export default function Cuestionario() {
       return (
         <>
           <Cabra>{S.dice || (voto ? 'Esta salida la decide el grupo. Vota tus paradas (hasta 4); el guía lleva las más votadas.' : 'Arma tu línea. Toca una ruta lista o añade paradas sueltas (hasta 4).')}</Cabra>
+          <div className="qz-dos"><div>
           <p className="qz-lbl">Rutas listas</p>
           <div className="qz-chips sel">{LISTAS.map(([n, ids]) => <button key={n} type="button" title={ids.map((i) => ST(i).n).join(', ')} onClick={() => set({ paradas: [...ids], dice: null })}>{n}</button>)}</div>
           <ol className="qz-metro">
@@ -340,6 +358,9 @@ export default function Cuestionario() {
             <li className="fin">{S.paradas.length < 4 ? 'Añade otra parada' : <b>Ruta completa</b>}</li>
           </ol>
           {S.paradas.length > 0 && <div className="qz-box">{hm(minutos(S.paradas))} en bici · {tier(N)} € por persona · esfuerzo {esfuerzo(S.paradas).toLowerCase()}</div>}
+          </div>
+          <div className="qz-pc qz-minimapa" aria-hidden="true" dangerouslySetInnerHTML={{ __html: mapaSVG(paradasObj, { tema: 'oscuro' }) }} />
+          </div>
           <div className="qz-stops">
             {STOPS.map((s) => {
               const on = S.paradas.includes(s.id);
@@ -498,7 +519,7 @@ export default function Cuestionario() {
           </div>
           <span className="qz-meta">PASAPORTE</span>
         </div>
-        <div className="qz-pantalla" key={S.sc}>{pantallas[S.sc]()}</div>
+        <div className="qz-pantalla" data-sc={S.sc} key={S.sc}>{pantallas[S.sc]()}</div>
         <dl className="qz-ticket" aria-label="Tu ticket">
           {filas.map(([t, v]) => <div key={t} className={v ? 'lleno' : ''}><dt>{t}</dt><dd>{v || '—'}</dd></div>)}
         </dl>
