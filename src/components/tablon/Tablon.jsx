@@ -9,25 +9,30 @@ import { bandera, precioPersona } from '@/lib/semana';
 const WD = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
 export const etiquetaDia = (d, i) => (i === 0 ? 'Hoy' : i === 1 ? 'Mañana' : `${WD[d.dow]} ${Number(d.fecha.slice(8))}`);
 
-// Fotos reales por plan; donde no hay, un hueco que dice qué foto va.
+// Foto real por plan; donde aún no hay foto real, la ilustración de la Cabra de ese plan
+// (las ilustraciones de la Cabra están permitidas desde el 9 dic). Cambiar a foto real en cuanto la haya.
 const FOTO = {
   'golden-hour': { src: '/images/ebike-real-1.jpg' },
   'ride-lento': { src: '/images/ebike-real-3.jpg' },
-  'mesa-larga': { hueco: 'Foto real: La Mesa Larga, cena compartida' },
-  intercambio: { hueco: 'Foto real: intercambio de idiomas en el mirador' },
-  'noche-true': { hueco: 'Foto real: atardecer en San Miguel Alto' },
+  'mesa-larga': { src: '/images/cabra/plan-mesa-larga.webp', ilus: true },
+  intercambio: { src: '/images/cabra/plan-intercambio.webp', ilus: true },
+  'noche-true': { src: '/images/cabra/plan-noche-true.webp', ilus: true },
 };
 
-const vanTxt = (t) => `Van ${t.van}${t.quien.length ? ' · ' + t.quien.map((q) => bandera(q.p)).filter(Boolean).join(' ') : ''}`;
+// «Van 0» echa para atrás: sin apuntados se invita a ser el primero.
+const vanTxt = (t) => (t.van > 0 ? `Van ${t.van}${t.quien.length ? ' · ' + t.quien.map((q) => bandera(q.p)).filter(Boolean).join(' ') : ''}` : 'Sé el primero');
 
 function Billete({ t, k, on, onClick }) {
+  const foto = FOTO[t.plan];
   return (
-    <button type="button" className={`pt-tk${on ? ' on' : ''}`} style={{ '--i': k, '--r': `${((k * 37) % 9) - 4}deg` }} aria-pressed={on} onClick={onClick}>
+    <button type="button" className={`pt-tk${on ? ' on' : ''}${foto ? ' con-foto' : ''}`} style={{ '--i': k, '--r': `${((k * 37) % 9) - 4}deg` }} aria-pressed={on} onClick={onClick}>
+      {foto && <span className={`pt-tk-foto${foto.ilus ? ' ilus' : ''}`} style={{ backgroundImage: `url(${foto.src})` }} aria-hidden="true" />}
       <span className="h">{t.hora}</span>
       <span className="b">
         <span className="n">{t.nombre}{t.nuevo && <i style={{ fontWeight: 500 }}> · Nuevo</i>}</span>
         <span className="m">{vanTxt(t)}</span>
         <span className="p">{t.precio_corto}</span>
+        <span className="ver" aria-hidden="true">Ver plan →</span>
       </span>
       <span className="pt-sello"><img src="/images/cabra-sello.webp" alt="" width="40" height="54" /></span>
     </button>
@@ -35,7 +40,9 @@ function Billete({ t, k, on, onClick }) {
 }
 
 export default function Tablon({ dias, recargar, lenis }) {
-  const [di, setDi] = useState(0);
+  const [elegido, setDi] = useState(null);
+  // En móvil se abre por el primer día que tiene plan, no por un «Hoy» vacío.
+  const di = elegido ?? Math.max(0, dias?.findIndex((d) => d.planes.length > 0) ?? 0);
   const [sel, setSel] = useState(null); // { t, i (día) }
   const [visto, setVisto] = useState(false);
   const tablero = useRef(null);
@@ -48,16 +55,15 @@ export default function Tablon({ dias, recargar, lenis }) {
     return () => io.disconnect();
   }, []);
 
-  const ejemplo = dias?.some((d) => d.planes.some((p) => p.ejemplo));
   let k = 0;
 
   return (
     <section className="pt-week" id="tablon">
       <h2>Esta semana en TRUE</h2>
       <p className="intro">Toca un plan para ver qué se hace y quién va. Apuntarte son dos toques.</p>
-      {ejemplo && <p className="pt-dato">[DATO] Días y horas de ejemplo</p>}
+      {/* Agenda de ejemplo: el aviso [DATO] ya no se enseña al público (auditoría 16 dic). Sigue en docs/true/sugerencias-de-texto.md. */}
 
-      {dias && (
+      {dias?.length > 0 && (
         <div className="pt-days" role="tablist" aria-label="Días">
           {dias.map((d, i) => (
             <button key={d.fecha} type="button" className="pt-day" role="tab" aria-selected={i === di} onClick={() => setDi(i)}>
@@ -69,7 +75,7 @@ export default function Tablon({ dias, recargar, lenis }) {
       )}
 
       <div ref={tablero} className={`pt-board${visto ? ' seen' : ''}`}>
-        {!dias ? <p className="pt-empty">…</p> : (
+        {!dias ? <p className="pt-empty">…</p> : !dias.length ? <p className="pt-empty">La agenda de esta semana sale muy pronto. Mientras, diseña la tuya.</p> : (
           <>
             <div className="pt-list pt-movil">
               {dias[di].planes.length ? dias[di].planes.map((t, n) => (
@@ -167,7 +173,7 @@ function Ficha({ t, dl, lenis, onCerrar, onHecho }) {
           <>
             <p className="meta">{dl} · {t.hora} · {t.donde}</p>
             <h3>{t.nombre}{t.nuevo ? ' · Nuevo' : ''}</h3>
-            {foto.src ? <div className="foto" style={{ backgroundImage: `url(${foto.src})` }} role="img" aria-label={t.nombre} /> : <div className="pt-hueco">{foto.hueco}</div>}
+            {foto.src && <div className={`foto${foto.ilus ? ' ilus' : ''}`} style={{ backgroundImage: `url(${foto.src})` }} role="img" aria-label={t.nombre} />}
             <p>{t.que}</p>
             {paradas.length > 0 && (
               <>
@@ -180,7 +186,7 @@ function Ficha({ t, dl, lenis, onCerrar, onHecho }) {
               <dt>Para quién:</dt><dd>{t.para}</dd>
             </dl>
             {ebike && <p>E-bike y casco incluidos</p>}
-            <p><b>Quién va:</b> Van {t.van}</p>
+            <p><b>Quién va:</b> {t.van > 0 ? `Van ${t.van}` : 'Aún nadie. Sé el primero.'}</p>
             {t.quien.length > 0 && <div className="gente">{t.quien.map((q, i) => <span key={i}>{bandera(q.p)} {q.n}</span>)}</div>}
             <div className="pt-btns">
               <button type="button" className="pt-btn main" onClick={() => setPaso('form')}>Me apunto</button>

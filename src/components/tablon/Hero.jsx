@@ -6,7 +6,8 @@ import Link from '@/i18n/Link';
 // Hero del plano (sección 1): apertura con billete + el vídeo de betrue.es de fondo.
 // Las historias en abanico se guardaron como idea en ./ideas/HistoriasAbanico.jsx.
 const TITULAR = 'Granada no se visita. Se vive con gente.';
-const CHIPS = ['E-bike y casco incluidos', 'Guía local', 'Sales de Plaza Larga', 'Planes gratis cada semana'];
+// Las 4 etiquetas de antes se quitan (auditoría 16 dic): lo esencial va en una sola línea bajo el titular.
+const BAJADA = 'Salidas en e-bike desde Plaza Larga, con guía local y gente de todo el mundo.';
 
 export default function Hero({ live, onVer }) {
   const raiz = useRef(null);
@@ -22,7 +23,9 @@ export default function Hero({ live, onVer }) {
     try { sessionStorage.setItem('true-intro', '1'); } catch {}
     const a = requestAnimationFrame(() => setIntro('go'));
     const t = setTimeout(() => setIntro('open'), 1750);
-    return () => { cancelAnimationFrame(a); clearTimeout(t); };
+    // Red de seguridad: pase lo que pase (pestaña en segundo plano, animación parada), la apertura se quita sola.
+    const f = setTimeout(() => setIntro('fuera'), 4200);
+    return () => { cancelAnimationFrame(a); clearTimeout(t); clearTimeout(f); };
   }, []);
   useEffect(() => {
     if (intro !== 'open') return;
@@ -75,7 +78,7 @@ export default function Hero({ live, onVer }) {
             ))}
           </h1>
           {live && <button type="button" className="pt-live" onClick={onVer} style={{ border: 0, cursor: 'pointer' }}><span className="pt-dot" />{live}</button>}
-          <div className="pt-chips">{CHIPS.map((c, i) => <span key={c} style={{ '--i': i }}>{c}</span>)}</div>
+          <p className="pt-bajada">{BAJADA}</p>
           <div className="pt-btns">
             <button type="button" className="pt-btn main" onClick={onVer}>Ver esta semana</button>
             <Link className="pt-btn" href="/disena">Diseña tu ruta</Link>

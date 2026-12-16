@@ -7,7 +7,7 @@ import { alt } from '@/i18n/rutas';
 export const metadata = {
   alternates: alt('/contacto'),
   title: 'Contacto — TRUE Granada',
-  description: 'Escríbenos por WhatsApp o email. Sin formularios, sin esperas — te respondemos en menos de una hora.',
+  description: 'Escríbenos por WhatsApp o email. Te respondemos lo antes posible.',
   openGraph: {
     type: 'website',
     title: 'Contacto — TRUE Granada',

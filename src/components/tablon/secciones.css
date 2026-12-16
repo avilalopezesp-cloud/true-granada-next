@@ -118,3 +118,101 @@ a.ps-av-card:hover h3{color:var(--or)}
 @media(max-width:900px){.ps-faq{grid-template-columns:minmax(0,1fr)}}
 
 @media(prefers-reduced-motion:reduce){.ps *,.ps-disena *{transition:none!important}}
+
+/* ---------- Auditoría 16 dic: más luz, Erode en todo, animación y secciones nuevas ---------- */
+.ps,.ps-disena{font-family:'Erode','Erode Fallback',Georgia,serif}
+.ps h2 em,.ps-disena2 h2 em{font-style:italic;font-weight:400;color:var(--beige)}
+.ps-ante{font-size:13px!important;letter-spacing:.24em;text-transform:uppercase;color:var(--beige);margin:0 0 14px!important}
+.ps-centro{text-align:center;margin-inline:auto!important}
+
+/* Aparición al bajar */
+[data-rev]{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0ms)}
+[data-rev].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){[data-rev]{opacity:1;transform:none;transition:none}}
+
+/* Botones que parecen botones */
+.ps-btn{border-radius:10px;font-weight:600;box-shadow:0 0 0 0 rgba(219,102,44,0)}
+.ps-btn:hover{transform:translateY(-2px)}
+.ps-btn.main:hover{box-shadow:0 10px 24px rgba(219,102,44,.35)}
+
+/* 3 · La tarde, ahora en papel (más luz) */
+.ps-tarde{background:var(--paper);color:var(--wood)}
+.ps-tarde .ps-paso p{color:#4a3a2c}
+.ps-tarde .ps-num{background:var(--paper)}
+.ps-num img{width:24px;height:24px}
+.ps-tarde .ps-foto{box-shadow:0 18px 40px rgba(31,18,12,.18)}
+.ps-paso .ps-foto img{transition:transform .8s ease}
+.ps-paso:hover .ps-foto img{transform:scale(1.04)}
+
+/* 4 · Crew: sello hecho en el pasaporte */
+.ps-sellos i.ok{border-style:solid;border-color:var(--or);background:url(/images/true-goat-160.png) center/70% no-repeat}
+
+/* 4b · El muro TRUE */
+.ps-muro{background:var(--paper);color:var(--wood);padding-top:0}
+.ps-muro .ps-lead{color:#4a3a2c}
+.ps-muro-cab{display:grid;gap:12px 6vw;grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;border-top:1px solid rgba(31,18,12,.15);padding-top:clamp(56px,7vw,100px)}
+.ps-muro-cab .ps-lead{margin-top:0!important}
+.ps-paises{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.ps-paises li{background:#fbf5e6;border:1px solid rgba(31,18,12,.18);border-radius:999px;padding:6px 14px;font-size:15px}
+.ps-paises b{color:var(--or)}
+.ps-collage{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px);margin-top:clamp(36px,4.5vw,64px)}
+.ps-polaroid{margin:0;background:#fbf5e6;padding:10px 10px 14px;box-shadow:0 12px 30px rgba(31,18,12,.18);rotate:var(--r,0deg);transition:rotate .4s ease,translate .4s ease}
+.ps-polaroid:hover{rotate:0deg;translate:0 -6px}
+.ps-polaroid .ps-foto{aspect-ratio:1;border-radius:2px}
+.ps-polaroid figcaption{font-size:15px;margin-top:8px;color:#4a3a2c;font-style:italic}
+@media(max-width:900px){.ps-muro-cab{grid-template-columns:minmax(0,1fr)}.ps-collage{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 5 · Diseña tu Granada, como el cuestionario de betrue.es */
+.ps-disena2{text-align:center}
+.ps-disena2 .ps-h2{max-width:16em}
+.ps-quiz{position:relative;isolation:isolate;overflow:hidden;margin:clamp(36px,4.5vw,60px) auto 0;max-width:1100px;border:1px solid rgba(186,163,115,.35);border-radius:18px;
+  display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:24px;padding:clamp(28px,4vw,56px);text-align:left}
+.ps-quiz-fondo{object-fit:cover;z-index:-2;opacity:.22}
+.ps-quiz::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(14,12,10,.92),rgba(14,12,10,.6))}
+.ps-quiz-txt p{font-size:clamp(20px,1.9vw,26px);line-height:1.35;font-weight:600;margin-bottom:28px!important}
+.ps-quiz-cabra{position:relative;justify-self:center;width:min(220px,60%)}
+.ps-quiz-cabra img{width:100%;height:auto;animation:ps-flota 4s ease-in-out infinite}
+.ps-bocadillo{position:absolute;top:-44px;right:-20%;background:var(--paper);color:var(--wood);font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;white-space:nowrap}
+.ps-bocadillo::after{content:"";position:absolute;left:18px;bottom:-7px;border:8px solid transparent;border-top-color:var(--paper);border-bottom:0}
+@keyframes ps-flota{50%{transform:translateY(-8px) rotate(-3deg)}}
+.ps-quiz-sellos{grid-column:1/-1;list-style:none;margin:12px 0 0;padding:22px 0 0;border-top:1px solid rgba(186,163,115,.25);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ps-quiz-sellos li{display:flex;flex-direction:column;gap:2px;font-size:15px}
+.ps-quiz-sellos b{color:var(--paper)}
+.ps-quiz-sellos span{color:var(--muted);font-size:14px}
+@media(max-width:900px){
+  .ps-quiz{grid-template-columns:minmax(0,1fr)}
+  .ps-quiz-cabra{grid-row:1;width:auto;text-align:center}
+  .ps-quiz-cabra img{width:140px}
+  .ps-bocadillo{position:relative;top:auto;right:auto;display:inline-block;margin-bottom:12px}
+  .ps-quiz-sellos{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.ps-quiz-cabra img{animation:none}}
+
+/* 6 · Más aventuras: tarjetas con cara de enlace */
+.ps-av-card h3 span{display:inline-block;transition:transform .25s;color:var(--or)}
+a.ps-av-card:hover h3 span{transform:translateX(6px)}
+.ps-av-card .ps-foto{box-shadow:0 18px 40px rgba(0,0,0,.35)}
+
+/* 8 · Naturaleza e ideas */
+.ps-natura{background:#e3ead9;color:#1d2a1b;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:end}
+.ps-natura .ps-ante{color:#4d6b3f}
+.ps-natura .ps-lead{color:#33452c}
+.ps-idea{background:#fbf8ef;border:1px solid rgba(29,42,27,.15);border-radius:14px;padding:clamp(24px,3vw,40px)}
+.ps-idea h3{font-size:clamp(26px,2.4vw,36px);line-height:1.1}
+.ps-idea p{margin:12px 0 24px!important;color:#33452c}
+.ps-natura .ps-btn:hover{background:#1d2a1b;color:#fbf8ef;border-color:#1d2a1b}
+@media(max-width:900px){.ps-natura{grid-template-columns:minmax(0,1fr)}}
+
+/* Colabora, discreto */
+.ps-colabora{padding:28px clamp(20px,4.4vw,64px);border-top:1px solid rgba(239,228,204,.12);text-align:center}
+.ps-colabora p{color:var(--muted);font-size:16px}
+.ps-colabora a{color:var(--paper);text-underline-offset:4px}
+.ps-colabora a:hover{color:var(--or)}
+
+/* /colabora */
+.ps-colabora-pag{min-height:80vh;padding-top:clamp(120px,14vw,180px)}
+.ps-form{display:grid;gap:18px;max-width:560px;margin-top:36px}
+.ps-form label{display:grid;gap:8px;font-weight:600}
+.ps-form input,.ps-form select,.ps-form textarea{font:inherit;font-weight:400;color:var(--paper);background:var(--pan);border:1px solid rgba(239,228,204,.3);border-radius:10px;padding:12px 14px}
+.ps-form button{justify-self:start;cursor:pointer}
+.ps-nota-form{color:var(--muted);font-size:14px}

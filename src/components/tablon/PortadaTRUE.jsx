@@ -49,7 +49,7 @@ export default function PortadaTRUE() {
   if (dias) {
     for (let i = 0; i < dias.length && !live; i++) {
       const p = dias[i].planes[0];
-      if (p) live = `${etiquetaDia(dias[i], i)} ${p.hora} · ${p.nombre} · van ${p.van}`;
+      if (p) live = `${etiquetaDia(dias[i], i)} ${p.hora} · ${p.nombre}${p.van > 0 ? ` · van ${p.van}` : ''}`;
     }
   }
 

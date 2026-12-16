@@ -415,7 +415,7 @@ export default function Cuestionario() {
           <Opt on={S.abierto === false} b="Solo nosotros" s="Privada · 55 € por persona" onClick={() => set({ abierto: false })} />
           <Opt on={S.abierto === true} b="Grupo abierto" s="Compartida · desde 50 € por persona" onClick={() => set({ abierto: true })} />
         </div>
-        <p className="qz-nota">Precio por persona: 55 € hasta 3, 50 € de 4 a 5, 45 € de 6 en adelante.</p>
+        <p className="qz-nota">Precio por persona: 55 € si sois 3, 50 € si sois 4 o 5 y 45 € si sois 6.</p>
         <div className="qz-btns"><button type="button" className="qz-btn main" disabled={S.abierto == null} onClick={() => ir('revela')}>Sellar mi pasaporte</button></div>
       </>
     ) : (

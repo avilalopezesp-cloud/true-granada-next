@@ -13,6 +13,7 @@ const STOPS = [
   {
     key: 'ebike',
     n: 1,
+    img: '/images/ebike-real-3.jpg',
     href: '/experiencias/ebike',
     name: { es: 'Ruta en e-bike', en: 'E-bike route' },
     place: { es: 'Albaicín, Alhambra y miradores', en: 'Albaicín, Alhambra and viewpoints' },
@@ -24,6 +25,7 @@ const STOPS = [
   {
     key: 'ferrata',
     n: 2,
+    img: '/images/ferrata-cover.jpg',
     href: '/experiencias/ferrata',
     name: { es: 'Vía ferrata', en: 'Via ferrata' },
     place: { es: 'Quéntar', en: 'Quéntar' },
@@ -36,6 +38,7 @@ const STOPS = [
   {
     key: 'barranquismo',
     n: 3,
+    img: '/images/canyoning-cover.jpg',
     href: '/experiencias/barranquismo',
     name: { es: 'Barranquismo', en: 'Canyoning' },
     place: { es: 'Río Verde', en: 'Río Verde' },
@@ -178,7 +181,7 @@ export default function PlazaLargaMap() {
               style={{ originX: `${stop.marker.x}px`, originY: `${stop.marker.y}px` }}
             >
               <circle cx={stop.marker.x} cy={stop.marker.y} r={active === stop.key ? 17 : 14} className="fill-black stroke-naranja transition-all duration-300" strokeWidth="2" />
-              <text x={stop.marker.x} y={stop.marker.y + 5} textAnchor="middle" className="fill-naranja font-serif text-[15px] font-bold">{stop.n}</text>
+              <image href="/images/true-goat-160.png" x={stop.marker.x - 10} y={stop.marker.y - 10} width="20" height="20" />
               <text x={stop.marker.x + (stop.key === 'ebike' ? -24 : 24)} y={stop.marker.y + 5} textAnchor={stop.key === 'ebike' ? 'end' : 'start'} className="fill-white font-serif text-[15px] font-bold max-sm:hidden">
                 {pick(lang, stop.mapName)}
               </text>
@@ -209,8 +212,9 @@ export default function PlazaLargaMap() {
                 onBlur={() => setActive(null)}
                 className="group flex items-center gap-4 border-b border-raya py-4 transition-colors hover:text-naranja"
               >
-                <span className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-full border-2 border-naranja font-titulo text-[16px] text-naranja">
-                  {stop.n}
+                {/* Sin números 1-2-3 (auditoría 16 dic): una foto de cada actividad. */}
+                <span className="relative h-14 w-14 flex-shrink-0 overflow-hidden rounded-full border-2 border-naranja transition-transform duration-300 group-hover:scale-110">
+                  <Image src={stop.img} alt="" fill sizes="56px" className="object-cover" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block font-titulo text-[20px] text-white">{pick(lang, stop.name)}</span>

@@ -72,3 +72,26 @@ Textos del plano tal cual. Ocultos hasta tener el [DATO]:
 - Pie: Condiciones y Aviso legal/privacidad. WhatsApp y email se quedan los de hoy (689 507 099 e info@betrue.es) hasta que los confirméis.
 Fotos que faltan (se usa la real más parecida): presentación en Plaza Larga, foto de grupo con la Alhambra al atardecer, grupo brindando (de momento, ilustración de la Cabra en la mesa larga), mapa de banderas, Fernando en Plaza Larga (de momento, foto del equipo).
 Mapa: «Granada» y «Alhambra» movidas para que no se pisen con las rutas.
+
+## Auditoría de Sebastián y Fernando (2026-12-16)
+
+Cambios pedidos en la revisión en vivo (lista completa: https://claude.ai/artifact/4nyoxZRyuV239LrdZZoXss). Textos nuevos escritos por Claude, para revisar:
+- Hero: fuera las 4 etiquetas («Planes gratis cada semana» confundía). Bajada nueva: «Salidas en e-bike desde Plaza Larga, con guía local y gente de todo el mundo.» La línea en directo ya no dice «van 0».
+- Tablón: billetes con foto real (o ilustración de la Cabra si no hay foto) y «Ver plan →». Sin apuntados dice «Sé el primero». El aviso «[DATO] Días y horas de ejemplo» ya no se ve (la agenda sigue siendo de ejemplo). En la ficha, los campos de la base de datos «donde» aún llevan [DATO] en los planes de ejemplo (se cambia desde el panel).
+- Cómo es una tarde TRUE, general: «Quedamos en Plaza Larga» · «La aventura» · «El momento TRUE» (minuto sin móviles + foto de grupo para el muro) · «El final juntos».
+- TRUE Crew: Plaza Larga = punto de salida. Fuera el mapa de banderas físico y los sellos con premio; entran «Tu pasaporte TRUE» y «El muro TRUE».
+- Nuevo «El muro TRUE»: collage de fotos reales (src/data/muro.js). El mapa de países sale solo cuando haya datos. Solo fotos de gente que dé permiso.
+- Diseña tu Granada: con el aspecto del cuestionario de betrue.es («Cuéntanos cómo eres. Nosotros hacemos el plan.»).
+- «Más aventuras». Winter Escape sale de la portada y del pie; en su lugar «Semanas y findes de aventura» (WhatsApp). La página /winter-escape sigue existiendo sin enlace.
+- Mapa: sin números 1-2-3 (foto de cada actividad en la lista, Cabra en el mapa).
+- Hostels y bares salen de la portada y del menú: queda un enlace discreto «Colabora con nosotros» → /colabora (formulario que abre WhatsApp y guarda nombre y tipo en la bandeja). /colaboradores y /colaboradores/socios siguen para mandar por enlace.
+- Nuevo «Nuestro compromiso»: «Parte de cada actividad irá a reforestar los montes de Granada…». Sin cantidad ni proyecto hasta cerrar acuerdo.
+- Nuevo «¿Tienes una idea en la cabeza?».
+- Quiénes: «Nacimos en un hostel social.» Se nombra a Fernando y a Sebas (decidido por Sebastián el 16 dic). Dato usado: Fernando trabajó siete años en un hostel de Granada.
+- Precio e-bike igual en toda la web: 55 € con 3, 50 € con 4–5, 45 € con 6; duración 2 h 30. **[DATO] Precio con 2 personas** (mínimo de salida): se dice «te lo confirmamos por WhatsApp».
+- Ficha e-bike: fuera «Granada no se recorre. Se diseña.», la playa del Genil y «salimos de la ciudad»; la parada 5 pasa a «El final juntos».
+- FAQ: fuera «¿TRUE vende tours?»; «¿Puedo ir solo?» habla de los planes compartidos.
+- Contacto: fuera «te respondemos en menos de una hora».
+- Letra: Erode en todo (como betrue.es), sin Figtree en la portada.
+
+Pendiente (no hecho aquí): páginas de privacidad, aviso legal y cookies (faltan datos del titular), fotos propias de barranquismo, ferrata y packs, email y redes de betrue.

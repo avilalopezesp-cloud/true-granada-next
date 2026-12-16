@@ -199,7 +199,7 @@ export const EXPERIENCES = {
   },
   ebike: {
     key: 'ebike',
-    name: { es: 'Diseña tu ruta en e-bike', en: 'Design your e-bike route' },
+    name: { es: 'E-bike por el Albaicín', en: 'E-bike through the Albaicín' },
     tagline: { es: 'El Albaicín al atardecer, sin esfuerzo, con vistas a la Alhambra', en: 'The Albaicín at sunset, effortlessly, with Alhambra views' },
     cat: { es: 'Cultural ∙ Urbano', en: 'Cultural ∙ Urban' },
     badge: { es: 'Personalizable', en: 'Customizable' },
@@ -209,8 +209,8 @@ export const EXPERIENCES = {
     level: { es: 'Fácil — apto para todos', en: 'Easy — suitable for everyone' },
     tags: { es: ['2,5 h', 'Fácil', 'Máx. 6', 'E-bike y casco'], en: ['2.5 h', 'Easy', 'Max. 6', 'E-bike and helmet'] },
     desc: {
-      es: 'Diseñamos tu ruta en e-bike según tu nivel, el tiempo que tengas y lo que te apetezca vivir: Alhambra, Sacromonte, Albaicín, grafitis, playa por el Genil, tapas o flamenco.',
-      en: 'We design your e-bike route based on your level, how much time you have and what you feel like doing: Alhambra, Sacromonte, Albaicín, street art, the Genil riverside, tapas or flamenco.',
+      es: 'Una tarde en e-bike desde Plaza Larga por el Albaicín y el Sacromonte, con miradores a la Alhambra y un final juntos que vota el grupo: tapas, flamenco, taller o intercambio.',
+      en: 'An afternoon on an e-bike from Plaza Larga through the Albaicín and the Sacromonte, with Alhambra viewpoints and a shared ending the group votes on: tapas, flamenco, a workshop or a language exchange.',
     },
     why: {
       es: 'Quieres Granada sin prisa ni cuestas — la e-bike hace el esfuerzo por ti mientras descubres miradores que la mayoría se pierde.',
@@ -283,10 +283,10 @@ export const EXPERIENCES = {
         },
         {
           n: 5,
-          title: { es: 'Si os apetece, salimos de la ciudad', en: "If you're up for it, we head out of the city" },
+          title: { es: 'El final juntos', en: 'The ending, together' },
           text: {
-            es: 'Con más tiempo o ganas de naturaleza, la ruta también puede salir de Granada: caminos entre árboles, cruces de río y aire libre. Tú nos dices qué te apetece vivir y diseñamos el recorrido contigo.',
-            en: 'With more time or a taste for nature, the route can also leave Granada: trails through the trees, river crossings and open air. You tell us what you feel like doing and we design the route with you.',
+            es: 'Devolvemos las bicis en Plaza Larga y el grupo decide cómo acabar: tapas, flamenco, taller o intercambio. Llegas como turista y te vas con amigos.',
+            en: 'We drop the bikes back at Plaza Larga and the group decides how to finish: tapas, flamenco, a workshop or a language exchange. You arrive as a tourist and leave with friends.',
           },
           media: { type: 'video', src: '/ebike-video-route.mp4', poster: '/images/carteles/ebike-video-poster.jpg' },
         },
