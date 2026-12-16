@@ -30,12 +30,8 @@ const FAQS = {
       a: 'Sí. Puedes combinar diferentes actividades, lugares y formas de disfrutar Granada. Algunas experiencias pueden ser completamente personalizadas.',
     },
     {
-      q: '¿TRUE vende tours?',
-      a: 'No queremos ser simplemente un catálogo de tours. Queremos ayudarte a encontrar tu propia forma de vivir Granada. Algunas experiencias serán rutas ya preparadas y otras se construirán contigo.',
-    },
-    {
       q: '¿Puedo hacer una experiencia si viajo solo?',
-      a: 'Sí. Puedes venir solo, en pareja, con amigos o en grupo. Buscamos opciones que tengan sentido para cada tipo de viajero.',
+      a: 'Sí, y es lo más normal. La mayoría de planes son compartidos: te presentamos al resto en Plaza Larga y nadie se queda solo en un rincón.',
     },
     {
       q: '¿Y si no encuentro lo que estoy buscando?',
@@ -80,12 +76,8 @@ const FAQS = {
       a: 'Yes. You can combine different activities, places and ways to enjoy Granada. Some experiences can be fully customized.',
     },
     {
-      q: 'Does TRUE sell tours?',
-      a: "We don't want to just be a catalog of tours. We want to help you find your own way of living Granada. Some experiences are pre-built routes, others are built together with you.",
-    },
-    {
       q: 'Can I do an experience if I travel alone?',
-      a: 'Yes. You can come solo, as a couple, with friends or in a group. We look for options that make sense for every kind of traveler.',
+      a: "Yes, and it's the most common way. Most plans are shared: we introduce you to the rest at Plaza Larga and nobody is left alone in a corner.",
     },
     {
       q: "What if I can't find what I'm looking for?",

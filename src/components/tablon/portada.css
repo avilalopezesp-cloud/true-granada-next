@@ -169,3 +169,26 @@
   .pt-hero.fondo .pt-copy{padding:0 0 clamp(48px,8vh,96px) clamp(32px,6vw,96px)}
   .pt-hero.fondo .pt-shade{background:linear-gradient(90deg,rgba(14,12,10,.8) 0%,rgba(14,12,10,.35) 45%,rgba(14,12,10,0) 70%),linear-gradient(180deg,rgba(14,12,10,.55),rgba(14,12,10,0) 22%,rgba(14,12,10,0) 70%,var(--bg))}
 }
+
+/* ---------- Auditoría 16 dic ---------- */
+/* Letra: Erode en todo, como betrue.es (la sans de antes no gustaba). */
+.pt{font-family:'Erode','Erode Fallback',Georgia,serif}
+.pt-bajada{margin:0;font-size:clamp(18px,1.6vw,22px);line-height:1.45;color:var(--paper);max-width:30em;opacity:0;transform:translateY(10px)}
+.pt.ready .pt-bajada{opacity:.92;transform:none;transition:.6s ease 1.1s}
+/* Tablón: cada billete con su foto y cara de botón. */
+.pt-tk{transition:box-shadow .3s,transform .25s cubic-bezier(.3,1.4,.5,1)}
+.pt-tk:hover{transform:translateY(-4px) rotate(0deg)!important;box-shadow:0 16px 30px rgba(0,0,0,.45)}
+.pt-tk .ver{margin-top:6px;font-size:13px;font-weight:700;color:var(--or);letter-spacing:.01em}
+.pt-tk-foto{display:block;background:center/cover var(--pan);border-radius:8px 0 0 8px;grid-row:1/3}
+.pt-tk-foto.ilus{background-color:#1b1510;background-size:contain;background-repeat:no-repeat}
+.pt-tk.con-foto{grid-template-columns:88px 58px minmax(0,1fr)}
+.pt-tk.con-foto .h{grid-column:2}
+.pt-tk.con-foto .b{grid-column:3}
+.pt-sheet .foto.ilus{background-color:#1b1510;background-size:contain;background-repeat:no-repeat}
+@media(min-width:900px){
+  .pt-col .pt-tk.con-foto{grid-template-columns:1fr;grid-template-rows:96px auto auto}
+  .pt-col .pt-tk.con-foto .pt-tk-foto{grid-row:1;grid-column:1;border-radius:8px 8px 0 0;margin:0}
+  .pt-col .pt-tk.con-foto .h,.pt-col .pt-tk.con-foto .b{grid-column:1}
+  .pt-col .pt-tk{background:var(--paper);border-radius:10px}
+}
+@media(prefers-reduced-motion:reduce){.pt-tk{transition:none}.pt-tk:hover{transform:none!important}}
