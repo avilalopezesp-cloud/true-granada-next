@@ -216,3 +216,46 @@ a.ps-av-card:hover h3 span{transform:translateX(6px)}
 .ps-form input,.ps-form select,.ps-form textarea{font:inherit;font-weight:400;color:var(--paper);background:var(--pan);border:1px solid rgba(239,228,204,.3);border-radius:10px;padding:12px 14px}
 .ps-form button{justify-self:start;cursor:pointer}
 .ps-nota-form{color:var(--muted);font-size:14px}
+
+/* ---------- Animaciones (16 dic, 2ª vuelta) ---------- */
+.pagina-negra{transition:none}
+.anim-on .ps[data-bg]{background:transparent}
+.sw{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em}
+.sw>span{display:inline-block}
+
+/* Cómo es una tarde: base (móvil) */
+.ps-tarde{position:relative}
+.ps-tarde-cab .ps-lead{color:#4a3a2c}
+.ps-track{list-style:none;margin:0;padding:0 0 0 40px;display:grid;gap:56px;position:relative}
+.ps-tarde .ps-paso .ps-foto{aspect-ratio:4/3;border-radius:6px;box-shadow:0 24px 50px rgba(31,18,12,.22)}
+.ps-paso-txt h3{font-size:clamp(26px,2.4vw,40px);line-height:1.05;margin-top:18px}
+.ps-paso-txt p{color:#4a3a2c;margin-top:10px!important;font-size:18px;max-width:26em}
+.ps-tarde-cuerpo{position:relative;margin-top:clamp(36px,5vw,64px)}
+.ps-rail{position:absolute;left:8px;top:0;bottom:0;width:2px;background:repeating-linear-gradient(180deg,rgba(219,102,44,.35) 0 8px,transparent 8px 14px)}
+.ps-rail-fill{position:absolute;inset:0;background:var(--or);transform-origin:top;transform:scaleY(0)}
+.ps-rail-cabra{position:absolute;left:50%;top:0;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:var(--paper);border:2px solid var(--or);padding:5px;box-shadow:0 6px 16px rgba(31,18,12,.25)}
+@media(max-width:899px){.ps-tarde .ps-track{padding-left:28px}}
+
+/* Cómo es una tarde: ordenador, recorrido horizontal fijado */
+@media(min-width:900px){
+  .ps-tarde{padding:0}
+  .ps-tarde-pin{height:100svh;display:flex;flex-direction:column;justify-content:center;gap:28px;overflow:hidden;padding:90px 0 40px}
+  .ps-tarde-cab{padding:0 64px;display:flex;align-items:end;justify-content:space-between;gap:40px}
+  .ps-tarde-cab .ps-lead{margin:0!important;max-width:20em}
+  .ps-tarde-cuerpo{margin-top:0;display:flex;flex-direction:column;gap:34px}
+  .ps-rail{position:relative;left:auto;top:auto;bottom:auto;margin:0 64px;height:2px;width:auto;background:repeating-linear-gradient(90deg,rgba(219,102,44,.35) 0 10px,transparent 10px 18px)}
+  .ps-rail-fill{transform-origin:left;transform:scaleX(0)}
+  .ps-rail-cabra{top:50%;left:0;width:48px;height:48px;margin:-24px 0 0 -24px}
+  .ps-track{display:flex;gap:4vw;width:max-content;padding:0 64px;margin:0;will-change:transform}
+  .ps-tarde .ps-paso{width:min(44vw,640px);flex:none}
+  .ps-tarde .ps-paso .ps-foto{aspect-ratio:auto;height:min(46svh,460px)}
+  .ps-tarde .ps-paso:nth-child(even){margin-top:6svh}
+}
+
+/* Notas y polaroids: listas para animar */
+.ps-nota,.ps-polaroid,.ps-av-card{will-change:transform}
+.ps-av{perspective:1200px}
+[data-tilt]{transform-style:preserve-3d}
+.ps-av-card .ps-foto{overflow:hidden}
+.ps-cinta{overflow:hidden;background:var(--or,#db662c);color:#0e0c0a;padding:clamp(14px,2vw,26px) 0;border-block:1px solid rgba(0,0,0,.15)}
+.ps-cinta-in{white-space:nowrap;font-family:'Erode','Erode Fallback',Georgia,serif;font-style:italic;font-weight:600;font-size:clamp(44px,8vw,128px);line-height:1;will-change:transform}

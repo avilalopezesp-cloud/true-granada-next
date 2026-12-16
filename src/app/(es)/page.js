@@ -2,7 +2,8 @@ import Nav from '@/components/Nav';
 import Footer from '@/components/Footer';
 import PortadaTRUE from '@/components/tablon/PortadaTRUE';
 import PlazaLargaMap from '@/components/PlazaLargaMap';
-import { Tarde, Crew, Muro, Disena, MasAventura, Naturaleza, Quienes, Preguntas, Colabora, Revelar } from '@/components/tablon/Secciones';
+import Animaciones from '@/components/tablon/Animaciones';
+import { Tarde, Crew, Muro, Disena, MasAventura, Naturaleza, Quienes, Preguntas, Colabora, Revelar, Cinta } from '@/components/tablon/Secciones';
 import { alt } from '@/i18n/rutas';
 
 export const metadata = {
@@ -39,12 +40,14 @@ export default function Inicio() {
         <Muro />
         <Disena />
         <MasAventura />
+        <Cinta />
         <PlazaLargaMap />
         <Naturaleza />
         <Quienes />
         <Preguntas />
         <Colabora />
         <Revelar />
+        <Animaciones />
       </main>
       <Footer />
     </div>

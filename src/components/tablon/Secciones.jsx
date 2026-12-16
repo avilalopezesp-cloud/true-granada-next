@@ -36,20 +36,32 @@ const TARDE = [
 
 export function Tarde() {
   return (
-    <section className="ps ps-tarde" aria-labelledby="ps-tarde">
-      <h2 id="ps-tarde" className="ps-h2" data-rev>Cómo es una tarde TRUE</h2>
-      <ol className="ps-linea">
-        {TARDE.map((t, i) => (
-          <li key={t.h} className="ps-paso" data-rev style={{ '--d': `${i * 120}ms` }}>
-            <span className="ps-num" aria-hidden="true"><img src="/images/true-goat-160.png" alt="" width="24" height="24" /></span>
-            <div className={`ps-foto${t.ilus ? ' ilus' : ''}`}>
-              <Image src={t.img} alt={t.alt} fill sizes="(max-width: 900px) 100vw, 25vw" />
-            </div>
-            <h3>{t.h}</h3>
-            <p>{t.p}</p>
-          </li>
-        ))}
-      </ol>
+    <section className="ps ps-tarde" aria-labelledby="ps-tarde" data-bg="#efe4cc">
+      <div className="ps-tarde-pin">
+        <div className="ps-tarde-cab">
+          <h2 id="ps-tarde" className="ps-h2" data-split>Cómo es una tarde TRUE</h2>
+          <p className="ps-lead">De Plaza Larga a Plaza Larga, en cuatro momentos.</p>
+        </div>
+        <div className="ps-tarde-cuerpo">
+        <div className="ps-rail" aria-hidden="true">
+          <span className="ps-rail-fill" />
+          <img className="ps-rail-cabra" src="/images/true-goat-160.png" alt="" width="44" height="44" />
+        </div>
+        <ol className="ps-track">
+          {TARDE.map((t) => (
+            <li key={t.h} className="ps-paso">
+              <div className={`ps-foto${t.ilus ? ' ilus' : ''}`}>
+                <Image src={t.img} alt={t.alt} fill sizes="(max-width: 900px) 100vw, 50vw" />
+              </div>
+              <div className="ps-paso-txt">
+                <h3>{t.h}</h3>
+                <p>{t.p}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        </div>
+      </div>
     </section>
   );
 }
@@ -57,22 +69,22 @@ export function Tarde() {
 /* 4 · TRUE Crew, el hostel sin paredes */
 export function Crew() {
   return (
-    <section className="ps ps-crew" aria-labelledby="ps-crew">
-      <div className="ps-crew-cab" data-rev>
-        <h2 id="ps-crew" className="ps-h2">TRUE Crew, el hostel sin paredes</h2>
+    <section className="ps ps-crew" aria-labelledby="ps-crew" data-bg="#efe4cc">
+      <div className="ps-crew-cab">
+        <h2 id="ps-crew" className="ps-h2" data-split>TRUE Crew, el hostel sin paredes</h2>
         <p className="ps-lead">Plaza Larga es el punto de salida y el grupo de WhatsApp, el tablón de recepción. Duermas donde duermas, aquí conoces gente. Llegas solo y te vas con amigos.</p>
       </div>
       <div className="ps-notas">
-        <article className="ps-nota" data-rev style={{ '--d': '0ms' }}>
+        <article className="ps-nota">
           <h3>La Comunidad de WhatsApp</h3>
           <p>Un tablón de avisos con los planes de cada semana y un grupo por salida, que sigue vivo después: fotos y «¿quién viene mañana?».</p>
         </article>
-        <article className="ps-nota" data-rev style={{ '--d': '120ms' }}>
+        <article className="ps-nota">
           <h3>Tu pasaporte TRUE</h3>
           <p>Con tu nombre de cabra y tu ruta. Cada plan que haces deja su sello.</p>
           <span className="ps-sellos" aria-hidden="true"><i className="ok" /><i /><i /></span>
         </article>
-        <article className="ps-nota" data-rev style={{ '--d': '240ms' }}>
+        <article className="ps-nota">
           <h3>El muro TRUE</h3>
           <p>Al final de cada plan, foto de grupo. Si quieres, sales en el muro y tu país suma una chincheta en el mapa.</p>
         </article>
@@ -88,9 +100,9 @@ export function Crew() {
 export function Muro() {
   const fotos = MURO.fotos.length ? MURO.fotos : MURO.inicio;
   return (
-    <section className="ps ps-muro" aria-labelledby="ps-muro">
-      <div className="ps-muro-cab" data-rev>
-        <h2 id="ps-muro" className="ps-h2">El muro TRUE</h2>
+    <section className="ps ps-muro" aria-labelledby="ps-muro" data-bg="#e6d7b6">
+      <div className="ps-muro-cab">
+        <h2 id="ps-muro" className="ps-h2" data-split>El muro TRUE</h2>
         <p className="ps-lead">La gente que ya ha salido con nosotros. La próxima foto puede ser la tuya.</p>
       </div>
       {MURO.paises.length > 0 && (
@@ -100,7 +112,7 @@ export function Muro() {
       )}
       <div className="ps-collage">
         {fotos.map((f, i) => (
-          <figure key={f.src} className="ps-polaroid" data-rev style={{ '--d': `${i * 90}ms`, '--r': `${((i * 41) % 9) - 4}deg` }}>
+          <figure key={f.src} className="ps-polaroid" style={{ '--r': `${((i * 41) % 9) - 4}deg` }} data-tilt>
             <div className="ps-foto"><Image src={f.src} alt={f.alt} fill sizes="(max-width: 900px) 50vw, 25vw" /></div>
             {f.pie && <figcaption>{f.pie}</figcaption>}
           </figure>
@@ -113,10 +125,10 @@ export function Muro() {
 /* 5 · Diseña tu Granada, con el aspecto del cuestionario de betrue.es */
 export function Disena() {
   return (
-    <section className="ps ps-disena2" aria-labelledby="ps-disena">
+    <section className="ps ps-disena2" aria-labelledby="ps-disena" data-bg="#0e0c0a">
       <p className="ps-ante" data-rev>Diseña tu Granada</p>
       <h2 id="ps-disena" className="ps-h2 ps-centro" data-rev>Cuéntanos cómo eres.<br /><em>Nosotros hacemos el plan.</em></h2>
-      <div className="ps-quiz" data-rev>
+      <div className="ps-quiz">
         <Image src="/images/ebike-cover.jpg" alt="" fill sizes="100vw" className="ps-quiz-fondo" />
         <div className="ps-quiz-txt">
           <p>¿Venís en pareja, con amigos o en familia? Eliges día, paradas y final, y te llevas tu pasaporte TRUE. Desde 45 € por persona.</p>
@@ -145,17 +157,17 @@ const AVENTURA = [
 
 export function MasAventura() {
   return (
-    <section className="ps ps-aventura" aria-labelledby="ps-aventura">
-      <h2 id="ps-aventura" className="ps-h2" data-rev>Más aventuras</h2>
+    <section className="ps ps-aventura" aria-labelledby="ps-aventura" data-bg="#171411">
+      <h2 id="ps-aventura" className="ps-h2" data-split>Más aventuras</h2>
       <div className="ps-av">
-        {AVENTURA.map((a, i) => (
-          <Link key={a.h} href={a.href} className="ps-av-card" data-rev style={{ '--d': `${i * 120}ms` }}>
+        {AVENTURA.map((a) => (
+          <Link key={a.h} href={a.href} className="ps-av-card" data-tilt>
             <div className="ps-foto"><Image src={a.img} alt="" fill sizes="(max-width: 900px) 100vw, 33vw" /></div>
             <h3>{a.h} <span aria-hidden="true">→</span></h3>
             <p>{a.p}</p>
           </Link>
         ))}
-        <article className="ps-av-card ps-winter" id="packs" data-rev>
+        <article className="ps-av-card ps-winter" id="packs">
           <div className="ps-foto"><Image src="/images/winter-escape-strip.jpg" alt="" fill sizes="(max-width: 900px) 100vw, 50vw" /></div>
           <div>
             <h3>Semanas y findes de aventura</h3>
@@ -168,13 +180,23 @@ export function MasAventura() {
   );
 }
 
+/* Cinta: T.R.U.E. en grande, se desliza con el scroll */
+export function Cinta() {
+  const txt = 'Travel · Ride · Unite · Explore · ';
+  return (
+    <div className="ps-cinta" aria-hidden="true">
+      <div className="ps-cinta-in">{txt.repeat(4)}</div>
+    </div>
+  );
+}
+
 /* 8 · Naturaleza + «¿tienes una idea?» (sustituye a hostels y socios, que salen de la portada) */
 export function Naturaleza() {
   return (
-    <section className="ps ps-natura" aria-labelledby="ps-natura">
+    <section className="ps ps-natura" aria-labelledby="ps-natura" data-bg="#e3ead9">
       <div className="ps-natura-in" data-rev>
         <p className="ps-ante">Nuestro compromiso</p>
-        <h2 id="ps-natura" className="ps-h2">Granada nos lo da todo. Le devolvemos una parte.</h2>
+        <h2 id="ps-natura" className="ps-h2" data-split>Granada nos lo da todo. Le devolvemos una parte.</h2>
         <p className="ps-lead">Parte de cada actividad irá a reforestar los montes de Granada, y quien quiera podrá venir a plantar con nosotros. Muy pronto, el proyecto con el que lo hacemos.</p>
       </div>
       <article className="ps-idea" data-rev style={{ '--d': '150ms' }}>
@@ -189,10 +211,10 @@ export function Naturaleza() {
 /* 9 · Quiénes somos */
 export function Quienes() {
   return (
-    <section className="ps ps-quienes" aria-labelledby="ps-quienes">
-      <div className="ps-foto ps-quienes-foto" data-rev><Image src="/images/team-1.jpg" alt="El equipo de TRUE con sus e-bikes" fill sizes="(max-width: 900px) 100vw, 55vw" /></div>
+    <section className="ps ps-quienes" aria-labelledby="ps-quienes" data-bg="#0e0c0a">
+      <div className="ps-foto ps-quienes-foto" data-parallax><Image src="/images/team-1.jpg" alt="El equipo de TRUE con sus e-bikes" fill sizes="(max-width: 900px) 100vw, 55vw" /></div>
       <div data-rev style={{ '--d': '150ms' }}>
-        <h2 id="ps-quienes" className="ps-h2">Nacimos en un hostel social.</h2>
+        <h2 id="ps-quienes" className="ps-h2" data-split>Nacimos en un hostel social.</h2>
         <p className="ps-lead">Fernando trabajó siete años en un hostel de Granada y Sebas ayudó a crear allí la experiencia social. Detrás del mostrador aprendimos lo que más pregunta quien llega: qué hago hoy y con quién. T.R.U.E. es Travel, Ride, Unite, Explore.</p>
         <a className="ps-btn" href={whatsappLink()} target="_blank" rel="noreferrer">Escríbenos</a>
       </div>
